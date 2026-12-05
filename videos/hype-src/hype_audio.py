@@ -1,4 +1,4 @@
-# Hype-men mix: TIKI TIKI clearly audible the whole reel (drop on Day 1's first "PULL UP!"), the air horn as the signature, a crowd-voice bed under every scene, event SFX -> mix.wav + dialogue.json
+# Hype-men mix: TIKI TIKI clearly audible the whole reel (drop on Day 1's first "BOMBOCLAAT!"), the air horn as the signature, a crowd-voice bed under every scene, event SFX -> mix.wav + dialogue.json
 import json, os, subprocess, numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); VA = os.path.join(D, 'audio'); REPO = os.path.join(D, '..', 'assets', 'audio')
 TLJ = json.load(open(os.path.join(D, 'timeline.json'))); SR = 44100; DUR = TLJ['DUR']; N = int(DUR * SR)
@@ -70,7 +70,7 @@ for a in TLJ['title_audio'] + [c for s in TLJ['steps'] for c in s['audio']]:
 T = lambda d: TS[d]['t0']
 T1, T3, T5, T8, T13, T16, T20, T23, TE = [T(d) for d in (1, 3, 5, 8, 13, 16, 20, 23, 'END')]
 PU1 = next(a['on'] for a in TS[1]['audio'] if a['file'] == 'pu')
-OFF = 8.0 - PU1   # TIKI's drop (8.0 s into the track) lands on Day 1's first "PULL UP!"
+OFF = 8.0 - PU1   # TIKI's drop (8.0 s into the track) lands on Day 1's first "BOMBOCLAAT!"
 tiki = load(os.path.join(D, '..', 'assets', 'music', 'tiki_tiki.mp3'), f'atrim=start={OFF:.3f}')
 assert len(tiki) >= N, 'TIKI TIKI too short from this offset'
 music = tiki[:N].copy(); i2 = int(PU1 * SR); music *= 10 ** ((-20.0 - db(music[i2:])) / 20)   # post-drop bed at -20 dBFS RMS (lines sit at -18)
@@ -105,7 +105,7 @@ for name, a_, b_, gd, path in [('amb_yard', 0, T3, -2, None), ('amb_library', T3
     walla(name, a_, b_ - a_ + 0.4, gd - 6, path)
 # title: the egg cracked one-handed, sizzling; the goat
 place(sfx, click(2600, 0.7), 0.55, -2); place(sfx, gen('egg_sizzle', 1.0), 0.6, -6); place(sfx, gen('goat', 1.3), 2.5, -2)
-# Day 1: Dougie vaults the fence, lands, PULL UP!, BRAAAP
+# Day 1: Dougie vaults the fence, lands, BOMBOCLAAT!, BRAAAP
 place(sfx, swish(0.45, 500, 2500), T1 + 0.4, -2); place(sfx, thud(110, 0.06, 0.8), T1 + 0.85, -4); horn(T1 + 1.95)
 # Day 3: four horns in a library; the books go in a wave; her glasses crack
 horn(T3 + 1.35, 0, 1.2); place(sfx, click(4000, 0.8), T3 + 1.4, -2); place(sfx, gen('books_fall', 1.4), T3 + 1.5, 0); place(sfx, gen('books_fall', 1.0), T3 + 2.3, -4)

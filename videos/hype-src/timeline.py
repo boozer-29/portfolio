@@ -11,7 +11,7 @@ def endof(f): db = env(f); run = np.convolve(db > db.max() - 35, np.ones(5), 'va
 def startof(f): db = env(f); return np.where(db > db.max() - 35)[0][0] * 0.01
 read = lambda s: 0.9 + 0.04 * len(s)
 TITLE = 4.6; TITLE_CUES = [('h0', 0.4)]
-STEPS = [  # day, hype men, comparison, setup, punch, [(cue, rel_t)], length.  Every day opens on the signature two-shot: the hype men erupt, "PULL UP!" + air horn
+STEPS = [  # day, hype men, comparison, setup, punch, [(cue, rel_t)], length.  Every day opens on the signature two-shot: the hype men erupt, "BOMBOCLAAT!" + air horn
  (1, '1', '≈ ONE FRIEND WHO GASSES YOU UP', 'Day 1. He gets a hype man.', 'Unpaid.', [('pu', 0.9), ('d1', 2.0), ('h1', 4.2)], 6.4),
  (3, '4', '≈ A LIBRARY AT 120 dB', 'Libraries ask for silence: 40 decibels.', 'An air horn is 120.', [('pu', 0.7), ('lib', 2.2), ('h3', 6.2)], 8.6),
  (5, '16', '≈ A WHOLE FOOTBALL SQUAD', 'The average job interview lasts 40 minutes.', 'His lasts 40 seconds.', [('iv1', 0.5), ('h5', 2.85), ('ch_humble', 3.85), ('iv2', 7.5)], 9.6),

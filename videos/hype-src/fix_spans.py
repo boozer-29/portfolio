@@ -6,8 +6,11 @@ for c in D:
     if c['kind']=='shout': continue
     nxt=min([d['spans'][0][0] for d in D if d['spans'][0][0]>c['spans'][0][0]+0.05] or [1e9])
     a,b=c['spans'][0][0]-0.3,c['spans'][-1][1]+0.5
-    ws=[w for w in S if a<=w['start']<=min(b,nxt-0.05) and 'ombo' not in w['text'].lower()]
+    own=any(k in ' '.join(x['w'] for x in c['words']).lower() for k in ('ombo','claat'))   # Dougie's own BOMBOCLAAT is his line; anyone else's is a shout bleeding in
+    ws=[w for w in S if a<=w['start']<=min(b,nxt-0.05) and (own or not any(k in w['text'].lower() for k in ('ombo','umbo','umba')))]
     n=len(c['words'])
+    if n>len(ws) and any(w['w'].lower().startswith('bombo') and len(w['w'])<9 for w in c['words']):   # a split 'bombo... claat' comes back as one word: split it back at its middle
+        ws=[x for w in ws for x in ([dict(w,end=(w['start']+w['end'])/2),dict(w,start=(w['start']+w['end'])/2)] if 'claat' in w['text'].lower() and len(w['text'])>8 else [w])]
     # patois vs Scribe: 'enuh' comes back as 'you know' (extra words: the last caption word spans them all); an unvoiced 'Shh!' is not heard (missing leading words sit just before the first heard one)
     if len(ws)>n:   # extras merge into the last word only while they run on without a gap (> 0.4 s gap = the next cue's words)
         k=n

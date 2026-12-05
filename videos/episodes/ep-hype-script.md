@@ -115,4 +115,5 @@ Estimated cost: ~3k credits for voices and SFX (15k left), plus the new voices t
 ## Build notes (step 3)
 - Voices: Kevin (hero, patois + Jamaican accent tag); Dougie = Uncle Rio; librarian = Paulette; interviewer = Erinski; examiner = Osmond; dentist = Dr Sheila McKenzie (added from the Voice Library).
 - Music: TIKI TIKI (owner's choice), its drop on Day 1's first "PULL UP!". Timeline 77.4 s (`hype-src/timeline.json`).
+- v2 (owner): the hype men's signature shout is "BOMBOCLAAT!" (was "PULL UP!"), and Dougie's sleepy END line is "Mm... bombo... claat."
 - Changes from the script: the Day 3 "Shh!" came out unvoiced, so the caption starts at "Mi beg yuh"; the baby is held at his waist (at the chest it hid his face).

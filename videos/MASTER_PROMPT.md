@@ -511,3 +511,8 @@ Each item below is a bug that actually happened. Avoid it while building; tick i
 - **Held babies/props in front shots** block the face at chest height: hold them at the waist (face clear above) and test-frame the shot.
 - **A card on a raised forearm** shows its back: rotate the board (0, π, π) while raised (see 9.13).
 - **The mid-line `//` comment struck again** (part_c3: it cut off the rest of the baby code). Comments on their own line, every time.
+
+### 9.25 Hype men v2: the signature shout is BOMBOCLAAT (Dec 2026)
+- **Owner's note:** the hype men shout "BOMBOCLAAT!" instead of "PULL UP!". The episode's catchphrase should be the series' word, not a generic hype line.
+- **Swapping a signature take:** keep the new take as long as the old one, or the next cue collides. The first stretched "BOMBO-CLAAAAT!" ran 2.4 s; asking for "short and punchy, one quick blast" gave 1.1 s and fit the old slot, so no animation timing moved.
+- **Captions:** `fix_spans.py` used to drop every "bombo" word as a stray shout. Now only lines that don't contain the word drop it. Scribe hears a split "bombo... claat" as one word, so that word is split back at its middle.

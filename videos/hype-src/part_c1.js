@@ -14,7 +14,7 @@ function heroEgg(O) { const h = Y.hero; const reach = eIO(seg(O, 0.15, 0.45)) * 
 shot(0, 2.4, 'yard', { ease: 'lin', p0: [2.7, 2.55, 8.9], p1: [2.75, 2.55, 8.3], l0: [2.8, 2.85, 0.3], fov: 34, shift: 0.0 }, (lt, O) => { yardBase(O); heroEgg(O); }, { grade: 'yard', dof: 0.12 });
 shot(2.4, 3.3, 'yard', { ease: 'lin', p0: [3.7, 1.3, 4.9], p1: [3.8, 1.28, 4.6], l0: [4.85, 1.05, 1.4], fov: 38 }, (lt, O) => { yardBase(O); heroEgg(O); }, { grade: 'yard', mblur: (O) => (O < 2.55 ? 3 : 1) });
 shot(3.3, TL[1].t, 'yard', { ease: 'lin', p0: [2.85, 2.25, 4.7], p1: [2.82, 2.25, 4.3], l0: [2.8, 2.35, 0.3], fov: 40 }, (lt, O) => { yardBase(O); heroEgg(O); }, { grade: 'yard' });
-// ===== DAY 1: one hype man. He pegs a shirt; Dougie vaults the zinc fence: "PULL UP!" =====
+// ===== DAY 1: one hype man. He pegs a shirt; Dougie vaults the zinc fence: "BOMBOCLAAT!" =====
 const T1 = tS(1); const HL = V([-0.9, 0, 0.6]); const DL = V([0.55, 0, -1.15]);
 const VAULT = [T1 + 0.35, T1 + 0.85];
 function dougieVault(O, P = Y.dougie, expr) { const u = seg(O, VAULT[0], VAULT[1]); let pos, legs = null;
