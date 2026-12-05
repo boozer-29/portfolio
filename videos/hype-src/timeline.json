@@ -1,0 +1,279 @@
+{
+ "TITLE": 4.6,
+ "DUR": 77.4,
+ "PAUSES": {},
+ "CUTS": {
+  "lib": [
+   1.0,
+   1.85
+  ]
+ },
+ "title_audio": [
+  {
+   "file": "h0",
+   "at": 0.4,
+   "on": 0.53,
+   "end": 3.55
+  }
+ ],
+ "steps": [
+  {
+   "day": 1,
+   "t0": 4.6,
+   "t1": 11.0,
+   "value": "1",
+   "cmp": "\u2248 ONE FRIEND WHO GASSES YOU UP",
+   "status": "",
+   "setup": "Day 1. He gets a hype man.",
+   "setup_on": 4.95,
+   "punch": "Unpaid.",
+   "punch_on": 6.89,
+   "audio": [
+    {
+     "file": "pu",
+     "at": 5.5,
+     "on": 5.62,
+     "end": 6.48
+    },
+    {
+     "file": "d1",
+     "at": 6.6,
+     "on": 6.9,
+     "end": 8.66
+    },
+    {
+     "file": "h1",
+     "at": 8.8,
+     "on": 8.9,
+     "end": 9.96
+    }
+   ]
+  },
+  {
+   "day": 3,
+   "t0": 11.0,
+   "t1": 19.6,
+   "value": "4",
+   "cmp": "\u2248 A LIBRARY AT 120 dB",
+   "status": "",
+   "setup": "Libraries ask for silence: 40 decibels.",
+   "setup_on": 11.35,
+   "punch": "An air horn is 120.",
+   "punch_on": 13.81,
+   "audio": [
+    {
+     "file": "pu",
+     "at": 11.7,
+     "on": 11.82,
+     "end": 12.68
+    },
+    {
+     "file": "lib",
+     "at": 13.2,
+     "on": 13.31,
+     "end": 16.95
+    },
+    {
+     "file": "h3",
+     "at": 17.2,
+     "on": 17.24,
+     "end": 19.48
+    }
+   ]
+  },
+  {
+   "day": 5,
+   "t0": 19.6,
+   "t1": 29.2,
+   "value": "16",
+   "cmp": "\u2248 A WHOLE FOOTBALL SQUAD",
+   "status": "",
+   "setup": "The average job interview lasts 40 minutes.",
+   "setup_on": 19.95,
+   "punch": "His lasts 40 seconds.",
+   "punch_on": 22.57,
+   "audio": [
+    {
+     "file": "iv1",
+     "at": 20.1,
+     "on": 20.25,
+     "end": 22.23
+    },
+    {
+     "file": "h5",
+     "at": 22.45,
+     "on": 22.49,
+     "end": 23.53
+    },
+    {
+     "file": "ch_humble",
+     "at": 23.45,
+     "on": 24.23,
+     "end": 26.33
+    },
+    {
+     "file": "iv2",
+     "at": 27.1,
+     "on": 27.31,
+     "end": 28.5
+    }
+   ]
+  },
+  {
+   "day": 8,
+   "t0": 29.2,
+   "t1": 37.0,
+   "value": "128",
+   "cmp": "\u2248 2 PACKED BUSES",
+   "status": "",
+   "setup": "Day 8. Driving test.",
+   "setup_on": 29.55,
+   "punch": "He checks his mirror. Once.",
+   "punch_on": 31.25,
+   "audio": [
+    {
+     "file": "pu",
+     "at": 30.1,
+     "on": 30.22,
+     "end": 31.08
+    },
+    {
+     "file": "ex",
+     "at": 32.6,
+     "on": 32.67,
+     "end": 36.8
+    }
+   ]
+  },
+  {
+   "day": 13,
+   "t0": 37.0,
+   "t1": 45.4,
+   "value": "4,096",
+   "cmp": "\u2248 A FULL CRUISE SHIP",
+   "status": "",
+   "setup": "The dentist needs total silence.",
+   "setup_on": 37.35,
+   "punch": "4,096 men hold their breath.",
+   "punch_on": 39.53,
+   "audio": [
+    {
+     "file": "dn",
+     "at": 39.4,
+     "on": 39.4,
+     "end": 41.44
+    },
+    {
+     "file": "sh_dent",
+     "at": 43.0,
+     "on": 43.0,
+     "end": 44.85
+    }
+   ]
+  },
+  {
+   "day": 16,
+   "t0": 45.4,
+   "t1": 53.0,
+   "value": "32,768",
+   "cmp": "\u2248 JAMAICA'S NATIONAL STADIUM",
+   "status": "",
+   "setup": "Day 16. His hype men need a stadium.",
+   "setup_on": 45.75,
+   "punch": "He's tying his shoelace.",
+   "punch_on": 48.09,
+   "audio": [
+    {
+     "file": "pu",
+     "at": 46.0,
+     "on": 46.12,
+     "end": 46.98
+    },
+    {
+     "file": "sh_mc",
+     "at": 48.4,
+     "on": 48.46,
+     "end": 52.08
+    }
+   ]
+  },
+  {
+   "day": 20,
+   "t0": 53.0,
+   "t1": 59.6,
+   "value": "524,288",
+   "cmp": "\u2248 ALL OF KINGSTON",
+   "status": "",
+   "setup": "A sneeze leaves your nose at 160 km/h.",
+   "setup_on": 53.35,
+   "punch": "His 'BLESS UP' goes faster.",
+   "punch_on": 55.77,
+   "audio": [
+    {
+     "file": "hS",
+     "at": 53.5,
+     "on": 53.61,
+     "end": 56.26
+    },
+    {
+     "file": "ch_bless",
+     "at": 54.8,
+     "on": 56.4,
+     "end": 57.66
+    }
+   ]
+  },
+  {
+   "day": 23,
+   "t0": 59.6,
+   "t1": 66.8,
+   "value": "4,194,304",
+   "cmp": "\u2248 MORE THAN ALL OF JAMAICA",
+   "status": "",
+   "setup": "Jamaica has 2.8 million people.",
+   "setup_on": 59.95,
+   "punch": "His hype men are now standing in the sea.",
+   "punch_on": 62.09,
+   "audio": [
+    {
+     "file": "pu",
+     "at": 60.4,
+     "on": 60.52,
+     "end": 61.38
+    },
+    {
+     "file": "h23",
+     "at": 63.9,
+     "on": 64.03,
+     "end": 66.13
+    }
+   ]
+  },
+  {
+   "day": "END",
+   "t0": 66.8,
+   "t1": 77.1,
+   "value": "67,108,864",
+   "cmp": "\u2248 THE WHOLE UK",
+   "status": "",
+   "setup": "Day 27. He does something truly heroic.",
+   "setup_on": 67.15,
+   "punch": "Nobody's watching.",
+   "punch_on": 69.61,
+   "audio": [
+    {
+     "file": "dEnd",
+     "at": 71.2,
+     "on": 71.42,
+     "end": 74.13
+    },
+    {
+     "file": "hEnd",
+     "at": 74.7,
+     "on": 74.74,
+     "end": 76.17
+    }
+   ]
+  }
+ ]
+}

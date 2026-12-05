@@ -492,3 +492,22 @@ Each item below is a bug that actually happened. Avoid it while building; tick i
   in `dialogue.json` after `fix_spans.py`, not to the TTS alignment.
 - **Line-specific mixer hacks go stale when a take is replaced:** `CUTS['h0']`, `LIFT['h1']` and the inserted "Of course" caption word were tied to the old takes.
   Remove them whenever that line is regenerated. `part_a.js` `STEPS` is a pasted copy of `timeline.json`: re-sync it after changing caption text.
+
+### 9.24 Hype-men episode: build mistakes (Dec 2026)
+- **Voices ran out** (9.19 warned): every account voice was already used. With the owner's OK, 5 Jamaican voices were added from the Voice Library through the API
+  (`POST /v1/voices/add/{public_owner_id}/{voice_id}`, names prefixed with the episode). Search `GET /v1/shared-voices?accent=jamaican` first; it is free.
+- **Scribe-check all takes in one call:** stitch every take with 1.5 s gaps (build the ffmpeg command in Python: in zsh `"[$i:a]"` is a path modifier and silently breaks the filter).
+- **Patois vs Scribe:** "enuh" comes back as "you know", an unvoiced "Shh!" isn't heard. `fix_spans.py` now maps extra Scribe words onto the last caption word and puts
+  missing leading words just before the first heard one; a word the take never voices is dropped from the caption (`DROPW`, applied to every cue).
+- **Take edges:** a lone click in a take's last 20 ms read as speech (`endof` now needs 5 loud frames in a row); a take with a 1.6 s silent lead-in ("BLESS UP!") needs its cue
+  pulled earlier by its own onset, or the reaction lands 2 s late.
+- **Raised-arm poses are wide:** hype men with horns up span ~1.9 units. Stand them ≥ 2.2 apart or stagger them in depth (1 m).
+- **Crowds through one door collide with everyone:** start the crowd off-stage, send the lead character in first, give each extra a straight path that clears him, and clamp any
+  "carry" move so nobody walks through a wall.
+- **Runners and parked cars:** pick, per extra, the hedge whose straight path to its spot misses every car footprint (`hitsCar` in the car-park set), and keep a clear lane for the close-up camera.
+- **Seats:** hips = seat top + 0.255 (`SEATED(y)`); turn the chair with the sitter (a turned sitter's back corner pokes through an unturned chair back).
+  Two people side by side need ≥ 1.3 between centres (shoulders span 1.26): the learner car had to be widened to 2.6.
+- **Dives:** with the arms angled down the head leads and hits what he's catching. Superman arms (overhead) put the hands ~0.5 ahead of the head; derive take-off/catch/landing from that.
+- **Held babies/props in front shots** block the face at chest height: hold them at the waist (face clear above) and test-frame the shot.
+- **A card on a raised forearm** shows its back: rotate the board (0, π, π) while raised (see 9.13).
+- **The mid-line `//` comment struck again** (part_c3: it cut off the rest of the baby code). Comments on their own line, every time.
