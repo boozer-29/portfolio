@@ -1,6 +1,4 @@
-# ElevenLabs TTS (eleven_v3, with timestamps) for each line, once. Check them with ../tools/whisper_lines.py (free) — Scribe only for the final mix.
-# usage: python3 gen_tts.py [keys...]   (ELEVENLABS_API_KEY from env)
-import json, base64, subprocess, sys, os
+# "What if your hype men doubled every day?" — every voice line and SFX prompt, generated once by ../kit/run.sh voices
 LINES = {   # Hype men (script approved 2026-12-05). Kevin = hero, always [strong Jamaican accent, thick patois]; Dougie = Uncle Rio; librarian = Paulette;
             # interviewer = Erinski; examiner = Osmond; dentist = Dr Sheila McKenzie (all new to the series, added from the Voice Library)
  'h0': ('eRcsJdPMOM0mtGC03ul7', '[strong Jamaican accent, thick patois, deadpan, proud, then disappointed] Mi just crack a egg wid one hand... Nobody see it.'),
@@ -25,16 +23,20 @@ LINES = {   # Hype men (script approved 2026-12-05). Kevin = hero, always [stron
  'ex': ('7oYxdwScIOJFps2lOXJ0', '[desperate, begging, panicking driving examiner] You pass! You pass! Just make dem stop!'),
  'dn': ('Mixqa5Edc5YiKtR1Z6NG', '[gentle, calm dentist] Okay... and rinse, please.'),
 }
-KEY = os.environ.get('ELEVENLABS_API_KEY', 'dummy')
-only = sys.argv[1:] or list(LINES)
-for k in only:
-    vid, text = LINES[k]
-    if os.path.exists(f'audio/{k}.mp3'): print('skip', k); continue
-    body = json.dumps({'text': text, 'model_id': 'eleven_v3'})
-    r = subprocess.run(['curl', '-sS', '-H', 'xi-api-key: ' + KEY, '-H', 'Content-Type: application/json', '-d', body, f'https://api.elevenlabs.io/v1/text-to-speech/{vid}/with-timestamps?output_format=mp3_44100_128'], capture_output=True, text=True)
-    try: j = json.loads(r.stdout)
-    except Exception: print(k, 'ERR', r.stdout[:300]); continue
-    if 'audio_base64' not in j: print(k, 'ERR', json.dumps(j)[:300]); continue
-    open(f'audio/{k}.mp3', 'wb').write(base64.b64decode(j['audio_base64']))
-    json.dump(j['alignment'], open(f'audio/{k}.json', 'w'))
-    print(k, 'ok')
+
+# ambience beds + SFX (ElevenLabs sound generation): name -> (prompt, seconds)
+SFX = {'air_horn': ('a loud dancehall air horn, three quick blasts, BRAAP BRAAP BRAAAP, sound system style', 2.5),
+       'amb_yard': ('a sunny Caribbean back yard in the morning, roosters, birds, a goat, a reggae radio playing faintly next door', 7),
+       'amb_library': ('a quiet library, soft air conditioning hum, pages turning, a clock ticking, someone coughing quietly', 6),
+       'amb_office': ('a quiet office interview room, air conditioning hum, distant keyboard typing, a phone ringing far away', 6),
+       'amb_carpark': ('a driving test car park, a small car engine idling, an indicator ticking, birds, distant traffic', 6),
+       'amb_dentist': ('a dentist surgery, a dental drill whining in the next room, a suction tube, soft waiting room radio', 6),
+       'amb_stadium': ('a packed football stadium chanting and cheering, drums, dancehall air horns, a huge excited crowd', 8),
+       'amb_sea': ('a huge crowd chanting by the sea, waves crashing, distant air horns, wind', 7),
+       'books_fall': ('hundreds of books toppling off library shelves one after another like dominoes, thuds and paper flapping', 3),
+       'door_burst': ('an office door bursting open, a crowd of men rushing in cheering and stomping', 2.5),
+       'glass_blast': ('windows blowing in from a massive blast of air horns, glass shattering', 2.5),
+       'egg_sizzle': ('an egg cracked into a hot frying pan, sizzling', 2),
+       'goat': ('a single goat bleating, unimpressed', 1.5),
+       'stomp_rumble': ('an entire stadium jumping at the same time, a thunderous stomp rumble, metal stands shaking', 3),
+       'sneeze_roar': ('half a million people roaring BLESS UP across a whole city, a rolling wave of noise, car alarms going off, metal lids popping', 5)}

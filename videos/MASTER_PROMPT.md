@@ -552,3 +552,15 @@ Each item below is a bug that actually happened. Avoid it while building; tick i
   - A tree blob sat in the tea shot.
   - In the END shots the baby covered faces (cut moved, baby sits lower, camera re-angled).
 - **Rule kept breaking:** a trailing `// comment` added mid-line in a one-line function swallowed the rest of the line twice (once in Python, once in JS). Put comments on their own line, always.
+
+### 9.27 The episode kit (Dec 2026)
+New episodes start with `python3 kit/new_episode.py <slug> "<premise>"` and run through `../kit/run.sh <step>` (see kit/README.md). Fix a shared bug once, in `kit/`, never in an episode copy.
+- **Proving a refactor:** GPU and swiftshader frames are not pixel-repeatable. The same frame rendered twice differs by 0.3–1.0 per pixel on average, and some single renders are noisier still. Prove a refactor with data instead:
+  - hash the scene state (world matrices and instance matrices) at many sample times;
+  - compare timeline.json, dialogue.json and captions_per_frame.json byte for byte;
+  - compare the mix.wav md5;
+  - compare frames only against the repeat-noise band.
+- **Slicing a file into parts:** check the last line too. Dropping part_d's final fetch/fonts line meant `window.READY` never fired, so every tool timed out with no page error.
+- **Two parts declaring the same top-level name** (`HEROES`, `SOLIDS`) breaks the bundle. Episode helpers get an episode prefix (`HYPE_SOLIDS`).
+- **The mixer's synth SFX come from one seeded RNG, in call order.** Adding or reordering `click()`, `noise()` or `swish()` calls changes every later sound. That is expected; just don't expect an old md5 afterwards.
+

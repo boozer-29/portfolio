@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const CHROME = process.env.CHROME || (require('fs').existsSync('/Applications/Google Chrome 2.app') ? '/Applications/Google Chrome 2.app/Contents/MacOS/Google Chrome' : undefined);
 
 const http = require('http'); const fs = require('fs'); const path = require('path');
-const ROOT = __dirname;
+const ROOT = process.cwd();
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };
 const srv = http.createServer((q, r) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); });
 (async () => {

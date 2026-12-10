@@ -42,7 +42,7 @@ The quality is already there. The channel needs more tries, better premises, and
 
 ## Phase 1 — Weeks 1–4: find the hit (target: 3–4 reels a week)
 **1. Make production 3× faster.** Today one episode takes several sessions. Video rendering only takes ~3 min (82 ms a frame), so it isn't the bottleneck; scripting and fixing are.
-- [ ] Turn `hype-src` into a reusable **episode kit** (`kit/`). It holds:
+- [x] Turn `hype-src` into a reusable **episode kit** (`kit/`, done 11 Dec 2026; see kit/README.md). It holds:
   - the rig and expressions, crowds and props;
   - `shot()`, the grades and the stat card;
   - the audio pipeline: TTS → timeline → mix → Scribe → captions;

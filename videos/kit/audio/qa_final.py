@@ -1,5 +1,7 @@
 # Full QA on the finished MP4. Every check must pass.
 import json, subprocess, sys, os, numpy as np
+sys.path.insert(0, os.getcwd()); import story
+KA = os.path.dirname(os.path.abspath(__file__))   # the kit's audio scripts
 from PIL import Image
 MP4 = sys.argv[1]; FR = sys.argv[2]
 ok = True
@@ -47,12 +49,12 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', MP4, '-vn', '-ac', '1', '-b
 subprocess.run('curl -sS -H "xi-api-key: ' + os.environ.get('ELEVENLABS_API_KEY', 'dummy') + '" -F model_id=scribe_v1 -F file=@final_check.mp3 -F timestamps_granularity=word https://api.elevenlabs.io/v1/speech-to-text -o mix_stt.json', shell=True, check=True)
 txt = json.load(open('mix_stt.json'))['text']; print('   transcript of the MP4:', txt)
 shouts = sum(('ombo' in w['text'].lower() or 'omba' in w['text'].lower() or 'bomb' in w['text'].lower() or 'umbo' in w['text'].lower() or 'claa' in w['text'].lower() or 'clat' in w['text'].lower()) for w in json.load(open('mix_stt.json'))['words'] if w['type'] == 'word')
-check('BOMBOCLATs heard (wind-ups, Dougie, crowd chants, Kevin x2, sleepy)', shouts >= 7, shouts)
-for line in ['nobody see it', 'peg the shirt', 'peg', 'out now', 'library', 'biggest weakness', 'too humble', 'when can you start', 'you pass', 'rinse', 'come again', 'bless up', 'encouragement', 'catch a baby']:
+check(f"BOMBOCLATs heard ({story.QA.get('bomboclat_note', '')})", shouts >= story.QA.get('min_bomboclats', 0), shouts)
+for line in story.QA.get('lines', []):
     check(f'line heard: "{line}"', f' {line.lower()}' in ' ' + txt.lower().replace('.', ' ').replace(',', ' ').replace('?', ' ').replace('!', ' ').replace('  ', ' '))
-r = subprocess.run([sys.executable, 'verify_captions.py'], capture_output=True, text=True).stdout; print('  ', r.strip().replace('\n', '\n   '))
+r = subprocess.run([sys.executable, os.path.join(KA, 'verify_captions.py')], capture_output=True, text=True).stdout; print('  ', r.strip().replace('\n', '\n   '))
 check('captions: 0 errors (no text without voice, no voice without text, none late)', 'ERRORS: 0' in r)
-s = subprocess.run([sys.executable, 'snr_check.py'], capture_output=True, text=True).stdout
+s = subprocess.run([sys.executable, os.path.join(KA, 'snr_check.py')], capture_output=True, text=True).stdout
 med = [float(l.split('SNR')[1].split('/')[1].split()[0]) for l in s.splitlines() if 'SNR' in l and '/' in l and not l.startswith(('cue', 'WORST'))]
 check('every line sits above the music (median SNR >= 7.5 dB)', min(med) >= 7.5, f'min median {min(med)} dB')
 print('\nALL CHECKS PASSED' if ok else '\nSOME CHECKS FAILED')

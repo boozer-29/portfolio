@@ -1,0 +1,12 @@
+node_modules
+ep.js
+_steps.js
+index.html
+*.wav
+frames/
+test/
+mix_stt.json
+captions_per_frame.json
+final_check.mp3
+*_phone_copy.mp4
+__pycache__/
