@@ -60,15 +60,15 @@ function drawMV(T) {   // STYLE BREAK: dancehall music video. Colour gels, a rou
   g.textAlign = 'right'; g.font = 'italic 900 46px Montserrat'; g.fillStyle = '#fff'; g.shadowColor = '#ff3ad8'; g.shadowBlur = 18; g.fillText('HYPE TV', W - SAFE_R - 6, 300); g.font = '700 20px InterW'; g.shadowBlur = 0; g.fillStyle = '#3ae8ff'; g.fillText('● EXCLUSIVE', W - SAFE_R - 6, 330); g.restore(); }
 // ---------------------------------------------------------------- grading / compositing
 const GRADES = {
-  yard: { f: 'saturate(1.2) contrast(1.06) brightness(1.05)', tint: 'rgba(255,210,130,0.12)', mode: 'soft-light', vig: 0.3 },
-  library: { f: 'saturate(1.08) contrast(1.1) brightness(1.03)', tint: 'rgba(255,180,100,0.13)', mode: 'soft-light', vig: 0.5 },
-  office: { f: 'saturate(1.02) contrast(1.06) brightness(1.04)', tint: 'rgba(150,190,255,0.08)', mode: 'soft-light', vig: 0.32 },
-  carpark: { f: 'saturate(1.15) contrast(1.06) brightness(1.05)', tint: 'rgba(255,220,160,0.08)', mode: 'soft-light', vig: 0.28 },
-  dentist: { f: 'saturate(0.95) contrast(1.1) brightness(1.04)', tint: 'rgba(120,220,230,0.14)', mode: 'soft-light', vig: 0.55 },
+  yard: { f: 'saturate(0.90) contrast(1.06) brightness(1.05)', tint: 'rgba(255,210,130,0.12)', mode: 'soft-light', vig: 0.3 },
+  library: { f: 'saturate(0.90) contrast(1.1) brightness(1.03)', tint: 'rgba(255,180,100,0.13)', mode: 'soft-light', vig: 0.5 },
+  office: { f: 'saturate(0.90) contrast(1.06) brightness(1.04)', tint: 'rgba(150,190,255,0.08)', mode: 'soft-light', vig: 0.32 },
+  carpark: { f: 'saturate(0.90) contrast(1.06) brightness(1.05)', tint: 'rgba(255,220,160,0.08)', mode: 'soft-light', vig: 0.28 },
+  dentist: { f: 'saturate(0.85) contrast(1.1) brightness(1.04)', tint: 'rgba(120,220,230,0.14)', mode: 'soft-light', vig: 0.55 },
   stadium: { f: 'saturate(1.35) contrast(1.15) brightness(1.08)', tint: 'rgba(255,60,220,0.1)', mode: 'soft-light', vig: 0.4 },
-  city: { f: 'saturate(1.18) contrast(1.05) brightness(1.05)', tint: 'rgba(255,210,150,0.1)', mode: 'soft-light', vig: 0.3 },
-  island: { f: 'saturate(1.25) contrast(1.05) brightness(1.06)', tint: 'rgba(120,220,255,0.08)', mode: 'soft-light', vig: 0.3 },
-  dusk: { f: 'saturate(1.1) contrast(1.1) brightness(1.02)', tint: 'rgba(255,120,160,0.14)', mode: 'soft-light', vig: 0.55 },
+  city: { f: 'saturate(0.90) contrast(1.05) brightness(1.05)', tint: 'rgba(255,210,150,0.1)', mode: 'soft-light', vig: 0.3 },
+  island: { f: 'saturate(0.90) contrast(1.05) brightness(1.06)', tint: 'rgba(120,220,255,0.08)', mode: 'soft-light', vig: 0.3 },
+  dusk: { f: 'saturate(0.90) contrast(1.1) brightness(1.02)', tint: 'rgba(255,120,160,0.14)', mode: 'soft-light', vig: 0.55 },
 };
 function setCam(sh, T, O) {
   const c = window.CAMOVR ? { ...sh.cam, ...window.CAMOVR, p1: null, l1: null, pf: null, lf: null } : sh.cam; const lt = clamp((T - sh.t0) / (sh.t1 - sh.t0)); const e = EASE[c.ease || 'out'](lt);
@@ -92,7 +92,7 @@ export function renderFrame(Oreal) {
     sh.setup(ltk, Ok, Ok); setCam(sh, Ok, Ok);
     HEROES.forEach(P => P.strings.forEach((s, i) => s.rotation.set(0.2 * Math.sin(Ok * 9 + i), 0, 0.12 * Math.sin(Ok * 7 + i))));
     { const sc = DIALOGUE.find(c => c.kind === 'shout' && c.speaker === 'hero' && spanHit(c, Ok)); if (sc) { const kk = clamp((Ok - sc.spans[0][0]) / 0.12) * clamp((sc.spans[0][1] + 0.03 - Ok) / 0.1); HEROES.forEach(P => { [P.mLine, P.mGrin, P.teeth, P.cL, P.cR].forEach(m => m.visible = false); P.mO.visible = true; P.mO.scale.set(1.25, 0.5 + 1.1 * kk + 0.12 * Math.sin(Ok * 30), 1); P.brows.forEach(b => { b.position.y = 0.49 + 0.07 * kk; }); P.neck.rotation.x -= 0.16 * kk; }); } }
-    renderer.render(S[sh.scene].sc, cam);
+    draw3D(S[sh.scene].sc, cam);
     if (nb > 1) { actx.globalAlpha = 1 / (nb - k); actx.drawImage(glc, 0, 0, W, H); actx.globalAlpha = 1; }
   }
   const SRC = nb > 1 ? accC : glc;

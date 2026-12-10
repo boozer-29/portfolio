@@ -47,4 +47,12 @@ for c in D:
     hw=[w['start'] for w in S if c['spans'] and a<=w['start']<c['spans'][0][0]-0.1 and any(k in w['text'].lower() for k in ('omb','umb','mbo'))]
     if hw: c['spans'][0][0]=round(min(hw)-0.03,3)
     print('shout',c['file'],c['spans'])
+# Scribe merges the layered crowd chants (and runs the sea chant into Kevin's next line): pin those words to the measured audio (MASTER_PROMPT 9.26)
+PIN = {'Bum-bum-bum-bum...': [('Bum-bum-bum-bum...', 29.96, 31.05), ('BOMBOCLAAT!', 31.72, 32.66)],
+       'Bombo...': [('Bombo...', 60.8, 61.85), ('claaat...', 61.9, 63.6)],
+       'Mi just did want': [('Mi', 64.14, 64.34), ('just', 64.42, 64.58), ('did', 64.62, 64.76), ('want', 64.82, 65.06), ('a', 65.08, 65.14), ('likkle', 65.18, 65.38), ('encouragement.', 65.44, 66.38)]}
+for c in D:
+    key=next((k for k in PIN if ' '.join(w['w'] for w in c['words']).startswith(k)),None)
+    if key and c['words'][0]['t']>29:
+        c['words']=[{'w':w,'t':t,'e':e} for w,t,e in PIN[key]]; c['spans']=[[PIN[key][0][1]-0.06,PIN[key][-1][2]+0.1]] if key!='Bum-bum-bum-bum...' else [[29.9,31.08],[31.66,32.76]]   # the silent beat before the heave stays uncaptioned; print('pinned',key,c['spans'])
 json.dump(D,open('dialogue.json','w'),indent=1)

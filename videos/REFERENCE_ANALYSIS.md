@@ -94,3 +94,16 @@ a "BOMBO COLA — TASTE THE CLAT" billboard · two Jamaican elders watching TV o
 13. **Physical destruction you can read:** planks, glass, dust clouds, shockwave rings, cracked glowing crust, debris arcs, speed streaks.
 14. **Big set pieces at scale:** dense instanced cities, Earth from orbit with clouds and city lights, rings, black hole with an accretion disk.
 15. **Text:** the same stat block we use + a 1–2 line italic diary caption directly under it (Lora italic), and a status pill that escalates (CASUAL → CHIMNEY).
+
+## Audio study: how @polystoriesdaily says BOMBOCLAT (16 reels, Dec 2026)
+Method: Demucs vocal stems plus Scribe word times, 150 bomboclats measured. Raw files are in `../../videos/references/polystories/` (sep/, stt/, clips/).
+- **Duration:** median 0.82 s (10th-90th percentile 0.56-1.33 s). It's one quick word; the long held ones (3-8 s) are rare, and each is a set-piece gag.
+- **Pitch:** median 220 Hz. It rises on "BO" (about 270-300 Hz), then falls steadily through "claat" to about 110-150 Hz. Sing-song and amused, not shouted.
+- **Mix:** median voice is about 8 dB over the music, dry, with no effects.
+- **Comedy structure:**
+  - "Bombo." (wind-up, about 0.6 s) → "Bomboclat." on the payoff.
+  - Held "Bombooooo..." → "Clat" on the release.
+  - A sound replacing "clat": a burp, a sneeze, or "Bum-bum-bum-bum... clat".
+  - Varied every time: "Me bomboclaat?", "Tsk, bumboclaat", "Hmm, bomboclat".
+  - Followed by a short patois tag ("Mi can't stop it!").
+- **On screen:** bomboclats aren't the text hook. The stat block and the diary caption carry the visuals.

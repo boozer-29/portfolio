@@ -117,3 +117,12 @@ Estimated cost: ~3k credits for voices and SFX (15k left), plus the new voices t
 - Music: TIKI TIKI (owner's choice), its drop on Day 1's first "PULL UP!". Timeline 77.4 s (`hype-src/timeline.json`).
 - v2 (owner): the hype men's signature shout is "BOMBOCLAAT!" (was "PULL UP!"), and Dougie's sleepy END line is "Mm... bombo... claat."
 - Changes from the script: the Day 3 "Shh!" came out unvoiced, so the caption starts at "Mi beg yuh"; the baby is held at his waist (at the chest it hid his face).
+
+## v3 (reference-style bomboclats, Dec 2026)
+- Day 1: Dougie says "Bombo." on the vault and a sing-song "Bomboclaaat." on the landing, then a short horn BRAP.
+- Day 3: Dougie whispers "Bombo." and the whole crowd answers "BOMBOCLAAT!" (a stacked multi-voice chant).
+- Day 8: the crowd heaves the car to "Bum-bum-bum-bum... BOMBOCLAAT!" as it lifts.
+- Day 16: Dougie's "Bombo." is finished by Kevin's MC "BOMBO-CLAAAT! Wheel an' come again!"
+- Day 23: millions at sea chant "Bombo... claaat..." far away (captioned HYPE MEN).
+- END: Dougie's sleepy "Mm... bombo... claat." is unchanged.
+- Kevin's own shouts (dentist, MC) are kept in his voice.

@@ -516,3 +516,39 @@ Each item below is a bug that actually happened. Avoid it while building; tick i
 - **Owner's note:** the hype men shout "BOMBOCLAAT!" instead of "PULL UP!". The episode's catchphrase should be the series' word, not a generic hype line.
 - **Swapping a signature take:** keep the new take as long as the old one, or the next cue collides. The first stretched "BOMBO-CLAAAAT!" ran 2.4 s; asking for "short and punchy, one quick blast" gave 1.1 s and fit the old slot, so no animation timing moved.
 - **Captions:** `fix_spans.py` used to drop every "bombo" word as a stray shout. Now only lines that don't contain the word drop it. Scribe hears a split "bombo... claat" as one word, so that word is split back at its middle.
+
+### 9.26 Hype men v3: bomboclats and look learned from @polystoriesdaily (Dec 2026)
+- **Study method:** pull reels with yt-dlp (`DYLD_LIBRARY_PATH=/opt/homebrew/opt/expat/lib`), split the vocals with Demucs (`--two-stems=vocals -d mps`), find every bomboclat with Scribe word times, then measure each one on the vocal stem. 150 bomboclats across 16 reels.
+- **How their BOMBOCLAT sounds:**
+  - About 0.8 s long (most fall between 0.56 and 1.33 s). It's one quick word, not a stretched yell.
+  - The pitch is sing-song: it jumps up on "BO" (~280-300 Hz), slides down through "claat" and ends low (~110-150 Hz).
+  - It's dry, with no megaphone or band-pass, and sits about 8 dB over the music.
+  - It's split for comedy: "Bombo." on the wind-up, "Bomboclat." on the hit. Sometimes it's a held "Bombooooo..." released on the payoff, or "Bum-bum-bum-bum... clat".
+  - It's never the same take twice: questioning "Bomboclaat?", "Tsk, bumboclaat", sleepy, sneezed.
+  - Bomboclats aren't the on-screen hook. Their reels show only the stat block and the diary caption.
+- **What we changed:**
+  - Dougie's megaphone BOMBOCLAAT is replaced by a "Bombo." wind-up (`pb`) plus a sing-song "Bomboclaaat." (`pu`, prompt: "sing-song, amused, one quick word, the pitch jumps up then slides down").
+  - Day 3: Dougie says "Bombo." and the crowd answers "BOMBOCLAAT!".
+  - Day 8: a heave chant, "Bum-bum-bum-bum... BOMBOCLAAT!" on the lift.
+  - Day 16: Dougie's "Bombo." is finished by Kevin's MC "BOMBO-CLAAAT!".
+  - Day 23: a far-off sea chant (low-passed with echo).
+  - END: the sleepy one.
+  - Each bomboclat gets +3 dB, and the music dips 5 dB under it. The air horns moved off the words.
+- **Crowd chants are built, not single takes.** One voice with chorus copies sounds like one man. Stack 3-4 takes from different voices and prompts, align them on their onsets, and pitch each ±6%.
+  - Then trim the tail. A stacked take rings longer than its slot and collides with the next line (timeline.py catches it).
+- **Scribe merges layered chants** ("Bumbo Clarke", or the sea chant swallowing Kevin's "Mi"). Pin those words in `fix_spans.py` PIN to times measured on the stem.
+  - Captions must not hold over the silent beat before a payoff, so split that span in two.
+- **Order matters:** the render reads `dialogue.json` at start-up. Run Scribe, `fix_spans`, `capcheck` and `verify_captions` **before** the full render, never after.
+- **Look upgrade (closer to their renders):**
+  - GTAO ambient occlusion through an EffectComposer (`draw3D`), plus `flatShading` for faceted bevels.
+  - Heads get a nose, ears, white eye whites with dark pupils, and heavy brows.
+  - Grades are desaturated to about 0.9 (the stadium stays loud).
+  - Instanced crowd figures now have arms, hands, faces and real air horns (white canister plus trumpet) instead of headless pillars and party hats.
+- **Mistakes fixed in this pass:**
+  - The title caption covered the face (camera look-at lowered).
+  - The office close-up cropped the head; the crowd camera was too close.
+  - The dentist's hand floated with no body in frame.
+  - The city aerial was unreadable white boxes. Fixed with saturated Kingston colours, red tank lids that fly about 5 m, and a lower pull-back.
+  - A tree blob sat in the tea shot.
+  - In the END shots the baby covered faces (cut moved, baby sits lower, camera re-angled).
+- **Rule kept breaking:** a trailing `// comment` added mid-line in a one-line function swallowed the rest of the line twice (once in Python, once in JS). Put comments on their own line, always.

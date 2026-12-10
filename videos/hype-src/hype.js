@@ -4,13 +4,18 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { OBB } from 'three/addons/math/OBB.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-const W = 1080, H = 1920; export const DUR = 77.4;
+const W = 1080, H = 1920; export const DUR = 77.6;
 let DIALOGUE = [];
 function spanHit(c, O) { for (const [a, b] of c.spans) if (O >= a - 0.02 && O < b + 0.03) return true; return false; }
 
 // ---------------------------------------------------------------- story steps (one doubling each)
-const STEPS = [{"day": 1, "t": 4.6, "t1": 11.0, "v": "1", "cmp": "≈ ONE FRIEND WHO GASSES YOU UP", "setup": "Day 1. He gets a hype man.", "son": 4.95, "punch": "Unpaid.", "pon": 6.89}, {"day": 3, "t": 11.0, "t1": 19.6, "v": "4", "cmp": "≈ A LIBRARY AT 120 dB", "setup": "Libraries ask for silence: 40 decibels.", "son": 11.35, "punch": "An air horn is 120.", "pon": 13.81}, {"day": 5, "t": 19.6, "t1": 29.2, "v": "16", "cmp": "≈ A WHOLE FOOTBALL SQUAD", "setup": "The average job interview lasts 40 minutes.", "son": 19.95, "punch": "His lasts 40 seconds.", "pon": 22.57}, {"day": 8, "t": 29.2, "t1": 37.0, "v": "128", "cmp": "≈ 2 PACKED BUSES", "setup": "Day 8. Driving test.", "son": 29.55, "punch": "He checks his mirror. Once.", "pon": 31.25}, {"day": 13, "t": 37.0, "t1": 45.4, "v": "4,096", "cmp": "≈ A FULL CRUISE SHIP", "setup": "The dentist needs total silence.", "son": 37.35, "punch": "4,096 men hold their breath.", "pon": 39.53}, {"day": 16, "t": 45.4, "t1": 53.0, "v": "32,768", "cmp": "≈ JAMAICA'S NATIONAL STADIUM", "setup": "Day 16. His hype men need a stadium.", "son": 45.75, "punch": "He's tying his shoelace.", "pon": 48.09}, {"day": 20, "t": 53.0, "t1": 59.6, "v": "524,288", "cmp": "≈ ALL OF KINGSTON", "setup": "A sneeze leaves your nose at 160 km/h.", "son": 53.35, "punch": "His 'BLESS UP' goes faster.", "pon": 55.77}, {"day": 23, "t": 59.6, "t1": 66.8, "v": "4,194,304", "cmp": "≈ MORE THAN ALL OF JAMAICA", "setup": "Jamaica has 2.8 million people.", "son": 59.95, "punch": "His hype men are now standing in the sea.", "pon": 62.09}, {"day": "END", "t": 66.8, "t1": 77.1, "v": "67,108,864", "cmp": "≈ THE WHOLE UK", "setup": "Day 27. He does something truly heroic.", "son": 67.15, "punch": "Nobody's watching.", "pon": 69.61}];   // generated from timeline.json (step 2)
+const STEPS = [{"day": 1, "t": 4.6, "t1": 11.0, "v": "1", "cmp": "≈ ONE FRIEND WHO GASSES YOU UP", "setup": "Day 1. He gets a hype man.", "son": 4.95, "punch": "Unpaid.", "pon": 6.89}, {"day": 3, "t": 11.0, "t1": 19.8, "v": "4", "cmp": "≈ A LIBRARY AT 120 dB", "setup": "Libraries ask for silence: 40 decibels.", "son": 11.35, "punch": "An air horn is 120.", "pon": 13.81}, {"day": 5, "t": 19.8, "t1": 29.4, "v": "16", "cmp": "≈ A WHOLE FOOTBALL SQUAD", "setup": "The average job interview lasts 40 minutes.", "son": 20.15, "punch": "His lasts 40 seconds.", "pon": 22.77}, {"day": 8, "t": 29.4, "t1": 37.2, "v": "128", "cmp": "≈ 2 PACKED BUSES", "setup": "Day 8. Driving test.", "son": 29.75, "punch": "He checks his mirror. Once.", "pon": 31.45}, {"day": 13, "t": 37.2, "t1": 45.6, "v": "4,096", "cmp": "≈ A FULL CRUISE SHIP", "setup": "The dentist needs total silence.", "son": 37.55, "punch": "4,096 men hold their breath.", "pon": 39.73}, {"day": 16, "t": 45.6, "t1": 53.2, "v": "32,768", "cmp": "≈ JAMAICA'S NATIONAL STADIUM", "setup": "Day 16. His hype men need a stadium.", "son": 45.95, "punch": "He's tying his shoelace.", "pon": 48.29}, {"day": 20, "t": 53.2, "t1": 59.8, "v": "524,288", "cmp": "≈ ALL OF KINGSTON", "setup": "A sneeze leaves your nose at 160 km/h.", "son": 53.55, "punch": "His 'BLESS UP' goes faster.", "pon": 55.97}, {"day": 23, "t": 59.8, "t1": 67.0, "v": "4,194,304", "cmp": "≈ MORE THAN ALL OF JAMAICA", "setup": "Jamaica has 2.8 million people.", "son": 60.15, "punch": "His hype men are now standing in the sea.", "pon": 62.29}, {"day": "END", "t": 67.0, "t1": 77.3, "v": "67,108,864", "cmp": "≈ THE WHOLE UK", "setup": "Day 27. He does something truly heroic.", "son": 67.35, "punch": "Nobody's watching.", "pon": 69.81}];   // generated from timeline.json (step 2)
 const TITLE = { t0: 0.15, t1: 3.1 };
 const TL = Object.fromEntries(STEPS.map(s => [s.day, s]));   // TL[12].t etc.
 
@@ -30,6 +35,12 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const pmrem = new THREE.PMREMGenerator(renderer);
 const ENV = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;     // soft studio IBL: glossy reflections + bounce light
+// ambient occlusion (the reference look: soft contact shadows where bodies meet floors, props and each other); MSAA kept via a multisampled target
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W * RS, H * RS, { type: THREE.HalfFloatType, samples: 4 })); composer.setPixelRatio(1); composer.setSize(W * RS, H * RS);
+const rpass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera()), gtao = new GTAOPass(new THREE.Scene(), new THREE.PerspectiveCamera(), W * RS, H * RS);
+gtao.updateGtaoMaterial({ radius: 1.1, distanceExponent: 1.6, thickness: 2.0, scale: 1.6, samples: 16 }); gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 }); gtao.blendIntensity = 1.0;
+composer.addPass(rpass); composer.addPass(gtao); composer.addPass(new OutputPass());
+function draw3D(sc, c) { rpass.scene = gtao.scene = sc; rpass.camera = gtao.camera = c; composer.render(); }
 
 const out = document.getElementById('out'); out.width = W * RS; out.height = H * RS; const ctx = hiDPI(out.getContext('2d'));
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -48,7 +59,7 @@ const EASE = { out: eOut, in: eIn, io: eIO, lin: t => t };
 const V = (a) => new THREE.Vector3(...a);
 function rnd(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 const MATS = {}, GEOS = {};
-function mat(hex, o = {}) { const k = hex + JSON.stringify(o); return MATS[k] ||= new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6, metalness: 0, envMapIntensity: 0.8, ...o }); }
+function mat(hex, o = {}) { const k = hex + JSON.stringify(o); return MATS[k] ||= new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6, metalness: 0, envMapIntensity: 0.8, flatShading: true, ...o }); }
 function rgeo(w, h, d) { const k = `${w}|${h}|${d}`; return GEOS[k] ||= new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * 0.18); }
 function rbox(w, h, d, c, x = 0, y = 0, z = 0, o) { const m = new THREE.Mesh(rgeo(w, h, d), c && c.isMaterial ? c : mat(c, o)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; }
 function ball(r, c, x = 0, y = 0, z = 0, o, seg = 32) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * 0.66)), c && c.isMaterial ? c : mat(c, o)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; }
@@ -103,15 +114,17 @@ function makeRig(o = {}) {
     const el = grp(0, -0.38, 0, sh); el.add(rbox(0.22, 0.33, 0.26, fab, 0, -0.16, 0)); el.add(rbox(0.2, 0.18, 0.22, skin, 0, -0.4, 0)); return { sh, el }; });
   const neck = grp(0, 0.77, 0, spine), head = grp(0, 0.04, 0, neck); P.neck = neck; P.head = head;
   head.add(rbox(0.66, 0.64, 0.6, skin, 0, 0.32, 0));
+  const skinD = mat(new THREE.Color(C.skin).multiplyScalar(0.9).getHex(), { roughness: 0.5 }); P.nose = rbox(0.11, 0.17, 0.12, skinD, 0, 0.255, 0.33); P.nose.castShadow = false; head.add(P.nose);
+  for (const sx of [-1, 1]) { const ear = rbox(0.07, 0.17, 0.13, skinD, sx * 0.345, 0.3, 0.02); ear.castShadow = false; head.add(ear); }
   if (o.hairStyle === 'long') { head.add(rbox(0.72, 0.2, 0.66, hair, 0, 0.68, -0.01)); head.add(rbox(0.72, 0.62, 0.14, hair, 0, 0.36, -0.3)); head.add(rbox(0.1, 0.56, 0.5, hair, -0.35, 0.36, -0.05)); head.add(rbox(0.1, 0.56, 0.5, hair, 0.35, 0.36, -0.05)); head.add(rbox(0.7, 0.12, 0.12, hair, 0, 0.6, 0.27)); }
   else if (o.hairStyle !== 'none') { head.add(rbox(0.7, 0.18, 0.64, hair, 0, 0.68, -0.01)); head.add(rbox(0.7, 0.13, 0.12, hair, 0, 0.58, 0.27)); head.add(rbox(0.08, 0.32, 0.52, hair, -0.33, 0.5, -0.05)); head.add(rbox(0.08, 0.32, 0.52, hair, 0.33, 0.5, -0.05)); head.add(rbox(0.7, 0.44, 0.1, hair, 0, 0.44, -0.29)); }
   P.eyes = []; P.pupils = []; P.lids = []; P.brows = [];
   for (const sx of [-1, 1]) {
-    const e = rbox(0.15, 0.15, 0.03, mat(0xffffff, { roughness: 0.15 }), sx * 0.15, 0.36, 0.305); e.castShadow = false; head.add(e); P.eyes.push(e);
-    const p = rbox(0.08, 0.1, 0.02, mat(0x15110f, { roughness: 0.1 }), sx * 0.15, 0.35, 0.325); p.castShadow = false; head.add(p); P.pupils.push(p);
+    const e = rbox(0.15, 0.11, 0.03, mat(0xf3efe8, { roughness: 0.15 }), sx * 0.15, 0.36, 0.305); e.castShadow = false; head.add(e); P.eyes.push(e);
+    const p = rbox(0.065, 0.085, 0.02, mat(0x15110f, { roughness: 0.1 }), sx * 0.15, 0.35, 0.325); p.castShadow = false; head.add(p); P.pupils.push(p);
     const hl = rbox(0.025, 0.025, 0.01, mat(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.6 }), sx * 0.15 + 0.02, 0.38, 0.336); hl.castShadow = false; head.add(hl);
     const l = rbox(0.17, 0.16, 0.035, skin, sx * 0.15, 0.44, 0.31); l.castShadow = false; l.scale.y = 0.01; head.add(l); P.lids.push(l);
-    const b = grp(sx * 0.15, 0.49, 0.315, head); b.add(rbox(0.19, 0.045, 0.03, hair)); P.brows.push(b);
+    const b = grp(sx * 0.15, 0.49, 0.315, head); b.add(rbox(0.2, 0.06, 0.04, hair)); P.brows.push(b);
   }
   const mouth = grp(0, 0.15, 0.305, head); const mc = mat(0x4a1f1a), mi = mat(0x3a1512);
   P.mLine = rbox(0.18, 0.04, 0.02, mc); P.mO = rbox(0.14, 0.15, 0.02, mi); P.mGrin = rbox(0.26, 0.09, 0.02, mi); P.teeth = rbox(0.24, 0.05, 0.022, mat(0xffffff), 0, 0.01, 0.002);
@@ -345,18 +358,30 @@ const hiredTex = ctex(256, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.stroke
 function crowdInst(sc, pts0, o = {}) {
   const pts = []; for (const p of pts0) if (pts.every(q => Math.hypot(q[0] - p[0], q[2] - p[2]) >= (o.min ?? 0.75) || Math.abs(q[1] - p[1]) > 0.5)) pts.push(p);   // people keep their distance (no two bodies in one spot)
   const n = pts.length; const body = new THREE.InstancedMesh(rgeo(0.62, 1.15, 0.4), new THREE.MeshStandardMaterial({ roughness: 0.75 }), n), head = new THREE.InstancedMesh(rgeo(0.46, 0.46, 0.42), new THREE.MeshStandardMaterial({ roughness: 0.55 }), n), legs = new THREE.InstancedMesh(rgeo(0.56, 0.75, 0.34), new THREE.MeshStandardMaterial({ roughness: 0.75 }), n);
-  const hat = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.34, 0.2, 10), new THREE.MeshStandardMaterial({ color: 0x15151a, roughness: 0.85 }), n), horn = new THREE.InstancedMesh(new THREE.ConeGeometry(0.1, 0.3, 10), new THREE.MeshStandardMaterial({ color: 0xe8243c, roughness: 0.4 }), n);
+  const hat = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.34, 0.2, 10), new THREE.MeshStandardMaterial({ color: 0x15151a, roughness: 0.85 }), n);
+  // real extras (reference look): two arms with hands, eyes and brows, and a proper air horn (red can + white trumpet) held up in the right hand
+  const tg = (g, x, y, z) => g.translate(x, y, z);
+  const armG = new THREE.BoxGeometry(0.17, 0.7, 0.2); armG.translate(0, -0.35, 0);
+  const armR = new THREE.InstancedMesh(armG, new THREE.MeshStandardMaterial({ roughness: 0.75, flatShading: true }), n), armL = new THREE.InstancedMesh(armG, armR.material, n);
+  const handG = new THREE.BoxGeometry(0.15, 0.15, 0.17), handR = new THREE.InstancedMesh(handG, new THREE.MeshStandardMaterial({ roughness: 0.55 }), n), handL = new THREE.InstancedMesh(handG, handR.material, n);
+  const eyes = new THREE.InstancedMesh(mergeGeometries([tg(new THREE.BoxGeometry(0.075, 0.06, 0.03), -0.1, 0.03, 0.21), tg(new THREE.BoxGeometry(0.075, 0.06, 0.03), 0.1, 0.03, 0.21), tg(new THREE.BoxGeometry(0.11, 0.03, 0.03), -0.1, 0.11, 0.215), tg(new THREE.BoxGeometry(0.11, 0.03, 0.03), 0.1, 0.11, 0.215), tg(new THREE.BoxGeometry(0.06, 0.1, 0.07), 0, -0.04, 0.23)]), new THREE.MeshStandardMaterial({ color: 0x1a1210, roughness: 0.5 }), n);
+  const horn = new THREE.InstancedMesh(mergeGeometries([tg(new THREE.CylinderGeometry(0.07, 0.07, 0.2, 10), 0, 0, 0), tg(new THREE.CylinderGeometry(0.13, 0.04, 0.26, 10), 0, 0.23, 0)]), new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.35 }), n);
   const r = rnd(o.seed || 5), skins = [0x8a5a3c, 0x6b4128, 0xc8946c, 0x5a3622, 0xa06a48, 0xd9a67e];
   const D = pts.map((p, i) => ({ p, s: (o.s || 1) * (0.9 + r() * 0.2), ph: r() * 10, ry: p[3] ?? (o.ry || 0) }));
-  D.forEach((d, i) => { body.setColorAt(i, new THREE.Color(NEON)); head.setColorAt(i, new THREE.Color(skins[Math.floor(r() * skins.length)])); legs.setColorAt(i, new THREE.Color(i % 7 ? NEON : NEOND)); });
-  const parts = [legs, body, head, hat, horn]; parts.forEach(m => { m.castShadow = !o.noShadow; m.receiveShadow = true; m.frustumCulled = false; sc.add(m); });
+  D.forEach((d, i) => { body.setColorAt(i, new THREE.Color(NEON)); const sk = new THREE.Color(skins[Math.floor(r() * skins.length)]); head.setColorAt(i, sk); handR.setColorAt(i, sk); handL.setColorAt(i, sk); armR.setColorAt(i, new THREE.Color(NEON)); armL.setColorAt(i, new THREE.Color(NEON)); legs.setColorAt(i, new THREE.Color(i % 7 ? NEON : NEOND)); horn.setColorAt(i, new THREE.Color(0xf2f2f2)); });
+  const parts = [legs, body, head, hat, horn, armR, armL, handR, handL, eyes]; parts.forEach(m => { m.castShadow = !o.noShadow; m.receiveShadow = true; m.frustumCulled = false; sc.add(m); });
   const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), off = new THREE.Vector3(), base = new THREE.Vector3();
   // f: { jump, cheer, horns (0..1 raised), lie (0..1 lying on their backs, feet toward +ry), count, freeze, wave: [t0, speed] (each starts jumping as the wave reaches them) }
   const upd = (O, f = {}) => { const lie = f.lie || 0; D.forEach((d, i) => { const vis = f.count == null || i < f.count; d.vis = vis; d.lie = lie; const s = vis ? d.s : 0.0001; const t = f.freeze ? 0 : O;
       const jw = f.wave ? O > f.wave[0] + Math.hypot(d.p[0], d.p[2]) / f.wave[1] : f.jump; const bob = lie ? 0 : Math.abs(Math.sin(t * (jw ? 9 : 2) + d.ph)) * (jw ? 0.35 : 0.03) * s; const ry = d.ry + (lie ? 0 : Math.sin(t * 0.7 + d.ph) * 0.15);
       e.order = 'YXZ'; e.set(-lie * Math.PI / 2 * 0.97 + (lie ? 0.03 * Math.sin(O * 1.3 + d.ph) : 0), ry, f.cheer && !lie ? Math.sin(t * 7 + d.ph) * 0.08 : 0); q.setFromEuler(e); base.set(d.p[0], d.p[1] + bob + lie * 0.2 * s, d.p[2]);
       const put = (m, y, sx = 1) => { off.set(0, y * s, 0).applyQuaternion(q); mt.compose(base.clone().add(off), q, V([s * sx, s, s * sx])); m.setMatrixAt(i, mt); };
-      put(legs, 0.38); put(body, 1.3); put(head, 2.15); put(hat, 2.45); const hk = (jw && f.wave ? 1 : f.horns ?? 0) * (lie ? 0 : 1); if (hk > 0.01) { off.set(0.38 * s, (1.9 + 0.9 * hk) * s, 0.05 * s).applyQuaternion(q); mt.compose(base.clone().add(off), q, V([s, s, s])); } else mt.compose(base, q, V([1e-4, 1e-4, 1e-4])); horn.setMatrixAt(i, mt); });
+      put(legs, 0.38); put(body, 1.3); put(head, 2.15); put(hat, 2.45); put(eyes, 2.15); const hk = (jw && f.wave ? 1 : f.horns ?? 0) * (lie ? 0 : 1);
+      const ch = f.cheer && !lie ? 0.5 + 0.5 * Math.sin(t * 7 + d.ph) : 0, aR = -(0.15 + 2.55 * hk), aL = 0.15 + (f.cheer && !lie ? 1.2 + 0.9 * ch : 0);   // right arm swings out (+z) to raise the horn, left arm pumps
+      const arm = (m, hm, sx, a) => { const sq = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, a)); const qq = q.clone().multiply(sq); off.set(sx * 0.39 * s, 1.8 * s, 0).applyQuaternion(q); const sp = base.clone().add(off); mt.compose(sp, qq, V([s, s, s])); m.setMatrixAt(i, mt);
+        const hp_ = sp.clone().add(V([0, -0.75 * s, 0]).applyQuaternion(qq)); mt.compose(hp_, qq, V([s, s, s])); hm.setMatrixAt(i, mt); return [hp_, qq]; };
+      const [hR, qR] = arm(armR, handR, 1, -aR); arm(armL, handL, -1, -aL);
+      if (hk > 0.01) { mt.compose(hR.clone().add(V([0, 0.08 * s, 0]).applyQuaternion(qR.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI))))), qR.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI))), V([s, s, s])); } else mt.compose(base, q, V([1e-4, 1e-4, 1e-4])); horn.setMatrixAt(i, mt); });
     parts.forEach(m => { m.instanceMatrix.needsUpdate = true; }); };
   upd(0); return { upd, D };
 }
@@ -503,10 +528,10 @@ function hypeCrowdPts(n, f, seed = 3) { const r = rnd(seed), out = []; for (let 
   const sc = new THREE.Scene(); sc.background = new THREE.Color(0x8fc4f0); sc.fog = new THREE.Fog(0xb8dcf8, 60, 260);
   const key = lightRig(sc, { env: 0.6, sky: 0xe6f2ff, ground: 0x6a6050, hemi: 0.65, keyC: 0xfff0d0, key: 1.4, keyPos: [30, 50, 30], R: 70, target: [0, 0, -20], rim: 0.5, rimC: 0xffd0a0, rimPos: [-30, 20, -40] });
   sc.add(skyDome('#4f98e0', '#8fc4f0', '#e8f2ff', 300)); ground(sc, 400, 400, asphaltTex.clone(), [80, 80], 0, -60);
-  const r = rnd(41), COLS = [0xf2d28a, 0x8ad2c8, 0xf2a8a0, 0xf4f0e6, 0xa8c8f0, 0xe8b860, 0xc8e8a0]; const tanks = [], lids = [];
+  const r = rnd(41), COLS = [0xf2b84a, 0x4ec2b4, 0xf27a70, 0xf0d890, 0x6aa0e8, 0xe89a30, 0x9ad860]; const tanks = [], lids = [];
   for (let gx = -7; gx <= 7; gx++) for (let gz = -14; gz <= 1; gz++) { const x = gx * 14 + 7, z = gz * 14 - 7; if (Math.abs(x) < 8 && Math.abs(z) < 8 && gz === 0) continue; const h = 4 + r() * 8;
     const b = rbox(9, h, 9, mat(COLS[Math.floor(r() * COLS.length)], { roughness: 0.9 }), x, h / 2, z); sc.add(b); sc.add(rbox(9.2, 0.3, 9.2, mat(0xe8e2d8), x, h + 0.15, z));
-    for (let k = 0; k < 2; k++) { const tx = x - 2.5 + k * 4, tz = z + (r() - 0.5) * 4; const t = cyl(0.9, 0.9, 1.6, mat(0x15151a, { roughness: 0.5 }), tx, h + 1.1, tz, 14); sc.add(t); const lid = cyl(0.95, 0.95, 0.15, mat(0x2a2a30, { roughness: 0.5 }), tx, h + 1.98, tz, 14); sc.add(lid); lids.push({ m: lid, base: V([tx, h + 1.98, tz]), d: Math.hypot(tx, tz), ph: r() }); } }
+    for (let k = 0; k < 2; k++) { const tx = x - 2.5 + k * 4, tz = z + (r() - 0.5) * 4; const t = cyl(0.9, 0.9, 1.6, mat(0x15151a, { roughness: 0.5 }), tx, h + 1.1, tz, 14); sc.add(t); const lid = cyl(0.95, 0.95, 0.15, mat(0xd8312c, { roughness: 0.5 }), tx, h + 1.98, tz, 14); sc.add(lid); lids.push({ m: lid, base: V([tx, h + 1.98, tz]), d: Math.hypot(tx, tz), ph: r() }); } }
   const pts = []; for (let i = 0; i < 4200; i++) { const onX = r() < 0.5, line = Math.round((r() - 0.5) * 14) * 14, along = (r() - 0.5) * 210 - 50; const p = onX ? [along, 0, line + (r() - 0.5) * 4] : [line + (r() - 0.5) * 4, 0, along];
     if (Math.hypot(p[0], p[2]) < 7) continue; pts.push([...p, r() * 6.28]); }
   const crowd = crowdInst(sc, pts, { seed: 41, min: 0.6, noShadow: true });
@@ -567,7 +592,7 @@ function heroEgg(O) { const h = Y.hero; const reach = eIO(seg(O, 0.15, 0.45)) * 
   hp(h, O, [HT.x, 0, HT.z], 0, { ...idle(O, 0), headX: lerp(0.35, 0, eIO(seg(O, 0.9, 1.4))), headY: look > 0 && O < 3.0 ? 0.6 * Math.sin(look * Math.PI * 2) : 0, arms: [[lerp(0, -0.95, reach), 0, lerp(0.13, -0.38, reach), lerp(0.15, 0.35, reach)], [0.05, 0, -0.13, 0.2]] }, O < 1.0 ? 'calm' : O < 2.4 ? 'smile' : 'calm');
   h.root.updateMatrixWorld(true); Y.stove.egg.visible = O > CRACK + 0.12;
   if (O < CRACK + 0.25) { Y.shell.visible = true; const p = handAt(h, 0, 0.52); const fall = seg(O, CRACK, CRACK + 0.25); Y.shell.position.copy(p).add(V([0, -0.05 - fall * 0.1, 0.05])); Y.shell.rotation.set(fall * 2, 0, fall); Y.shell.scale.setScalar(1 - fall * 0.6); } }
-shot(0, 2.4, 'yard', { ease: 'lin', p0: [2.7, 2.55, 8.9], p1: [2.75, 2.55, 8.3], l0: [2.8, 2.85, 0.3], fov: 34, shift: 0.0 }, (lt, O) => { yardBase(O); heroEgg(O); }, { grade: 'yard', dof: 0.12 });
+shot(0, 2.4, 'yard', { ease: 'lin', p0: [2.7, 2.2, 8.9], p1: [2.75, 2.2, 8.3], l0: [2.8, 2.15, 0.3], fov: 34, shift: 0.0 }, (lt, O) => { yardBase(O); heroEgg(O); }, { grade: 'yard', dof: 0.12 });
 shot(2.4, 3.3, 'yard', { ease: 'lin', p0: [3.7, 1.3, 4.9], p1: [3.8, 1.28, 4.6], l0: [4.85, 1.05, 1.4], fov: 38 }, (lt, O) => { yardBase(O); heroEgg(O); }, { grade: 'yard', mblur: (O) => (O < 2.55 ? 3 : 1) });
 shot(3.3, TL[1].t, 'yard', { ease: 'lin', p0: [2.85, 2.25, 4.7], p1: [2.82, 2.25, 4.3], l0: [2.8, 2.35, 0.3], fov: 40 }, (lt, O) => { yardBase(O); heroEgg(O); }, { grade: 'yard' });
 // ===== DAY 1: one hype man. He pegs a shirt; Dougie vaults the zinc fence: "BOMBOCLAAT!" =====
@@ -578,7 +603,7 @@ function dougieVault(O, P = Y.dougie, expr) { const u = seg(O, VAULT[0], VAULT[1
   if (u < 1) { pos = [lerp(0.45, DL.x, u), 2.7 * Math.sin(Math.PI * u), lerp(-3.4, DL.z, u)]; hp(P, O, pos, lerp(0, -0.5, u), { spineX: 0.2, arms: [[-2.4, 0, 0.6, 0.3], [-2.6, 0, -0.5, 0.2]], legs: [[1.3, 1.9], [1.3, 1.9]] }, 'grit', 'dougie'); return; }
   const land = 1 - eOut(seg(O, VAULT[1], VAULT[1] + 0.25)); const pt = O > T1 + 2.25 && O < T1 + 4.1;
   hp(P, O, [DL.x, 0, DL.z], -0.5, pt ? { ...idle(O, 1), headX: 0.05, arms: [[-1.5, 0, -0.55, 0.1], [-2.6, 0, -0.5, 0.15]] } : { ...HYPE(O, 0.5), bob: HYPE(O, 0.5).bob - 0.25 * land }, expr || 'smile', 'dougie'); }
-function heroPeg(O) { const h = Y.hero; const turn = eIO(seg(O, T1 + 1.3, T1 + 1.9)), hold = eIO(seg(O, T1 + 4.15, T1 + 4.5));
+function heroPeg(O) { const h = Y.hero; const turn = eIO(seg(O, T1 + 0.75, T1 + 1.2)), hold = eIO(seg(O, T1 + 4.15, T1 + 4.5));
   hp(h, O, [HL.x, 0, HL.z], lerp(-Math.PI / 2, -0.35, turn), { ...idle(O, 0), headY: lerp(0, 0.35, turn), arms: turn < 1 ? [[lerp(-2.35, 0.05, turn), 0, 0.25, 0.3], [lerp(-2.25, 0.05, turn), 0, -0.25, 0.3]] : [[0.05, 0, 0.13, 0.2], [lerp(0.05, -0.45, hold), 0, lerp(-0.13, -1.55, hold), lerp(0.2, 0.7, hold)]] }, O < T1 + 1.0 ? 'calm' : O < T1 + 3.9 ? 'shock' : 'confused');
   h.root.updateMatrixWorld(true); if (turn > 0.02) { Y.peg.position.copy(handAt(h, 1, 0.52)); Y.peg.rotation.set(0, 0, hold * 0.4); } else { Y.peg.position.copy(handAt(h, 1, 0.52)); } }
 shot(T1, T1 + 3.0, 'yard', { ease: 'lin', p0: [-0.55, 1.5, 6.1], p1: [-0.5, 1.52, 5.6], l0: [-0.5, 1.85, -0.5], fov: 44 }, (lt, O) => { yardBase(O); heroPeg(O); dougieVault(O); }, { grade: 'yard', shakeAt: [[T1 + 1.4, 0.012]] });
@@ -588,7 +613,7 @@ const L3 = S.library; const T3 = tS(3); const BLAST3 = T3 + 1.35;
 function libBase(O) { const l = L3; [l.hero, l.lib, ...l.hypes].forEach(P => { resetRig(P); }); const hit = O > BLAST3 + 0.05;
   l.lib.bun.visible = !hit; l.lib.frizz.visible = hit; l.lib.lenses.forEach(x => { x.material.opacity = hit ? 0.95 : 0; });
   hp(l.lib, O, [-0.95, 0, 0], Math.PI / 2 - 0.5, { ...idle(O, 2), spineX: hit ? -0.08 : 0.02, arms: [[-0.4, 0, 0.12, 1.2], [-0.4, 0, -0.12, 1.2]] }, hit ? (O < BLAST3 + 1.2 ? 'shock' : 'grit') : 'calm', 'librarian');
-  const slide = eIO(seg(O, T3 + 0.1, T3 + 0.7)); hp(l.hero, O, [1.05, 0, 0.2], lerp(-Math.PI / 2 + 0.45, -3.38, eIO(seg(O, T3 + 5.95, T3 + 6.3))), { ...idle(O, 0), arms: [[lerp(-0.9, 0.05, eIO(seg(O, T3 + 0.8, T3 + 1.1))), 0, 0.2, 0.5], [0.05, 0, -0.13, 0.2]], headY: O > BLAST3 - 0.2 && O < BLAST3 + 2 ? -0.7 : 0 }, O < BLAST3 ? 'calm' : O < T3 + 6.0 ? 'shock' : 'grit');
+  const slide = eIO(seg(O, T3 + 0.1, T3 + 0.7)); hp(l.hero, O, [1.05, 0, 0.2], lerp(-Math.PI / 2 + 0.45, -3.38, eIO(seg(O, T3 + 6.1, T3 + 6.45))), { ...idle(O, 0), arms: [[lerp(-0.9, 0.05, eIO(seg(O, T3 + 0.8, T3 + 1.1))), 0, 0.2, 0.5], [0.05, 0, -0.13, 0.2]], headY: O > BLAST3 - 0.2 && O < BLAST3 + 2 ? -0.7 : 0 }, O < BLAST3 ? 'calm' : O < T3 + 6.15 ? 'shock' : 'grit');
   l.bookOnDesk.position.set(lerp(0.4, 0.05, slide), 1.11, 0.3);
   l.hypes.forEach((P, i) => { const up = eOut(seg(O, T3 + 0.45 + i * 0.07, T3 + 0.8 + i * 0.07)); const [x, z] = [[-1.9, -3.25], [-0.6, -4.3], [0.7, -3.25], [2.0, -4.3]][i]; hp(P, O, [x, -1.3 * (1 - up), z], 0.15 * (i - 1.5) * -0.3, up > 0.9 ? HYPE(O, i) : { ...idle(O, i), arms: [[-0.3, 0, 0.2, 0.3], [-2.6, 0, -0.5, 0.15]] }, 'smile', i ? 'crowd' : 'dougie'); });
   const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
@@ -596,9 +621,9 @@ function libBase(O) { const l = L3; [l.hero, l.lib, ...l.hypes].forEach(P => { r
     if (k < 0) p = V([b.x, b.y, b.z]); else { const dir = b.side ? -1 : 1, t = Math.min(k, 1.2); const vx = dir * (0.5 + b.ph * 0.9), vy = 0.6 + b.ph * 1.2, vz = 0.5 + b.ph * 0.8; let y = b.y + vy * t - 4.9 * t * t; const x = b.x + vx * t, z = b.z + vz * t; y = Math.max(0.12, y); p = V([x, y, z]); rx = t * (5 + b.ph * 6) * (y > 0.13 ? 1 : 0.3); rz = t * 4 * dir; }
     e.set(rx, 0, rz + Math.PI / 2 * (k < 0 ? 0 : clamp(k * 2))); q.setFromEuler(e); mt.compose(p, q, V([1, 1, 1])); l.books.setMatrixAt(i, mt); }); l.books.instanceMatrix.needsUpdate = true; }
 shot(T3, BLAST3 + 0.1, 'library', { ease: 'lin', p0: [0.1, 1.95, 6.2], p1: [0.1, 1.95, 5.8], l0: [0.0, 1.7, -1.0], fov: 46 }, (lt, O) => { libBase(O); }, { grade: 'library' });
-shot(BLAST3 + 0.1, T3 + 3.2, 'library', { ease: 'lin', p0: [5.4, 1.75, 2.6], p1: [5.4, 1.7, 1.8], l0: [5.4, 1.45, -10], fov: 50 }, (lt, O) => { libBase(O); }, { grade: 'library', shakeAt: [[BLAST3 + 0.12, 0.02]] });
-shot(T3 + 3.2, T3 + 6.1, 'library', { ease: 'lin', p0: [1.15, 2.05, 2.85], p1: [1.0, 2.05, 2.6], l0: [-0.85, 2.0, 0.05], fov: 42 }, (lt, O) => { libBase(O); }, { grade: 'library', dof: 0.12 });
-shot(T3 + 6.1, TL[5].t, 'library', { ease: 'lin', p0: [2.75, 2.3, -2.0], p1: [2.7, 2.3, -1.85], l0: [1.0, 1.95, 0.3], fov: 46 }, (lt, O) => { libBase(O); }, { grade: 'library', dof: 0.1 });
+shot(BLAST3 + 0.1, T3 + 2.4, 'library', { ease: 'lin', p0: [5.4, 1.75, 2.6], p1: [5.4, 1.7, 1.8], l0: [5.4, 1.45, -10], fov: 50 }, (lt, O) => { libBase(O); }, { grade: 'library', shakeAt: [[BLAST3 + 0.12, 0.02]] });
+shot(T3 + 2.4, T3 + 6.25, 'library', { ease: 'lin', p0: [1.15, 2.05, 2.85], p1: [1.0, 2.05, 2.6], l0: [-0.85, 2.0, 0.05], fov: 42 }, (lt, O) => { libBase(O); }, { grade: 'library', dof: 0.12 });
+shot(T3 + 6.25, TL[5].t, 'library', { ease: 'lin', p0: [2.75, 2.3, -2.0], p1: [2.7, 2.3, -1.85], l0: [1.0, 1.95, 0.3], fov: 46 }, (lt, O) => { libBase(O); }, { grade: 'library', dof: 0.1 });
 // seated on a seat whose top is at height y (thighs level, shins down): hips = seat top + 0.255
 const SEATED = (y, o = {}) => ({ bob: y + 0.255 - 0.92, legs: [[1.5, o.knee ?? 1.5], [1.5, o.knee ?? 1.5]] });
 // ===== DAY 5: sixteen hype men at a job interview. "Mi too humble." "TOO HUMBLE!" They carry him out =====
@@ -619,8 +644,8 @@ function officeBase(O) { const o = OF; [o.hero, o.iv, ...o.hypes].forEach(P => r
   o.hypes.forEach((P, i) => { const k = run(i, 0), sp = [2.55, 0.05]; const x = lerp(5.0, sp[0], k) + 0.4 * carry, z = lerp(0.7, sp[1], k); P.root.visible = i === 0 && O > BURST + 0.05 && !gone;
     if (P.root.visible) hp(P, O, [x, 0, z], -Math.PI / 2 + (i - 1) * 0.3, k < 1 ? walk(O + i, 12, 1.1) : HYPE(O, i), 'smile', i ? 'crowd' : 'dougie'); }); }
 shot(T5, T5 + 2.8, 'office', { ease: 'lin', p0: [0.05, 1.95, 7.4], p1: [0.05, 1.95, 7.0], l0: [0.0, 1.35, 0], fov: 44 }, (lt, O) => { officeBase(O); }, { grade: 'office' });
-shot(T5 + 2.8, BURST, 'office', { ease: 'lin', p0: [-0.05, 1.75, 3.2], p1: [-0.1, 1.75, 2.95], l0: [1.0, 1.65, 0], fov: 42 }, (lt, O) => { officeBase(O); }, { grade: 'office', dof: 0.1 });
-shot(BURST, CARRY[1], 'office', { ease: 'lin', p0: [-1.6, 4.3, 7.6], p1: [-1.3, 4.2, 7.2], l0: [2.0, 1.5, 0.2], fov: 46 }, (lt, O) => { officeBase(O); }, { grade: 'office', shakeAt: [[BURST, 0.02], [LIFT5[0], 0.012]] });
+shot(T5 + 2.8, BURST, 'office', { ease: 'lin', p0: [-0.35, 2.0, 4.3], p1: [-0.4, 2.0, 4.0], l0: [1.0, 2.05, 0], fov: 42 }, (lt, O) => { officeBase(O); }, { grade: 'office', dof: 0.1 });
+shot(BURST, CARRY[1], 'office', { ease: 'lin', p0: [-3.2, 3.9, 10.2], p1: [-2.8, 3.8, 9.6], l0: [1.6, 2.6, 0.2], fov: 46 }, (lt, O) => { officeBase(O); }, { grade: 'office', shakeAt: [[BURST, 0.02], [LIFT5[0], 0.012]] });
 shot(CARRY[1], TL[8].t, 'office', { ease: 'lin', p0: [0.9, 2.3, 4.2], p1: [0.8, 2.25, 3.9], l0: [-0.8, 1.3, 0.0], fov: 42 }, (lt, O) => { officeBase(O); }, { grade: 'office' });
 // ===== DAY 8: 128 hype men at a driving test. They carry the car into the bay =====
 const CP = S.carpark; const T8 = tS(8); const RISE = [T8 + 0.6, T8 + 1.1], RUN8 = [T8 + 1.2, T8 + 2.2], LIFT8 = [T8 + 2.3, T8 + 2.8], MOVE8 = [T8 + 2.8, T8 + 4.0], DOWN8 = [T8 + 4.0, T8 + 4.5];
@@ -637,7 +662,7 @@ function carparkBase(O) { const c = CP; [c.hero, c.ex, c.dougie].forEach(P => re
   c.crowd.D.forEach(d => { const r = rise(d), k = run(d); d.p = [lerp(d.from[0], d.home[0], k), -2.6 * (1 - r), lerp(d.from[2], d.home[2], k)]; d.ry = Math.atan2(p.x - d.p[0], p.z - d.p[2]); });
   c.crowd.upd(O, { count: O > RISE[0] - 0.05 ? 999 : 0, jump: O > RUN8[1] + 0.3, horns: O > RISE[1] ? 1 : 0, cheer: true });
   c.dougie.root.visible = O > RISE[0]; if (c.dougie.root.visible) hp(c.dougie, O, [-4.6, -2.6 * (1 - eOut(seg(O, RISE[0], RISE[1]))), -3.0], 0.9, HYPE(O, 0.3), 'smile', 'dougie'); }
-shot(T8, T8 + 2.2, 'carpark', { ease: 'lin', p0: [-1.6, 1.8, 7.6], p1: [-1.75, 1.8, 7.1], l0: [-3.5, 1.5, -1.5], fov: 46 }, (lt, O) => { carparkBase(O); }, { grade: 'carpark' });
+shot(T8, T8 + 2.2, 'carpark', { ease: 'lin', p0: [-1.6, 1.8, 7.6], p1: [-1.75, 1.8, 7.1], l0: [-4.0, 1.6, -1.5], fov: 46 }, (lt, O) => { carparkBase(O); }, { grade: 'carpark' });
 shot(T8 + 2.2, T8 + 4.9, 'carpark', { ease: 'lin', p0: [9.5, 11.5, 11.5], p1: [8.8, 10.8, 10.8], l0: [-1.0, 0.8, -1.4], fov: 46 }, (lt, O) => { carparkBase(O); }, { grade: 'carpark' });
 shot(T8 + 4.9, TL[13].t, 'carpark', { ease: 'lin', p0: [1.6, 2.6, 2.0], p1: [1.55, 2.55, 1.6], l0: [1.4, 2.0, -3.7], fov: 54 }, (lt, O) => { carparkBase(O); }, { grade: 'carpark', dof: 0.1 });
 // ===== DAY 13: 4,096 hype men hold their breath outside a dentist's window. He spits. BRAAAP =====
@@ -650,7 +675,7 @@ function dentistBase(O) { const d = DN; [d.hero, d.dn].forEach(P => resetRig(P))
   const mouth = d.hero.head.localToWorld(V([0, 0.15, 0.32])), cup = V([-1.3, 1.0, -0.9]); const u = seg(O, SPIT, SPIT + 0.35); d.spit.visible = u > 0 && u < 1; if (d.spit.visible) d.spit.position.copy(mouth.lerp(cup, u)).add(V([0, 0.25 * Math.sin(u * Math.PI), 0]));
   hp(d.dn, O, [1.5 + 0.8 * eOut(seg(O, BLAST13, BLAST13 + 0.3)), 0, -0.55], -Math.PI / 2 + 0.25, { ...idle(O, 1), spineX: 0.1, headX: 0.25, arms: blast ? [[-2.3, 0, 0.7, 0.3], [-2.3, 0, -0.7, 0.3]] : [[-0.7, 0, 0.12, 1.1], [-0.4, 0, -0.12, 0.8]] }, blast ? 'shock' : 'calm', 'dentist');
   d.crowd.upd(O, { freeze: !blast, jump: blast, horns: 1, cheer: blast }); d.pane.visible = !blast; burst(d.shards, O, BLAST13 + 0.02, V([0, 1.9, -2.5]), 1.6, 1.2); }
-shot(T13, BLAST13, 'dentist', { ease: 'lin', p0: [0.35, 3.5, 2.6], p1: [0.3, 3.35, 2.2], l0: [0, 1.55, -1.3], fov: 46 }, (lt, O) => { dentistBase(O); }, { grade: 'dentist', dof: 0.12 });
+shot(T13, BLAST13, 'dentist', { ease: 'lin', p0: [0.8, 3.6, 3.7], p1: [0.75, 3.45, 3.3], l0: [0.55, 1.5, -1.0], fov: 48 }, (lt, O) => { dentistBase(O); }, { grade: 'dentist', dof: 0.12 });
 shot(BLAST13, TL[16].t, 'dentist', { ease: 'lin', p0: [-1.9, 2.3, 2.3], p1: [-1.8, 2.25, 2.05], l0: [0, 1.4, -0.9], fov: 50 }, (lt, O) => { dentistBase(O); }, { grade: 'dentist', shakeAt: [[BLAST13, 0.03]], mblur: (O) => (O < BLAST13 + 0.4 ? 3 : 1) });
 // ===== DAY 16: a stadium of hype men while he ties a shoelace. STYLE BREAK: dancehall music video =====
 const ST = S.stadium; const T16 = tS(16); const STOMP = T16 + 2.0, STAND = T16 + 2.6;
@@ -664,20 +689,21 @@ shot(T16 + 3.3, T16 + 5.1, 'stadium', { ease: 'lin', p0: [0.4, 1.55, 4.2], p1: [
 shot(T16 + 5.1, TL[20].t, 'stadium', { ease: 'lin', p0: [2.8, 0.9, 6.0], p1: [2.5, 1.0, 5.5], l0: [0, 3.4, -12], fov: 98 }, (lt, O) => { stadiumBase(O); }, { grade: 'stadium', mv: true, flash: T16 + 5.11 });
 // ===== DAY 20: half a million hype men. He sneezes; "BLESS UP!" rolls across Kingston =====
 const CT = S.city; const T20 = tS(20); const SNEEZE = T20 + 2.8, ROAR = T20 + 3.3;
+// the BLESS UP shockwave: red tank lids pop ~5 m so it reads from the air
 function cityBase(O) { const c = CT; resetRig(c.hero); c.hypes.forEach(P => resetRig(P)); const pre = seg(O, T20 + 0.6, SNEEZE - 0.05), sn = O > SNEEZE ? Math.exp(-(O - SNEEZE) * 5) : 0;
   hp(c.hero, O, [0, 0, 0], 0, { ...idle(O, 0), spineX: -0.25 * pre * (O < SNEEZE ? 1 : 0) + 0.5 * sn, headX: -0.35 * pre * (O < SNEEZE ? 1 : 0) + 0.45 * sn, arms: [[-0.3, 0, 0.2, 0.6], [-0.3, 0, -0.2, 0.6]] }, O < SNEEZE ? (pre > 0.2 ? 'shock' : 'calm') : O < ROAR + 0.3 ? 'grit' : 'shock');
   [[1.3, -1.9], [-1.4, -2.1], [0.2, -3.0]].forEach(([x, z], i) => hp(c.hypes[i], O, [x, 0.16, z], Math.atan2(-x, -z) * 0.5, O < ROAR ? { ...idle(O, i), spineX: -0.05, arms: [[-0.4, 0, 0.3, 0.4], [-1.6, 0, -0.4, 0.5]] } : HYPE(O, i), O < ROAR ? 'calm' : 'smile', i ? 'crowd' : 'dougie'));
   c.crowd.upd(O, { wave: [ROAR, 170 / 2.0], horns: 0.3 }); const R = ringAt(c.ring, O, ROAR, V([0, 0.5, 0]), 170, 2.8);
-  c.lids.forEach(l => { const k = O - (ROAR + 2.8 * Math.pow(Math.min(1, l.d / 170), 1.6) * 0.75); const y = k > 0 ? Math.max(0, 6 * k - 9.8 * k * k / 2 * 2) : 0; l.m.position.set(l.base.x, l.base.y + y, l.base.z); l.m.rotation.set(k > 0 && y > 0 ? k * (4 + l.ph * 6) : 0, 0, k > 0 && y > 0 ? k * 3 : 0); }); }
+  c.lids.forEach(l => { const k = O - (ROAR + 2.8 * Math.pow(Math.min(1, l.d / 170), 1.6) * 0.75); const y = k > 0 ? Math.max(0, 14 * k - 9.8 * k * k) : 0; l.m.position.set(l.base.x, l.base.y + y, l.base.z); l.m.rotation.set(k > 0 && y > 0 ? k * (4 + l.ph * 6) : 0, 0, k > 0 && y > 0 ? k * 3 : 0); }); }
 shot(T20, ROAR - 0.1, 'city', { ease: 'lin', p0: [0.5, 1.7, 4.8], p1: [0.45, 1.72, 4.4], l0: [0, 1.95, -0.6], fov: 44 }, (lt, O) => { cityBase(O); }, { grade: 'city', shakeAt: [[SNEEZE, 0.015]] });
-shot(ROAR - 0.1, TL[23].t, 'city', { ease: 'lin', p0: [32, 72, 58], p1: [36, 88, 68], l0: [0, 0, -36], fov: 52 }, (lt, O) => { cityBase(O); }, { grade: 'city', shakeAt: [[ROAR, 0.01]] });
+shot(ROAR - 0.1, TL[23].t, 'city', { ease: 'lin', p0: [10, 26, 22], p1: [24, 70, 56], l0: [0, 0, -6], fov: 52 }, (lt, O) => { cityBase(O); }, { grade: 'city', shakeAt: [[ROAR, 0.01]] });
 // ===== DAY 23: more hype men than Jamaica has people. The extras stand in the sea; he sits alone with his tea =====
 const T23 = tS(23); const IS = S.island;
 shot(T23, T23 + 3.3, 'island', { ease: 'lin', pf: (O) => { const a = 0.9 + 0.09 * (O - T23); return V([Math.cos(a) * 150, 112, Math.sin(a) * 150]); }, lf: () => V([0, 0, 0]), fov: 46 }, (lt, O) => { IS.crowd.upd(O, { horns: 1, cheer: true }); }, { grade: 'island' });
 function teaBase(O) { yardBase(O); const h = Y.hero, sip = Math.sin(clamp(seg(O, T23 + 3.5, T23 + 4.2)) * Math.PI);
   hp(h, O, [-3.2, 0, -1.42], 0, { ...SEATED(0.45), spineX: 0.12, headX: 0.15 - 0.2 * sip, arms: [[-0.35, 0, 0.12, 1.1], [-0.6 - 0.45 * sip, 0, -0.05, 1.35 + 0.35 * sip]] }, 'worried');
   h.root.updateMatrixWorld(true); Y.cup.visible = true; Y.cup.position.copy(handAt(h, 1, 0.5)).add(V([0, -0.02, 0.06])); Y.crowd.upd(O, { horns: 1, cheer: true, jump: true }); }
-shot(T23 + 3.3, TL.END.t, 'yard', { ease: 'lin', p0: [-2.7, 1.15, 3.4], p1: [-2.75, 1.15, 3.05], l0: [-3.2, 1.75, -1.5], fov: 42 }, (lt, O) => { teaBase(O); }, { grade: 'yard', dof: 0.1 });
+shot(T23 + 3.3, TL.END.t, 'yard', { ease: 'lin', p0: [-1.9, 1.2, 3.2], p1: [-1.95, 1.2, 2.85], l0: [-3.3, 1.7, -1.45], fov: 42 }, (lt, O) => { teaBase(O); }, { grade: 'yard', dof: 0.1 });
 // ===== END (Day 27): 67 million hype men, all asleep. He catches a falling baby; nobody cheers. The baby blasts the horn =====
 const SE = S.street; const TE = tS('END'); const SLOW = [TE + 1.2, TE + 3.2], SK = 0.32;
 const sim = (O) => O < SLOW[0] ? O : O < SLOW[1] ? SLOW[0] + (O - SLOW[0]) * SK : O - (SLOW[1] - SLOW[0]) * (1 - SK);
@@ -707,7 +733,7 @@ function streetBase(O) { const s = SE, t = sim(O); [s.hero, s.dougie, s.baby].fo
   if (t < FALL) { const w = seg(t, TE, FALL); bp = V([0, 3.17, lerp(-2.4, BAL.z, w)]); pose(b, { ...walk(t, 9, 0.5), arms: [[-1.4, 0, 0.5, 0.2], [-1.4, 0, -0.5, 0.2]] }); b.face('smile', O); }
   else if (t < CATCH) { const k = (t - FALL); bp = V([lerp(BAL.x, CATCHP.x, k / 0.62), Math.max(CATCHP.y, BAL.y - 4.9 * k * k), lerp(BAL.z, CATCHP.z, k / 0.62)]); pose(b, { arms: [[-2.6, 0, 0.8, 0.2], [-2.6, 0, -0.8, 0.2]], legs: [[0.6, 0.4], [-0.3, 0.2]] }); b.face('laugh', O); }
   // mid-dive the baby rides out ahead of his head (fw grows with the dive pitch)
-  else { const hands = handAt(h, 0, 0.55).lerp(handAt(h, 1, 0.55), 0.5); const fw = 0.1 + 0.15 * h.root.rotation.x; bp = hands.add(V([Math.sin(ry) * fw, 0.07 - 0.1 * h.root.rotation.x, Math.cos(ry) * fw]));
+  else { const hands = handAt(h, 0, 0.55).lerp(handAt(h, 1, 0.55), 0.5); const fw = 0.1 + 0.15 * h.root.rotation.x; bp = hands.add(V([Math.sin(ry) * fw, 0.07 - 0.1 * h.root.rotation.x - 0.22 * clamp(1 - h.root.rotation.x / 0.3), Math.cos(ry) * fw]));   // once he stands, the baby sits low in his arms so his mouth stays clear
  bry = ry; const grab = seg(O, GRAB - 0.15, GRAB + 0.1);
     pose(b, { ...SEATED(0), arms: O > GRAB - 0.15 ? [[-2.2, 0, 0.3, 0.3], [-1.3 - 0.9 * grab, 0, -0.5, 0.3]] : [[-0.6, 0, 0.3, 0.6], [-0.6, 0, -0.3, 0.6]] }); b.face(O > BRAP ? 'laugh' : 'smile', O); }
   b.root.position.copy(bp); b.root.rotation.set(0, bry, 0);
@@ -715,9 +741,9 @@ function streetBase(O) { const s = SE, t = sim(O); [s.hero, s.dougie, s.baby].fo
   s.babyHorn.visible = O >= GRAB; if (O >= GRAB) { b.root.updateMatrixWorld(true); s.babyHorn.position.copy(b.arms[1].el.localToWorld(V([0, -0.5, 0.1]))); s.babyHorn.rotation.set(0, 0, O > BRAP ? 0.3 * Math.sin(O * 40) : 0); } }
 shot(TE, SLOW[0], 'street', { ease: 'lin', p0: [-0.6, 2.3, 6.6], p1: [-0.75, 2.35, 6.2], l0: [-1.6, 2.5, -1.8], fov: 56 }, (lt, O) => { streetBase(O); }, { grade: 'dusk' });
 shot(SLOW[0], SLOW[1], 'street', { ease: 'lin', p0: [-1.75, 1.55, 4.7], p1: [-1.7, 1.55, 4.4], l0: [-1.7, 1.7, -1.3], fov: 50 }, (lt, O) => { streetBase(O); }, { grade: 'dusk', mblur: 2 });
-shot(SLOW[1], TE + 5.6, 'street', { ease: 'lin', p0: [-0.4, 2.35, -2.85], p1: [-0.45, 2.3, -2.8], l0: [-0.55, 1.75, 1.0], fov: 62 }, (lt, O) => { streetBase(O); }, { grade: 'dusk' });
-shot(TE + 5.6, TE + 7.9, 'street', { ease: 'lin', p0: [-0.2, 1.45, 2.4], p1: [-0.1, 1.45, 2.15], l0: [1.0, 1.15, -2.0], fov: 44 }, (lt, O) => { streetBase(O); }, { grade: 'dusk', dof: 0.1 });
-shot(TE + 7.9, GRAB - 0.25, 'street', { ease: 'lin', p0: [0.9, 2.05, 2.4], p1: [0.85, 2.05, 2.15], l0: [-0.6, 1.85, -1.2], fov: 44 }, (lt, O) => { streetBase(O); }, { grade: 'dusk', dof: 0.12 });
+shot(SLOW[1], TE + 4.4, 'street', { ease: 'lin', p0: [-0.9, 2.4, -3.4], p1: [-0.9, 2.35, -3.3], l0: [-0.6, 1.75, 1.0], fov: 60 }, (lt, O) => { streetBase(O); }, { grade: 'dusk' });
+shot(TE + 4.4, TE + 7.9, 'street', { ease: 'lin', p0: [1.7, 1.5, 1.3], p1: [1.65, 1.5, 1.05], l0: [0.55, 1.1, -2.35], fov: 44 }, (lt, O) => { streetBase(O); }, { grade: 'dusk', dof: 0.1 });
+shot(TE + 7.9, GRAB - 0.25, 'street', { ease: 'lin', p0: [0.9, 2.6, 2.6], p1: [0.85, 2.55, 2.35], l0: [-0.6, 1.8, -1.2], fov: 44 }, (lt, O) => { streetBase(O); }, { grade: 'dusk', dof: 0.12 });
 shot(GRAB - 0.25, DUR, 'street', { ease: 'lin', p0: [2.3, 1.95, -0.15], p1: [2.15, 1.92, -0.25], l0: [0.0, 1.4, -1.7], fov: 50 }, (lt, O) => { streetBase(O); }, { grade: 'dusk', flash: BRAP + 0.01, fa: [0.9, 0.55, 0.2], shakeAt: [[BRAP, 0.03]], dark: (O) => clamp((O - (BRAP + 0.35)) / 0.08) });
 const SAFE_L = 90, SAFE_R = 140, CAP_W = W - SAFE_L - SAFE_R, CAP_X = SAFE_L + CAP_W / 2;   // safe area: full-screen players crop the edges, Instagram's buttons cover the right side
 function stepAt(T) { let s = null; for (const st of STEPS) if (T >= st.t) s = st; return s; }
@@ -781,15 +807,15 @@ function drawMV(T) {   // STYLE BREAK: dancehall music video. Colour gels, a rou
   g.textAlign = 'right'; g.font = 'italic 900 46px Montserrat'; g.fillStyle = '#fff'; g.shadowColor = '#ff3ad8'; g.shadowBlur = 18; g.fillText('HYPE TV', W - SAFE_R - 6, 300); g.font = '700 20px InterW'; g.shadowBlur = 0; g.fillStyle = '#3ae8ff'; g.fillText('● EXCLUSIVE', W - SAFE_R - 6, 330); g.restore(); }
 // ---------------------------------------------------------------- grading / compositing
 const GRADES = {
-  yard: { f: 'saturate(1.2) contrast(1.06) brightness(1.05)', tint: 'rgba(255,210,130,0.12)', mode: 'soft-light', vig: 0.3 },
-  library: { f: 'saturate(1.08) contrast(1.1) brightness(1.03)', tint: 'rgba(255,180,100,0.13)', mode: 'soft-light', vig: 0.5 },
-  office: { f: 'saturate(1.02) contrast(1.06) brightness(1.04)', tint: 'rgba(150,190,255,0.08)', mode: 'soft-light', vig: 0.32 },
-  carpark: { f: 'saturate(1.15) contrast(1.06) brightness(1.05)', tint: 'rgba(255,220,160,0.08)', mode: 'soft-light', vig: 0.28 },
-  dentist: { f: 'saturate(0.95) contrast(1.1) brightness(1.04)', tint: 'rgba(120,220,230,0.14)', mode: 'soft-light', vig: 0.55 },
+  yard: { f: 'saturate(0.90) contrast(1.06) brightness(1.05)', tint: 'rgba(255,210,130,0.12)', mode: 'soft-light', vig: 0.3 },
+  library: { f: 'saturate(0.90) contrast(1.1) brightness(1.03)', tint: 'rgba(255,180,100,0.13)', mode: 'soft-light', vig: 0.5 },
+  office: { f: 'saturate(0.90) contrast(1.06) brightness(1.04)', tint: 'rgba(150,190,255,0.08)', mode: 'soft-light', vig: 0.32 },
+  carpark: { f: 'saturate(0.90) contrast(1.06) brightness(1.05)', tint: 'rgba(255,220,160,0.08)', mode: 'soft-light', vig: 0.28 },
+  dentist: { f: 'saturate(0.85) contrast(1.1) brightness(1.04)', tint: 'rgba(120,220,230,0.14)', mode: 'soft-light', vig: 0.55 },
   stadium: { f: 'saturate(1.35) contrast(1.15) brightness(1.08)', tint: 'rgba(255,60,220,0.1)', mode: 'soft-light', vig: 0.4 },
-  city: { f: 'saturate(1.18) contrast(1.05) brightness(1.05)', tint: 'rgba(255,210,150,0.1)', mode: 'soft-light', vig: 0.3 },
-  island: { f: 'saturate(1.25) contrast(1.05) brightness(1.06)', tint: 'rgba(120,220,255,0.08)', mode: 'soft-light', vig: 0.3 },
-  dusk: { f: 'saturate(1.1) contrast(1.1) brightness(1.02)', tint: 'rgba(255,120,160,0.14)', mode: 'soft-light', vig: 0.55 },
+  city: { f: 'saturate(0.90) contrast(1.05) brightness(1.05)', tint: 'rgba(255,210,150,0.1)', mode: 'soft-light', vig: 0.3 },
+  island: { f: 'saturate(0.90) contrast(1.05) brightness(1.06)', tint: 'rgba(120,220,255,0.08)', mode: 'soft-light', vig: 0.3 },
+  dusk: { f: 'saturate(0.90) contrast(1.1) brightness(1.02)', tint: 'rgba(255,120,160,0.14)', mode: 'soft-light', vig: 0.55 },
 };
 function setCam(sh, T, O) {
   const c = window.CAMOVR ? { ...sh.cam, ...window.CAMOVR, p1: null, l1: null, pf: null, lf: null } : sh.cam; const lt = clamp((T - sh.t0) / (sh.t1 - sh.t0)); const e = EASE[c.ease || 'out'](lt);
@@ -813,7 +839,7 @@ export function renderFrame(Oreal) {
     sh.setup(ltk, Ok, Ok); setCam(sh, Ok, Ok);
     HEROES.forEach(P => P.strings.forEach((s, i) => s.rotation.set(0.2 * Math.sin(Ok * 9 + i), 0, 0.12 * Math.sin(Ok * 7 + i))));
     { const sc = DIALOGUE.find(c => c.kind === 'shout' && c.speaker === 'hero' && spanHit(c, Ok)); if (sc) { const kk = clamp((Ok - sc.spans[0][0]) / 0.12) * clamp((sc.spans[0][1] + 0.03 - Ok) / 0.1); HEROES.forEach(P => { [P.mLine, P.mGrin, P.teeth, P.cL, P.cR].forEach(m => m.visible = false); P.mO.visible = true; P.mO.scale.set(1.25, 0.5 + 1.1 * kk + 0.12 * Math.sin(Ok * 30), 1); P.brows.forEach(b => { b.position.y = 0.49 + 0.07 * kk; }); P.neck.rotation.x -= 0.16 * kk; }); } }
-    renderer.render(S[sh.scene].sc, cam);
+    draw3D(S[sh.scene].sc, cam);
     if (nb > 1) { actx.globalAlpha = 1 / (nb - k); actx.drawImage(glc, 0, 0, W, H); actx.globalAlpha = 1; }
   }
   const SRC = nb > 1 ? accC : glc;

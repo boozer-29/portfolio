@@ -12,9 +12,11 @@ LINES = {   # Hype men (script approved 2026-12-05). Kevin = hero, always [stron
  'hS': ('eRcsJdPMOM0mtGC03ul7', '[strong Jamaican accent, about to sneeze, then a big loud sneeze] Ah... ah... ACHOO!'),
  'sd': ('eRcsJdPMOM0mtGC03ul7', "[strong Jamaican accent, thick patois, mouth wide open in a dentist's chair, muffled, can't close his jaw, shocked] Bbmmbo... claaah!"),
  'sm': ('eRcsJdPMOM0mtGC03ul7', "[strong Jamaican accent, thick patois, dancehall MC toasting on the mic, hyping a whole stadium, huge energy] BOMBO-CLAAAT! Wheel an' come again!"),
- 'pu': ('RwxnXycZivqX0ua10Yoh', '[Jamaican dancehall hype man, shouting through a megaphone, huge energy, short and punchy, one quick blast] BOMBOCLAAT!'),
+ 'pu': ('RwxnXycZivqX0ua10Yoh', '[Jamaican hype man, sing-song, amused, one quick word, the pitch jumps up then slides down] Bomboclaaat.'),   # v3: reference delivery (bom-BO-claaat, falling, ~0.9 s); take 2 of 2 kept, also used for ch_bo / ch_sea
+ 'pb': ('RwxnXycZivqX0ua10Yoh', '[Jamaican hype man, building up, quick, cut off] Bombo...'),   # the wind-up half
  'd1': ('RwxnXycZivqX0ua10Yoh', '[Jamaican dancehall hype man, shouting through a megaphone, amazed, clear] Look how him peg di shirt!'),
  'dEnd': ('RwxnXycZivqX0ua10Yoh', '[croaky, half asleep, barely awake, mumbling, can barely open his mouth] Mm... bombo... claat.'),
+ # ch_bo / ch_sea are built, not single takes: audio_cand/cb1-3 + pu_c2 (ch_bo) and cs1-2 (ch_sea) and ch1 x2 + ch2 (ch_heave, Day 8 lift: bums on the run, BOMBOCLAAT on the heave) stacked onset-aligned, each layer pitched +-6% so it reads as many men (MASTER_PROMPT 9.26)
  'ch_humble': ('RwxnXycZivqX0ua10Yoh', '[a crowd of hype men chanting together, rhythmic, shouting] TOO HUMBLE! TOO HUMBLE!'),
  'ch_bless': ('RwxnXycZivqX0ua10Yoh', '[a huge crowd roaring together, ecstatic, shouting] BLESS UP!'),
  'lib': ('Q9Vh1SycNbxygVIup9vI', '[furious, through gritted teeth, strict librarian] Sir. Out. Now.'),

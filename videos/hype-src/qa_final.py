@@ -47,7 +47,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', MP4, '-vn', '-ac', '1', '-b
 subprocess.run('curl -sS -H "xi-api-key: ' + os.environ.get('ELEVENLABS_API_KEY', 'dummy') + '" -F model_id=scribe_v1 -F file=@final_check.mp3 -F timestamps_granularity=word https://api.elevenlabs.io/v1/speech-to-text -o mix_stt.json', shell=True, check=True)
 txt = json.load(open('mix_stt.json'))['text']; print('   transcript of the MP4:', txt)
 shouts = sum(('ombo' in w['text'].lower() or 'omba' in w['text'].lower() or 'bomb' in w['text'].lower() or 'umbo' in w['text'].lower() or 'claa' in w['text'].lower() or 'clat' in w['text'].lower()) for w in json.load(open('mix_stt.json'))['words'] if w['type'] == 'word')
-check('BOMBOCLATs heard (Kevin x2 + Dougie x6)', shouts >= 7, shouts)
+check('BOMBOCLATs heard (wind-ups, Dougie, crowd chants, Kevin x2, sleepy)', shouts >= 7, shouts)
 for line in ['nobody see it', 'peg the shirt', 'peg', 'out now', 'library', 'biggest weakness', 'too humble', 'when can you start', 'you pass', 'rinse', 'come again', 'bless up', 'encouragement', 'catch a baby']:
     check(f'line heard: "{line}"', f' {line.lower()}' in ' ' + txt.lower().replace('.', ' ').replace(',', ' ').replace('?', ' ').replace('!', ' ').replace('  ', ' '))
 r = subprocess.run([sys.executable, 'verify_captions.py'], capture_output=True, text=True).stdout; print('  ', r.strip().replace('\n', '\n   '))

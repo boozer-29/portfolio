@@ -4,13 +4,18 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { OBB } from 'three/addons/math/OBB.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-const W = 1080, H = 1920; export const DUR = 77.4;
+const W = 1080, H = 1920; export const DUR = 77.6;
 let DIALOGUE = [];
 function spanHit(c, O) { for (const [a, b] of c.spans) if (O >= a - 0.02 && O < b + 0.03) return true; return false; }
 
 // ---------------------------------------------------------------- story steps (one doubling each)
-const STEPS = [{"day": 1, "t": 4.6, "t1": 11.0, "v": "1", "cmp": "≈ ONE FRIEND WHO GASSES YOU UP", "setup": "Day 1. He gets a hype man.", "son": 4.95, "punch": "Unpaid.", "pon": 6.89}, {"day": 3, "t": 11.0, "t1": 19.6, "v": "4", "cmp": "≈ A LIBRARY AT 120 dB", "setup": "Libraries ask for silence: 40 decibels.", "son": 11.35, "punch": "An air horn is 120.", "pon": 13.81}, {"day": 5, "t": 19.6, "t1": 29.2, "v": "16", "cmp": "≈ A WHOLE FOOTBALL SQUAD", "setup": "The average job interview lasts 40 minutes.", "son": 19.95, "punch": "His lasts 40 seconds.", "pon": 22.57}, {"day": 8, "t": 29.2, "t1": 37.0, "v": "128", "cmp": "≈ 2 PACKED BUSES", "setup": "Day 8. Driving test.", "son": 29.55, "punch": "He checks his mirror. Once.", "pon": 31.25}, {"day": 13, "t": 37.0, "t1": 45.4, "v": "4,096", "cmp": "≈ A FULL CRUISE SHIP", "setup": "The dentist needs total silence.", "son": 37.35, "punch": "4,096 men hold their breath.", "pon": 39.53}, {"day": 16, "t": 45.4, "t1": 53.0, "v": "32,768", "cmp": "≈ JAMAICA'S NATIONAL STADIUM", "setup": "Day 16. His hype men need a stadium.", "son": 45.75, "punch": "He's tying his shoelace.", "pon": 48.09}, {"day": 20, "t": 53.0, "t1": 59.6, "v": "524,288", "cmp": "≈ ALL OF KINGSTON", "setup": "A sneeze leaves your nose at 160 km/h.", "son": 53.35, "punch": "His 'BLESS UP' goes faster.", "pon": 55.77}, {"day": 23, "t": 59.6, "t1": 66.8, "v": "4,194,304", "cmp": "≈ MORE THAN ALL OF JAMAICA", "setup": "Jamaica has 2.8 million people.", "son": 59.95, "punch": "His hype men are now standing in the sea.", "pon": 62.09}, {"day": "END", "t": 66.8, "t1": 77.1, "v": "67,108,864", "cmp": "≈ THE WHOLE UK", "setup": "Day 27. He does something truly heroic.", "son": 67.15, "punch": "Nobody's watching.", "pon": 69.61}];   // generated from timeline.json (step 2)
+const STEPS = [{"day": 1, "t": 4.6, "t1": 11.0, "v": "1", "cmp": "≈ ONE FRIEND WHO GASSES YOU UP", "setup": "Day 1. He gets a hype man.", "son": 4.95, "punch": "Unpaid.", "pon": 6.89}, {"day": 3, "t": 11.0, "t1": 19.8, "v": "4", "cmp": "≈ A LIBRARY AT 120 dB", "setup": "Libraries ask for silence: 40 decibels.", "son": 11.35, "punch": "An air horn is 120.", "pon": 13.81}, {"day": 5, "t": 19.8, "t1": 29.4, "v": "16", "cmp": "≈ A WHOLE FOOTBALL SQUAD", "setup": "The average job interview lasts 40 minutes.", "son": 20.15, "punch": "His lasts 40 seconds.", "pon": 22.77}, {"day": 8, "t": 29.4, "t1": 37.2, "v": "128", "cmp": "≈ 2 PACKED BUSES", "setup": "Day 8. Driving test.", "son": 29.75, "punch": "He checks his mirror. Once.", "pon": 31.45}, {"day": 13, "t": 37.2, "t1": 45.6, "v": "4,096", "cmp": "≈ A FULL CRUISE SHIP", "setup": "The dentist needs total silence.", "son": 37.55, "punch": "4,096 men hold their breath.", "pon": 39.73}, {"day": 16, "t": 45.6, "t1": 53.2, "v": "32,768", "cmp": "≈ JAMAICA'S NATIONAL STADIUM", "setup": "Day 16. His hype men need a stadium.", "son": 45.95, "punch": "He's tying his shoelace.", "pon": 48.29}, {"day": 20, "t": 53.2, "t1": 59.8, "v": "524,288", "cmp": "≈ ALL OF KINGSTON", "setup": "A sneeze leaves your nose at 160 km/h.", "son": 53.55, "punch": "His 'BLESS UP' goes faster.", "pon": 55.97}, {"day": 23, "t": 59.8, "t1": 67.0, "v": "4,194,304", "cmp": "≈ MORE THAN ALL OF JAMAICA", "setup": "Jamaica has 2.8 million people.", "son": 60.15, "punch": "His hype men are now standing in the sea.", "pon": 62.29}, {"day": "END", "t": 67.0, "t1": 77.3, "v": "67,108,864", "cmp": "≈ THE WHOLE UK", "setup": "Day 27. He does something truly heroic.", "son": 67.35, "punch": "Nobody's watching.", "pon": 69.81}];   // generated from timeline.json (step 2)
 const TITLE = { t0: 0.15, t1: 3.1 };
 const TL = Object.fromEntries(STEPS.map(s => [s.day, s]));   // TL[12].t etc.
 
@@ -30,6 +35,12 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const pmrem = new THREE.PMREMGenerator(renderer);
 const ENV = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;     // soft studio IBL: glossy reflections + bounce light
+// ambient occlusion (the reference look: soft contact shadows where bodies meet floors, props and each other); MSAA kept via a multisampled target
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W * RS, H * RS, { type: THREE.HalfFloatType, samples: 4 })); composer.setPixelRatio(1); composer.setSize(W * RS, H * RS);
+const rpass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera()), gtao = new GTAOPass(new THREE.Scene(), new THREE.PerspectiveCamera(), W * RS, H * RS);
+gtao.updateGtaoMaterial({ radius: 1.1, distanceExponent: 1.6, thickness: 2.0, scale: 1.6, samples: 16 }); gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 }); gtao.blendIntensity = 1.0;
+composer.addPass(rpass); composer.addPass(gtao); composer.addPass(new OutputPass());
+function draw3D(sc, c) { rpass.scene = gtao.scene = sc; rpass.camera = gtao.camera = c; composer.render(); }
 
 const out = document.getElementById('out'); out.width = W * RS; out.height = H * RS; const ctx = hiDPI(out.getContext('2d'));
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -48,7 +59,7 @@ const EASE = { out: eOut, in: eIn, io: eIO, lin: t => t };
 const V = (a) => new THREE.Vector3(...a);
 function rnd(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 const MATS = {}, GEOS = {};
-function mat(hex, o = {}) { const k = hex + JSON.stringify(o); return MATS[k] ||= new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6, metalness: 0, envMapIntensity: 0.8, ...o }); }
+function mat(hex, o = {}) { const k = hex + JSON.stringify(o); return MATS[k] ||= new THREE.MeshStandardMaterial({ color: hex, roughness: 0.6, metalness: 0, envMapIntensity: 0.8, flatShading: true, ...o }); }
 function rgeo(w, h, d) { const k = `${w}|${h}|${d}`; return GEOS[k] ||= new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * 0.18); }
 function rbox(w, h, d, c, x = 0, y = 0, z = 0, o) { const m = new THREE.Mesh(rgeo(w, h, d), c && c.isMaterial ? c : mat(c, o)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; }
 function ball(r, c, x = 0, y = 0, z = 0, o, seg = 32) { const m = new THREE.Mesh(new THREE.SphereGeometry(r, seg, Math.round(seg * 0.66)), c && c.isMaterial ? c : mat(c, o)); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; }
@@ -103,15 +114,17 @@ function makeRig(o = {}) {
     const el = grp(0, -0.38, 0, sh); el.add(rbox(0.22, 0.33, 0.26, fab, 0, -0.16, 0)); el.add(rbox(0.2, 0.18, 0.22, skin, 0, -0.4, 0)); return { sh, el }; });
   const neck = grp(0, 0.77, 0, spine), head = grp(0, 0.04, 0, neck); P.neck = neck; P.head = head;
   head.add(rbox(0.66, 0.64, 0.6, skin, 0, 0.32, 0));
+  const skinD = mat(new THREE.Color(C.skin).multiplyScalar(0.9).getHex(), { roughness: 0.5 }); P.nose = rbox(0.11, 0.17, 0.12, skinD, 0, 0.255, 0.33); P.nose.castShadow = false; head.add(P.nose);
+  for (const sx of [-1, 1]) { const ear = rbox(0.07, 0.17, 0.13, skinD, sx * 0.345, 0.3, 0.02); ear.castShadow = false; head.add(ear); }
   if (o.hairStyle === 'long') { head.add(rbox(0.72, 0.2, 0.66, hair, 0, 0.68, -0.01)); head.add(rbox(0.72, 0.62, 0.14, hair, 0, 0.36, -0.3)); head.add(rbox(0.1, 0.56, 0.5, hair, -0.35, 0.36, -0.05)); head.add(rbox(0.1, 0.56, 0.5, hair, 0.35, 0.36, -0.05)); head.add(rbox(0.7, 0.12, 0.12, hair, 0, 0.6, 0.27)); }
   else if (o.hairStyle !== 'none') { head.add(rbox(0.7, 0.18, 0.64, hair, 0, 0.68, -0.01)); head.add(rbox(0.7, 0.13, 0.12, hair, 0, 0.58, 0.27)); head.add(rbox(0.08, 0.32, 0.52, hair, -0.33, 0.5, -0.05)); head.add(rbox(0.08, 0.32, 0.52, hair, 0.33, 0.5, -0.05)); head.add(rbox(0.7, 0.44, 0.1, hair, 0, 0.44, -0.29)); }
   P.eyes = []; P.pupils = []; P.lids = []; P.brows = [];
   for (const sx of [-1, 1]) {
-    const e = rbox(0.15, 0.15, 0.03, mat(0xffffff, { roughness: 0.15 }), sx * 0.15, 0.36, 0.305); e.castShadow = false; head.add(e); P.eyes.push(e);
-    const p = rbox(0.08, 0.1, 0.02, mat(0x15110f, { roughness: 0.1 }), sx * 0.15, 0.35, 0.325); p.castShadow = false; head.add(p); P.pupils.push(p);
+    const e = rbox(0.15, 0.11, 0.03, mat(0xf3efe8, { roughness: 0.15 }), sx * 0.15, 0.36, 0.305); e.castShadow = false; head.add(e); P.eyes.push(e);
+    const p = rbox(0.065, 0.085, 0.02, mat(0x15110f, { roughness: 0.1 }), sx * 0.15, 0.35, 0.325); p.castShadow = false; head.add(p); P.pupils.push(p);
     const hl = rbox(0.025, 0.025, 0.01, mat(0xffffff, { emissive: 0xffffff, emissiveIntensity: 0.6 }), sx * 0.15 + 0.02, 0.38, 0.336); hl.castShadow = false; head.add(hl);
     const l = rbox(0.17, 0.16, 0.035, skin, sx * 0.15, 0.44, 0.31); l.castShadow = false; l.scale.y = 0.01; head.add(l); P.lids.push(l);
-    const b = grp(sx * 0.15, 0.49, 0.315, head); b.add(rbox(0.19, 0.045, 0.03, hair)); P.brows.push(b);
+    const b = grp(sx * 0.15, 0.49, 0.315, head); b.add(rbox(0.2, 0.06, 0.04, hair)); P.brows.push(b);
   }
   const mouth = grp(0, 0.15, 0.305, head); const mc = mat(0x4a1f1a), mi = mat(0x3a1512);
   P.mLine = rbox(0.18, 0.04, 0.02, mc); P.mO = rbox(0.14, 0.15, 0.02, mi); P.mGrin = rbox(0.26, 0.09, 0.02, mi); P.teeth = rbox(0.24, 0.05, 0.022, mat(0xffffff), 0, 0.01, 0.002);

@@ -82,18 +82,30 @@ const hiredTex = ctex(256, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.stroke
 function crowdInst(sc, pts0, o = {}) {
   const pts = []; for (const p of pts0) if (pts.every(q => Math.hypot(q[0] - p[0], q[2] - p[2]) >= (o.min ?? 0.75) || Math.abs(q[1] - p[1]) > 0.5)) pts.push(p);   // people keep their distance (no two bodies in one spot)
   const n = pts.length; const body = new THREE.InstancedMesh(rgeo(0.62, 1.15, 0.4), new THREE.MeshStandardMaterial({ roughness: 0.75 }), n), head = new THREE.InstancedMesh(rgeo(0.46, 0.46, 0.42), new THREE.MeshStandardMaterial({ roughness: 0.55 }), n), legs = new THREE.InstancedMesh(rgeo(0.56, 0.75, 0.34), new THREE.MeshStandardMaterial({ roughness: 0.75 }), n);
-  const hat = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.34, 0.2, 10), new THREE.MeshStandardMaterial({ color: 0x15151a, roughness: 0.85 }), n), horn = new THREE.InstancedMesh(new THREE.ConeGeometry(0.1, 0.3, 10), new THREE.MeshStandardMaterial({ color: 0xe8243c, roughness: 0.4 }), n);
+  const hat = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.3, 0.34, 0.2, 10), new THREE.MeshStandardMaterial({ color: 0x15151a, roughness: 0.85 }), n);
+  // real extras (reference look): two arms with hands, eyes and brows, and a proper air horn (red can + white trumpet) held up in the right hand
+  const tg = (g, x, y, z) => g.translate(x, y, z);
+  const armG = new THREE.BoxGeometry(0.17, 0.7, 0.2); armG.translate(0, -0.35, 0);
+  const armR = new THREE.InstancedMesh(armG, new THREE.MeshStandardMaterial({ roughness: 0.75, flatShading: true }), n), armL = new THREE.InstancedMesh(armG, armR.material, n);
+  const handG = new THREE.BoxGeometry(0.15, 0.15, 0.17), handR = new THREE.InstancedMesh(handG, new THREE.MeshStandardMaterial({ roughness: 0.55 }), n), handL = new THREE.InstancedMesh(handG, handR.material, n);
+  const eyes = new THREE.InstancedMesh(mergeGeometries([tg(new THREE.BoxGeometry(0.075, 0.06, 0.03), -0.1, 0.03, 0.21), tg(new THREE.BoxGeometry(0.075, 0.06, 0.03), 0.1, 0.03, 0.21), tg(new THREE.BoxGeometry(0.11, 0.03, 0.03), -0.1, 0.11, 0.215), tg(new THREE.BoxGeometry(0.11, 0.03, 0.03), 0.1, 0.11, 0.215), tg(new THREE.BoxGeometry(0.06, 0.1, 0.07), 0, -0.04, 0.23)]), new THREE.MeshStandardMaterial({ color: 0x1a1210, roughness: 0.5 }), n);
+  const horn = new THREE.InstancedMesh(mergeGeometries([tg(new THREE.CylinderGeometry(0.07, 0.07, 0.2, 10), 0, 0, 0), tg(new THREE.CylinderGeometry(0.13, 0.04, 0.26, 10), 0, 0.23, 0)]), new THREE.MeshStandardMaterial({ color: 0xf2f2f2, roughness: 0.35 }), n);
   const r = rnd(o.seed || 5), skins = [0x8a5a3c, 0x6b4128, 0xc8946c, 0x5a3622, 0xa06a48, 0xd9a67e];
   const D = pts.map((p, i) => ({ p, s: (o.s || 1) * (0.9 + r() * 0.2), ph: r() * 10, ry: p[3] ?? (o.ry || 0) }));
-  D.forEach((d, i) => { body.setColorAt(i, new THREE.Color(NEON)); head.setColorAt(i, new THREE.Color(skins[Math.floor(r() * skins.length)])); legs.setColorAt(i, new THREE.Color(i % 7 ? NEON : NEOND)); });
-  const parts = [legs, body, head, hat, horn]; parts.forEach(m => { m.castShadow = !o.noShadow; m.receiveShadow = true; m.frustumCulled = false; sc.add(m); });
+  D.forEach((d, i) => { body.setColorAt(i, new THREE.Color(NEON)); const sk = new THREE.Color(skins[Math.floor(r() * skins.length)]); head.setColorAt(i, sk); handR.setColorAt(i, sk); handL.setColorAt(i, sk); armR.setColorAt(i, new THREE.Color(NEON)); armL.setColorAt(i, new THREE.Color(NEON)); legs.setColorAt(i, new THREE.Color(i % 7 ? NEON : NEOND)); horn.setColorAt(i, new THREE.Color(0xf2f2f2)); });
+  const parts = [legs, body, head, hat, horn, armR, armL, handR, handL, eyes]; parts.forEach(m => { m.castShadow = !o.noShadow; m.receiveShadow = true; m.frustumCulled = false; sc.add(m); });
   const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), off = new THREE.Vector3(), base = new THREE.Vector3();
   // f: { jump, cheer, horns (0..1 raised), lie (0..1 lying on their backs, feet toward +ry), count, freeze, wave: [t0, speed] (each starts jumping as the wave reaches them) }
   const upd = (O, f = {}) => { const lie = f.lie || 0; D.forEach((d, i) => { const vis = f.count == null || i < f.count; d.vis = vis; d.lie = lie; const s = vis ? d.s : 0.0001; const t = f.freeze ? 0 : O;
       const jw = f.wave ? O > f.wave[0] + Math.hypot(d.p[0], d.p[2]) / f.wave[1] : f.jump; const bob = lie ? 0 : Math.abs(Math.sin(t * (jw ? 9 : 2) + d.ph)) * (jw ? 0.35 : 0.03) * s; const ry = d.ry + (lie ? 0 : Math.sin(t * 0.7 + d.ph) * 0.15);
       e.order = 'YXZ'; e.set(-lie * Math.PI / 2 * 0.97 + (lie ? 0.03 * Math.sin(O * 1.3 + d.ph) : 0), ry, f.cheer && !lie ? Math.sin(t * 7 + d.ph) * 0.08 : 0); q.setFromEuler(e); base.set(d.p[0], d.p[1] + bob + lie * 0.2 * s, d.p[2]);
       const put = (m, y, sx = 1) => { off.set(0, y * s, 0).applyQuaternion(q); mt.compose(base.clone().add(off), q, V([s * sx, s, s * sx])); m.setMatrixAt(i, mt); };
-      put(legs, 0.38); put(body, 1.3); put(head, 2.15); put(hat, 2.45); const hk = (jw && f.wave ? 1 : f.horns ?? 0) * (lie ? 0 : 1); if (hk > 0.01) { off.set(0.38 * s, (1.9 + 0.9 * hk) * s, 0.05 * s).applyQuaternion(q); mt.compose(base.clone().add(off), q, V([s, s, s])); } else mt.compose(base, q, V([1e-4, 1e-4, 1e-4])); horn.setMatrixAt(i, mt); });
+      put(legs, 0.38); put(body, 1.3); put(head, 2.15); put(hat, 2.45); put(eyes, 2.15); const hk = (jw && f.wave ? 1 : f.horns ?? 0) * (lie ? 0 : 1);
+      const ch = f.cheer && !lie ? 0.5 + 0.5 * Math.sin(t * 7 + d.ph) : 0, aR = -(0.15 + 2.55 * hk), aL = 0.15 + (f.cheer && !lie ? 1.2 + 0.9 * ch : 0);   // right arm swings out (+z) to raise the horn, left arm pumps
+      const arm = (m, hm, sx, a) => { const sq = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, a)); const qq = q.clone().multiply(sq); off.set(sx * 0.39 * s, 1.8 * s, 0).applyQuaternion(q); const sp = base.clone().add(off); mt.compose(sp, qq, V([s, s, s])); m.setMatrixAt(i, mt);
+        const hp_ = sp.clone().add(V([0, -0.75 * s, 0]).applyQuaternion(qq)); mt.compose(hp_, qq, V([s, s, s])); hm.setMatrixAt(i, mt); return [hp_, qq]; };
+      const [hR, qR] = arm(armR, handR, 1, -aR); arm(armL, handL, -1, -aL);
+      if (hk > 0.01) { mt.compose(hR.clone().add(V([0, 0.08 * s, 0]).applyQuaternion(qR.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI))))), qR.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, Math.PI))), V([s, s, s])); } else mt.compose(base, q, V([1e-4, 1e-4, 1e-4])); horn.setMatrixAt(i, mt); });
     parts.forEach(m => { m.instanceMatrix.needsUpdate = true; }); };
   upd(0); return { upd, D };
 }

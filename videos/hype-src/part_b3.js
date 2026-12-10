@@ -138,10 +138,10 @@ function hypeCrowdPts(n, f, seed = 3) { const r = rnd(seed), out = []; for (let 
   const sc = new THREE.Scene(); sc.background = new THREE.Color(0x8fc4f0); sc.fog = new THREE.Fog(0xb8dcf8, 60, 260);
   const key = lightRig(sc, { env: 0.6, sky: 0xe6f2ff, ground: 0x6a6050, hemi: 0.65, keyC: 0xfff0d0, key: 1.4, keyPos: [30, 50, 30], R: 70, target: [0, 0, -20], rim: 0.5, rimC: 0xffd0a0, rimPos: [-30, 20, -40] });
   sc.add(skyDome('#4f98e0', '#8fc4f0', '#e8f2ff', 300)); ground(sc, 400, 400, asphaltTex.clone(), [80, 80], 0, -60);
-  const r = rnd(41), COLS = [0xf2d28a, 0x8ad2c8, 0xf2a8a0, 0xf4f0e6, 0xa8c8f0, 0xe8b860, 0xc8e8a0]; const tanks = [], lids = [];
+  const r = rnd(41), COLS = [0xf2b84a, 0x4ec2b4, 0xf27a70, 0xf0d890, 0x6aa0e8, 0xe89a30, 0x9ad860]; const tanks = [], lids = [];
   for (let gx = -7; gx <= 7; gx++) for (let gz = -14; gz <= 1; gz++) { const x = gx * 14 + 7, z = gz * 14 - 7; if (Math.abs(x) < 8 && Math.abs(z) < 8 && gz === 0) continue; const h = 4 + r() * 8;
     const b = rbox(9, h, 9, mat(COLS[Math.floor(r() * COLS.length)], { roughness: 0.9 }), x, h / 2, z); sc.add(b); sc.add(rbox(9.2, 0.3, 9.2, mat(0xe8e2d8), x, h + 0.15, z));
-    for (let k = 0; k < 2; k++) { const tx = x - 2.5 + k * 4, tz = z + (r() - 0.5) * 4; const t = cyl(0.9, 0.9, 1.6, mat(0x15151a, { roughness: 0.5 }), tx, h + 1.1, tz, 14); sc.add(t); const lid = cyl(0.95, 0.95, 0.15, mat(0x2a2a30, { roughness: 0.5 }), tx, h + 1.98, tz, 14); sc.add(lid); lids.push({ m: lid, base: V([tx, h + 1.98, tz]), d: Math.hypot(tx, tz), ph: r() }); } }
+    for (let k = 0; k < 2; k++) { const tx = x - 2.5 + k * 4, tz = z + (r() - 0.5) * 4; const t = cyl(0.9, 0.9, 1.6, mat(0x15151a, { roughness: 0.5 }), tx, h + 1.1, tz, 14); sc.add(t); const lid = cyl(0.95, 0.95, 0.15, mat(0xd8312c, { roughness: 0.5 }), tx, h + 1.98, tz, 14); sc.add(lid); lids.push({ m: lid, base: V([tx, h + 1.98, tz]), d: Math.hypot(tx, tz), ph: r() }); } }
   const pts = []; for (let i = 0; i < 4200; i++) { const onX = r() < 0.5, line = Math.round((r() - 0.5) * 14) * 14, along = (r() - 0.5) * 210 - 50; const p = onX ? [along, 0, line + (r() - 0.5) * 4] : [line + (r() - 0.5) * 4, 0, along];
     if (Math.hypot(p[0], p[2]) < 7) continue; pts.push([...p, r() * 6.28]); }
   const crowd = crowdInst(sc, pts, { seed: 41, min: 0.6, noShadow: true });
