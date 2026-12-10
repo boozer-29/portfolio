@@ -1,28 +1,28 @@
 # 2x.poly — channel roadmap (Dec 2026)
 
-## Where we are (11 Dec 2026)
-- **@2x.poly:** 62 followers and 5 reels in 31 days. The bio is good: "Everything doubles. Nobody is ready. 💀 ×2 EVERY DAY in 3D 📈 Your idea could be next 👇".
-- **Likes per reel are falling:**
+## Where we are (11 Dec 2026, read logged in)
+- **@2x.poly:** 62 followers and 6 reels in 32 days. The bio is good: "Everything doubles. Nobody is ready. 💀 ×2 EVERY DAY in 3D 📈 Your idea could be next 👇".
+- **Views (logged in), not likes:**
 
-  | Reel | Posted | Likes |
-  |---|---|---|
-  | rizz | 9 Nov | 1,017 |
-  | yams | 10 Nov | 104 |
-  | (reel of 13 Nov) | 13 Nov | 85 |
-  | drip | 24 Nov | 67 |
-  | luck | 5 Dec | 49 |
+  | Reel | Posted | Views | Likes |
+  |---|---|---|---|
+  | rizz | 9 Nov | 15.8k | 1,017 |
+  | yams | 10 Nov | 2,128 | 104 |
+  | Wi-Fi | 13 Nov | 1,974 | 85 |
+  | drip | 24 Nov | 2,091 | 67 |
+  | luck | 5 Dec | 2,342 | 49 |
+  | hype men | 11 Dec | (check at 24 h) | |
 
-  The views are hidden when logged out, so likes are the only proxy here.
-- **Finished but not posted:** hype men (best one yet), Wi-Fi, laziness, mum's cooking. Afro is in progress.
-- **Benchmark (@polystoriesdaily, same format):**
-  - 16 reels in 21 days (23 Oct – 12 Nov), so about one a day.
-  - One went huge: "bomboclat twice as loud" got 14.6M views and 1.18M likes.
-  - The rest got 60k–430k likes.
-  - They had a paid tool sponsor (Higgsfield) by day 18.
+  Views are **flat at ~2k**, not falling. Every reel since rizz stalls in Instagram's first test pool, and none gets pushed past it. Likes per view are falling, from 5 % (yams) to 2 % (luck), so the early viewers react less each time.
+- **Finished but not posted:** laziness, mum's cooking. Afro is in progress. (Wi-Fi was already posted on 13 Nov.)
+- **Benchmark (@polystoriesdaily, same format), 11 Dec:**
+  - 114k followers from 20 posts, about one a day. Higgsfield is their creative partner (a link in the bio).
+  - Views of their 18 reels: 14.6M, 4.9M, 4.7M, 4.6M, 4.2M, 3.7M, 3.5M, 3M, 2.5M, 2.4M, 1.9M, 1.7M, 1.2M, 1.1M, 873k, 523k, 212k, 37k. The 37k one is the newest, a screen-capture "making of".
+  - Their median reel gets about 2.4M views, roughly 1,000× ours. A flop for them is still 200k.
   - Their best premises are **physical escalations that end at cosmic scale** (loudness, punches, kicks, weight → black hole). The **sound itself** is part of the premise.
 
 **Diagnosis:**
-1. **Volume.** There's one post every 6 days; the benchmark posts daily. Hits are rare (about 1 in 16), so we need many more tries.
+1. **Volume.** There's one post every 6 days; the benchmark posts daily. Each post is one ticket out of the ~2k test pool, so we need many more tries.
 2. **Premise type.** Since rizz, the premises are personal traits (luck, drip, laziness). They don't escalate into a spectacle you can see with the sound off.
 3. **No loop.** We aren't measuring hook hold or shares, and we aren't using the comments.
 
@@ -31,7 +31,7 @@ The quality is already there. The channel needs more tries, better premises, and
 ---
 
 ## Phase 0 — This week: post the backlog
-- [ ] **Post hype men first** (strongest: 12 bomboclats, crowd chants, new look). Then Wi-Fi, laziness and mum's cooking, **one every other day**, not all at once.
+- [x] **Post hype men first** (posted 11 Dec with a custom cover). Then laziness and mum's cooking, **one every other day**, not all at once.
 - [ ] **Post every reel to TikTok and YouTube Shorts too** (same file, no watermark, 9:16). On IG with 62 followers, new reels only reach a small test audience. TikTok and Shorts test new accounts on a wider one.
 - [ ] **Caption template:**
   - The premise as the first line ("What if your hype men doubled every day?").
@@ -39,6 +39,20 @@ The quality is already there. The channel needs more tries, better premises, and
   - 4–5 tags: **#bomboclat** (the niche's own tag), #whatif, #3danimation, #lowpoly, plus one topic tag.
 - [ ] **Pin** your best 3 reels on the profile (rizz, hype, then the next winner).
 - [ ] **Start the tracking sheet** (see "The weekly loop"). Paste each reel's Insights numbers at 24 h and 7 days.
+
+## The posting pipeline (every reel)
+Claude runs the production steps without stopping: script, voices, `kit/run.sh all`, cover, caption. It then lines the post up in Instagram, and the owner gives one "yes" per post before Share.
+
+1. **Make:** `python3 kit/new_episode.py` → write the episode → `../kit/run.sh voices` → `../kit/run.sh all` (all gates pass) → phone copy to the owner.
+2. **Cover:** a clean frame rendered from the engine with no captions, stat card or diary, showing the biggest visual gag. Add the title in Arial Black in the middle 3:4 (the profile grid crop is y 240–1680 of 1920), with the subject in bright green. Save it as `videos/covers/<slug>_cover.jpg`.
+3. **Caption:** `videos/covers/<slug>_caption.txt`. It holds the premise line, a two-line Day 1 → final-day contrast, "What should he double next? 👇", and 4–5 tags: #bomboclat #whatif #3danimation #lowpoly plus one topic tag.
+4. **Post** (instagram.com in the in-app browser, signed in):
+   - Create → Post. The owner drops in the MP4, because the browser can't attach files.
+   - Crop: **Original**.
+   - Edit: Cover photo → Select From Computer. The owner picks the cover.
+   - Paste the caption. The AI label and scheduling stay off.
+   - Share, after the owner's yes for that post.
+5. **Track:** read views and likes at 24 h and 7 days from the reels tab (logged in), and add them to the table above.
 
 ## Phase 1 — Weeks 1–4: find the hit (target: 3–4 reels a week)
 **1. Make production 3× faster.** Today one episode takes several sessions. Video rendering only takes ~3 min (82 ms a frame), so it isn't the bottleneck; scripting and fixing are.
