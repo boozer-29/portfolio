@@ -52,6 +52,11 @@ Claude runs the production steps without stopping: script, voices, `kit/run.sh a
    - Edit: Cover photo → Select From Computer. The owner picks the cover.
    - Paste the caption. The AI label and scheduling stay off.
    - Share, after the owner's yes for that post.
+4b. **Hands-free posting (Instagram API).** Once it's set up, `python3 kit/post_reel.py prepare <slug>` uploads the reel, caption and cover through Instagram's official API and waits until it's processed. `publish <id>` makes it live, after the owner's yes. One-time setup by the owner:
+   1. Go to developers.facebook.com → My Apps → **Create app**. Pick the use case **"Manage messaging & content on Instagram"** and name it "2x.poly poster".
+   2. In the app: **Instagram → API setup with Instagram login**. Under "Generate access tokens", click **Add account**, log in as @2x.poly and allow it.
+   3. Copy the token, then in Terminal run `security add-generic-password -a "$USER" -s instagram -w` and paste it when prompted. That keeps it in the Keychain, not in any file or chat.
+   4. Run `python3 kit/post_reel.py check <slug>` to confirm. The script refreshes the 60-day token on every publish.
 5. **Track:** read views and likes at 24 h and 7 days from the reels tab (logged in), and add them to the table above.
 
 ## Phase 1 — Weeks 1–4: find the hit (target: 3–4 reels a week)
