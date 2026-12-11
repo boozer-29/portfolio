@@ -564,3 +564,7 @@ New episodes start with `python3 kit/new_episode.py <slug> "<premise>"` and run 
 - **Two parts declaring the same top-level name** (`HEROES`, `SOLIDS`) breaks the bundle. Episode helpers get an episode prefix (`HYPE_SOLIDS`).
 - **The mixer's synth SFX come from one seeded RNG, in call order.** Adding or reordering `click()`, `noise()` or `swish()` calls changes every later sound. That is expected; just don't expect an old md5 afterwards.
 
+
+### 9.28 Domino slam episode: voice mistakes (Dec 2026)
+- **Long eleven_v3 tags get spoken aloud.** A tag full of stage directions (`hands cupped round his mouth, long and loud`, `rising, building suspense`) came out as words in the take. Keep tags to a few mood words (`[strong Jamaican accent, thick patois, shouting, very loud, long]`); put the staging in the script, not the tag. Whisper every take: a take far longer than its text is the giveaway.
+- **Unused voices on the account were all Indian-accent.** Check `GET /v2/voices` against every voice id used in earlier episodes before scripting, and add new Jamaican voices from the Voice Library (`POST /v1/voices/add/{public_owner_id}/{voice_id}`, named `<Episode> - <Role> (<Voice>)`) with the owner's OK.
