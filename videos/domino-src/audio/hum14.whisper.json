@@ -1,0 +1,17 @@
+{
+ "file": "audio/hum14.mp3",
+ "text": "Mmmmmm...",
+ "words": [
+  {
+   "w": "Mmmmmm...",
+   "s": 0.07,
+   "e": 1.32
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.07,
+  1.32
+ ],
+ "wps": 0.8
+}

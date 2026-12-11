@@ -1,0 +1,319 @@
+{
+ "TITLE": 6.8,
+ "DUR": 75.1,
+ "PAUSES": {},
+ "CUTS": {
+  "h0": [
+   3.45,
+   4.45
+  ],
+  "s14": [
+   1.95,
+   2.45
+  ]
+ },
+ "title_audio": [
+  {
+   "file": "h0",
+   "at": 1.2,
+   "on": 1.2,
+   "end": 6.39
+  }
+ ],
+ "steps": [
+  {
+   "day": 1,
+   "t0": 6.8,
+   "t1": 13.8,
+   "value": "60 N",
+   "cmp": "\u2248 A FIRM HANDSHAKE",
+   "status": "",
+   "setup": "A normal domino slam: about 60 newtons.",
+   "setup_on": 7.15,
+   "punch": "His makes the other tiles jump.",
+   "punch_on": 9.61,
+   "audio": [
+    {
+     "file": "hum",
+     "at": 7.1,
+     "on": 7.16,
+     "end": 8.21
+    },
+    {
+     "file": "pap1",
+     "at": 8.2,
+     "on": 8.34,
+     "end": 8.84
+    },
+    {
+     "file": "h1",
+     "at": 9.4,
+     "on": 9.64,
+     "end": 11.28
+    },
+    {
+     "file": "p1",
+     "at": 11.5,
+     "on": 11.71,
+     "end": 13.43
+    }
+   ]
+  },
+  {
+   "day": 5,
+   "t0": 13.8,
+   "t1": 19.6,
+   "value": "960 N",
+   "cmp": "\u2248 A KARATE BOARD BREAK",
+   "status": "",
+   "setup": "A karate chop breaks a plank at 700 newtons.",
+   "setup_on": 14.15,
+   "punch": "So does he.",
+   "punch_on": 16.81,
+   "audio": [
+    {
+     "file": "pap2",
+     "at": 14.1,
+     "on": 14.17,
+     "end": 14.76
+    },
+    {
+     "file": "h5",
+     "at": 16.8,
+     "on": 16.85,
+     "end": 18.92
+    }
+   ]
+  },
+  {
+   "day": 8,
+   "t0": 19.6,
+   "t1": 25.2,
+   "value": "7,680 N",
+   "cmp": "\u2248 TWO HEAVYWEIGHT PUNCHES",
+   "status": "",
+   "setup": "Day 8. They play on the bus now.",
+   "setup_on": 19.95,
+   "punch": "Back seat. Board on their knees.",
+   "punch_on": 22.13,
+   "audio": [
+    {
+     "file": "pap3",
+     "at": 20.0,
+     "on": 20.09,
+     "end": 20.73
+    },
+    {
+     "file": "drv",
+     "at": 21.2,
+     "on": 21.31,
+     "end": 22.99
+    },
+    {
+     "file": "h8",
+     "at": 23.3,
+     "on": 23.41,
+     "end": 24.34
+    }
+   ]
+  },
+  {
+   "day": 11,
+   "t0": 25.2,
+   "t1": 32.0,
+   "value": "61 kN",
+   "cmp": "\u2248 A CAR HITTING A WALL",
+   "status": "",
+   "setup": "Jamaicans play dominoes at every nine-night.",
+   "setup_on": 25.55,
+   "punch": "Mr Ellis would have wanted this.",
+   "punch_on": 28.21,
+   "audio": [
+    {
+     "file": "pap1",
+     "at": 25.7,
+     "on": 25.84,
+     "end": 26.34
+    },
+    {
+     "file": "pst",
+     "at": 27.2,
+     "on": 27.46,
+     "end": 29.16
+    },
+    {
+     "file": "h11",
+     "at": 29.4,
+     "on": 29.59,
+     "end": 31.6
+    }
+   ]
+  },
+  {
+   "day": 14,
+   "t0": 32.0,
+   "t1": 43.4,
+   "value": "491 kN",
+   "cmp": "\u2248 A JUMBO JET ENGINE",
+   "status": "",
+   "setup": "A jet engine pushes 500 kilonewtons.",
+   "setup_on": 32.35,
+   "punch": "Air traffic control holds all flights.",
+   "punch_on": 34.69,
+   "audio": [
+    {
+     "file": "hum14",
+     "at": 32.8,
+     "on": 32.86,
+     "end": 36.2
+    },
+    {
+     "file": "pap3",
+     "at": 36.5,
+     "on": 36.59,
+     "end": 37.23
+    },
+    {
+     "file": "s14",
+     "at": 37.4,
+     "on": 37.46,
+     "end": 43.26
+    }
+   ]
+  },
+  {
+   "day": 18,
+   "t0": 43.4,
+   "t1": 51.2,
+   "value": "7.9 MN",
+   "cmp": "\u2248 A ROCKET LAUNCH",
+   "status": "",
+   "setup": "A rocket leaves the ground with 7.6 meganewtons.",
+   "setup_on": 43.75,
+   "punch": "He's on a coffee farm.",
+   "punch_on": 46.57,
+   "audio": [
+    {
+     "file": "pap2",
+     "at": 43.8,
+     "on": 43.87,
+     "end": 44.46
+    },
+    {
+     "file": "s18",
+     "at": 45.0,
+     "on": 45.06,
+     "end": 46.96
+    },
+    {
+     "file": "h18",
+     "at": 48.3,
+     "on": 48.53,
+     "end": 50.75
+    }
+   ]
+  },
+  {
+   "day": 22,
+   "t0": 51.2,
+   "t1": 58.4,
+   "value": "126 MN",
+   "cmp": "\u2248 A MAGNITUDE 5 QUAKE",
+   "status": "",
+   "setup": "Day 22. Kingston feels it as an earthquake.",
+   "setup_on": 51.55,
+   "punch": "The table is steel now.",
+   "punch_on": 54.17,
+   "audio": [
+    {
+     "file": "pap1",
+     "at": 51.6,
+     "on": 51.74,
+     "end": 52.24
+    },
+    {
+     "file": "ann",
+     "at": 52.6,
+     "on": 52.61,
+     "end": 56.57
+    },
+    {
+     "file": "p22",
+     "at": 56.8,
+     "on": 56.89,
+     "end": 58.0
+    }
+   ]
+  },
+  {
+   "day": 26,
+   "t0": 58.4,
+   "t1": 64.8,
+   "value": "2 GN",
+   "cmp": "\u2248 A MAGNITUDE 7 QUAKE",
+   "status": "",
+   "setup": "Day 26. Jamaica splits in two.",
+   "setup_on": 58.75,
+   "punch": "Nobody leaves the game.",
+   "punch_on": 60.85,
+   "audio": [
+    {
+     "file": "pap2",
+     "at": 58.7,
+     "on": 58.77,
+     "end": 59.36
+    },
+    {
+     "file": "h26",
+     "at": 60.8,
+     "on": 60.83,
+     "end": 62.2
+    },
+    {
+     "file": "p26",
+     "at": 62.5,
+     "on": 62.62,
+     "end": 64.31
+    }
+   ]
+  },
+  {
+   "day": "END",
+   "t0": 64.8,
+   "t1": 74.8,
+   "value": "32 GN",
+   "cmp": "\u2248 THE MOON MOVES",
+   "status": "",
+   "setup": "The Moon drifts 3.8 cm away from Earth every year.",
+   "setup_on": 65.15,
+   "punch": "Tonight: 3.8 kilometres.",
+   "punch_on": 68.05,
+   "audio": [
+    {
+     "file": "hum",
+     "at": 65.4,
+     "on": 65.46,
+     "end": 66.51
+    },
+    {
+     "file": "pap3",
+     "at": 66.7,
+     "on": 66.79,
+     "end": 67.43
+    },
+    {
+     "file": "dEnd",
+     "at": 70.6,
+     "on": 70.67,
+     "end": 71.68
+    },
+    {
+     "file": "hEnd",
+     "at": 72.4,
+     "on": 72.51,
+     "end": 73.83
+    }
+   ]
+  }
+ ]
+}

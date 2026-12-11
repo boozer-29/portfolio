@@ -17,6 +17,7 @@ LINES = {   # cue -> (voice id, text)
  'pap1': (KEVIN, JA + 'one sharp short bark as he slams a domino, explosive, confident] PAP!'),
  'pap2': (KEVIN, JA + 'one sharp short bark, slamming a domino even harder, gritted teeth] PAP!'),
  'pap3': (KEVIN, JA + 'one huge short bark, slamming a domino with his whole body, roaring] PAP!'),
+ 'hum14': (KEVIN, JA + 'concentrating very hard, tense, one long steady hum] Hmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm...'),   # the Day 14 pause beat: a long held hum
  'hum': (KEVIN, JA + 'concentrating, tense, humming] Hmmmmmmmmmmmm...'),
  # Kevin: 2 shouts, new deliveries (MASTER_PROMPT 2: voiced, never pitch-shifted)
  's14': (KEVIN, JA + 'speaking in exaggerated slow motion, deep, stretched out, every syllable dragged, being blown backwards] Bommm... booooo... claaaat.'),
