@@ -14,7 +14,7 @@
   | hype men | 11 Dec | (check at 24 h) | |
 
   Views are **flat at ~2k**, not falling. Every reel since rizz stalls in Instagram's first test pool, and none gets pushed past it. Likes per view are falling, from 5 % (yams) to 2 % (luck), so the early viewers react less each time.
-- **Finished but not posted:** laziness, mum's cooking. Afro is in progress. (Wi-Fi was already posted on 13 Nov.)
+- **Old-style reels are retired (owner, 11 Dec 2026):** laziness, mum's cooking and afro will **not** be posted. Only the hype-men style (polystoriesdaily-style, built on `kit/`) goes out from now on.
 - **Benchmark (@polystoriesdaily, same format), 11 Dec:**
   - 114k followers from 20 posts, about one a day. Higgsfield is their creative partner (a link in the bio).
   - Views of their 18 reels: 14.6M, 4.9M, 4.7M, 4.6M, 4.2M, 3.7M, 3.5M, 3M, 2.5M, 2.4M, 1.9M, 1.7M, 1.2M, 1.1M, 873k, 523k, 212k, 37k. The 37k one is the newest, a screen-capture "making of".
@@ -30,8 +30,8 @@ The quality is already there. The channel needs more tries, better premises, and
 
 ---
 
-## Phase 0 — This week: post the backlog
-- [x] **Post hype men first** (posted 11 Dec with a custom cover). Then laziness and mum's cooking, **one every other day**, not all at once.
+## Phase 0 — This week
+- [x] **Post hype men** (posted 11 Dec with a custom cover). The old-style backlog is dropped; next posts are new kit episodes, **one every other day**.
 - [ ] **Post every reel to TikTok and YouTube Shorts too** (same file, no watermark, 9:16). On IG with 62 followers, new reels only reach a small test audience. TikTok and Shorts test new accounts on a wider one.
 - [ ] **Caption template:**
   - The premise as the first line ("What if your hype men doubled every day?").
@@ -143,7 +143,7 @@ Alternate A and B for 4 reels each, then compare the share of viewers still watc
 ## Targets
 | By | Followers | Cadence | Milestone |
 |---|---|---|---|
-| End of Dec 2026 | 500 | 4/week on IG + TikTok + Shorts | episode kit built; all 4 backlog reels posted |
+| End of Dec 2026 | 500 | 4/week on IG + TikTok + Shorts | episode kit built; 4+ new-style episodes posted |
 | End of Jan 2027 | 5k | 4–5/week | first reel past 100k views; the winning premise type identified |
 | End of Mar 2027 | 50k | 5/week | a sequel series; first brand conversation |
 | End of Jun 2027 | 250k+ | 5/week + monthly long-form | sponsor deals; platform payouts |
