@@ -1,0 +1,17 @@
+{
+ "file": "audio/drv.mp3",
+ "text": "Uwaflambakde!",
+ "words": [
+  {
+   "w": "Uwaflambakde!",
+   "s": 0.12,
+   "e": 1.56
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.12,
+  1.56
+ ],
+ "wps": 0.69
+}
