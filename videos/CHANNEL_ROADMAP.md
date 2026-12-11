@@ -52,11 +52,11 @@ Claude runs the production steps without stopping: script, voices, `kit/run.sh a
    - Edit: Cover photo → Select From Computer. The owner picks the cover.
    - Paste the caption. The AI label and scheduling stay off.
    - Share, after the owner's yes for that post.
-4b. **Hands-free posting (Instagram API).** Once it's set up, `python3 kit/post_reel.py prepare <slug>` uploads the reel, caption and cover through Instagram's official API and waits until it's processed. `publish <id>` makes it live, after the owner's yes. One-time setup by the owner:
-   1. Go to developers.facebook.com → My Apps → **Create app**. Pick the use case **"Manage messaging & content on Instagram"** and name it "2x.poly poster".
-   2. In the app: **Instagram → API setup with Instagram login**. Under "Generate access tokens", click **Add account**, log in as @2x.poly and allow it.
-   3. Copy the token, then in Terminal run `security add-generic-password -a "$USER" -s instagram -w` and paste it when prompted. That keeps it in the Keychain, not in any file or chat.
-   4. Run `python3 kit/post_reel.py check <slug>` to confirm. The script refreshes the 60-day token on every publish.
+4b. **Hands-free posting (Instagram API).** Once it's set up, `python3 kit/post_reel.py prepare <slug>` uploads the reel, caption and cover through Instagram's official API and waits until it's processed. `publish <id>` makes it live, after the owner's yes. **Set up and working (11 Dec 2026).** How it was set up, in case it needs redoing:
+   1. developers.facebook.com → register as a developer → **Create app** "2x.poly poster" (id 1733971095035779), use case **"Manage messaging & content on Instagram"**, no business at first.
+   2. Meta now requires a **business portfolio** ("2x poly"; new Facebook accounts must wait ~1 h). Then **App roles → Roles → Add people → Instagram tester → 2x.poly**, and accept it in Instagram → Settings → Apps and websites → Tester invitations.
+   3. Use cases → Instagram API → **API setup with Unified login** → **Create new configuration** (system-user token, never expires) → **Generate token** next to 2x.poly. The pop-up only opens from the owner's own click.
+   4. Copy the token, then run `security add-generic-password -U -a "$USER" -s instagram -w "$(pbpaste)"`. Don't use the interactive `-w` prompt: it cuts the token off at 128 characters. Confirm with `python3 kit/post_reel.py whoami x`.
 5. **Track:** read views and likes at 24 h and 7 days from the reels tab (logged in), and add them to the table above.
 
 ## Phase 1 — Weeks 1–4: find the hit (target: 3–4 reels a week)
