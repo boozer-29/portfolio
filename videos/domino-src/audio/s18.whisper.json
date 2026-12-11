@@ -1,0 +1,17 @@
+{
+ "file": "audio/s18.mp3",
+ "text": "BOMBOCLAAT!",
+ "words": [
+  {
+   "w": "BOMBOCLAAT!",
+   "s": 0.18,
+   "e": 1.9
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.18,
+  1.9
+ ],
+ "wps": 0.58
+}
