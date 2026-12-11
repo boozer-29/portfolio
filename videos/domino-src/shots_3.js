@@ -20,15 +20,15 @@ const TE = tS('END'), HE = slamT('END'), NI = S.night;
 const desTile = (() => { const t = makeTile(6, 0); NI.sc.add(t); t.visible = false; return t; })();
 const TIK = TE + 5.45;   // the tik lands just before "Six love." (dEnd at +5.8)
 function nightBase(O) { base4(NI, O); waves(NI.sea, O, 0.04); const d = O - HE; const u = eOut(clamp(d / 1.6));
-  NI.moon.position.set(NI.moon.home.x - 4 * u, NI.moon.home.y + 14 * u, NI.moon.home.z - 160 * u); ringAt(NI.ring, O, HE + 0.05, V([0, 1, 0]), 60, 2.4, 0.5);
+  NI.moon.position.set(NI.moon.home.x - 4 * u, NI.moon.home.y + 14 * u, NI.moon.home.z - 160 * u); ringAt(NI.ring, O, HE + 0.05, V([0, 1, 0]), 60, 3.2, 0.5);
   NI.lantern.light.intensity = 9 * (0.9 + 0.1 * Math.sin(O * 13)); desTile.visible = false; }
 function desTap(O) { const u = eIO(seg(O, TIK - 0.9, TIK)), back = eIO(seg(O, TIK + 0.25, TIK + 0.8)); const k = NI; const s = k.seats.des;
   hpK(k.des, O, [k.c.x + s[0], 0, k.c.z + s[1]], s[2], { ...SEAT(O, 0.7), free: true, headX: 0.12, arms: [[-0.6, 0, -0.4, 0.95], [lerp(lerp(-0.6, -1.0, u), -0.6, back), 0, lerp(lerp(0.55, 0.1, u), 0.55, back), lerp(lerp(0.95, 0.45, u), 0.95, back)]] }, 'calm', 'des');
   if (O > TIK - 0.9) { desTile.visible = true; if (O < TIK) { k.des.root.updateMatrixWorld(true); desTile.position.copy(k.des.arms[1].el.localToWorld(V([0, -0.5, 0.06]))); desTile.rotation.set(0, Math.PI / 2, 0); } else { desTile.position.set(-0.28, k.ty, 0.03); desTile.rotation.set(0, Math.PI / 2, 0); } } }
 shot(TE, HE + 0.4, 'night', { ease: 'lin', p0: [3.2, 2.6, 8.5], p1: [2.8, 2.4, 7.4], l0: [0, 1.6, -0.5], fov: 44 }, (lt, O) => { nightBase(O); slamBeat(NI, O, TE + 0.4, HE, {}, 2); }, { grade: 'night', shakeAt: [[HE, 0.05]] });
-shot(HE + 0.4, HE + 2.6, 'night', { ease: 'io', p0: [2.5, 1.4, 6.5], p1: [2.2, 1.0, 6.0], l0: [0, 2.5, -2], l1: [-2, 22, -60], fov: 50 }, (lt, O) => { nightBase(O); slamBeat(NI, O, TE + 0.4, HE, { hero: 'smile' }, 2); }, { grade: 'night', bloom: 0.2 });
+shot(HE + 0.4, HE + 1.95, 'night', { ease: 'lin', p0: [2.5, 1.4, 6.5], p1: [2.2, 1.0, 6.0], l0: [0, 2.5, -2], l1: [-2, 22, -60], fov: 50 }, (lt, O) => { nightBase(O); slamBeat(NI, O, TE + 0.4, HE, { hero: 'smile' }, 2); }, { grade: 'night', bloom: 0.2 });
 // the signature table-level shot, turned round: Desmond's hand and the tiny tap in the foreground, the hero's stunned face behind
-shot(HE + 2.6, TE + 7.5, 'night', { ease: 'lin', p0: [0.15, 1.78, -1.7], p1: [0.14, 1.77, -1.55], l0: [0, 1.42, 0.6], fov: 38, shift: 0.04 }, (lt, O) => { nightBase(O); NI.slamTile.visible = true; NI.slamTile.position.set(0.05, NI.ty, -0.2);
+shot(HE + 1.95, TE + 7.5, 'night', { ease: 'lin', p0: [0.15, 1.78, -1.7], p1: [0.14, 1.77, -1.55], l0: [0, 1.42, 0.6], fov: 38, shift: 0.04 }, (lt, O) => { nightBase(O); NI.slamTile.visible = true; NI.slamTile.position.set(0.05, NI.ty, -0.2);
   heroAt(NI, O, { ...SEAT(O), headX: 0.15 }, O > TIK ? 'shock' : 'smirk'); seatFour(NI, O, { pearl: O > TIK + 0.6 ? 'shock' : 'calm', bigga: O > TIK + 0.6 ? 'shock' : 'calm' }); desTap(O); off(NI.hero); }, { grade: 'night', dof: 0.1, live: 0.5 });
 shot(TE + 7.5, TE + 9.3, 'night', { ease: 'lin', p0: [0.35, 2.3, 3.3], p1: [0.3, 2.28, 3.05], l0: [0, 1.84, -0.6], fov: 32 }, (lt, O) => { nightBase(O); off(NI.des); NI.slamTile.visible = true; NI.slamTile.position.set(0.05, NI.ty, -0.2); desTile.visible = true; desTile.position.set(-0.28, NI.ty, 0.03); desTile.rotation.set(0, Math.PI / 2, 0);
   heroAt(NI, O, { ...SEAT(O), headX: 0.28 }, 'shock'); seatFour(NI, O, { pearl: 'shock', bigga: 'shock' }); off(NI.des); }, { grade: 'night', dof: 0.14, live: 0.3 });
