@@ -23,7 +23,7 @@ A "What if ___?" escalation reel. **The joke is the consequence, not the growth.
 - **Running gags and callbacks inside the episode** (the queue of opponents that never ends; "excuse you" coming back from Mom).
 - **A pause beat mid-way:** one held face close-up that breaks the rhythm before the biggest hit ("He's starting to enjoy this." / "Kick #40 is charging…").
 - **Twist or poignant ending**, ideally looping to the first shot ("In space, no one can hear you burp." · "You're 107. Still single.").
-- **Length 50–120 s** (aim 60–90), **~2–4 s per step**, fast. A face reaction at least every ~10 s. Every shot keeps moving.
+- **Length 45–58 s** with the full ending built in: fewer days, never a rushed finish (owner, 14 Dec 2026: the only reels people shared ran 58 s). Never trim a finished reel, **~2–4 s per step**, fast. A face reaction at least every ~10 s. Every shot keeps moving.
 - **Opening:** title card "What if your ___ …?" in Playfair Display 500, white, the topic word huge in italic, red accent line, soft dark wash
   (fade in 0.45 s, out 0.3 s) over a slow establishing shot.
 - **Standalone episodes:** only the hero recurs. No side characters, props or jokes from earlier episodes.
