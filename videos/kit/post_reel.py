@@ -1,5 +1,6 @@
 # Post a reel to @2x.poly through Instagram's official API (Instagram API with Instagram Login). Two steps, so nothing goes live without the owner's yes:
 #   python3 kit/post_reel.py prepare <slug>     upload polygram-<slug>-1080p.mp4 + caption + cover, wait until Instagram has processed it, print the container id
+#   python3 kit/post_reel.py swipe <slug>       the same for a swipe post: covers/<slug>_swipe/01.jpg ... + caption.txt (slides made by kit/tools/swipe.py)
 #   python3 kit/post_reel.py publish <id>       make it live (only after the owner says yes)
 #   python3 kit/post_reel.py check <slug>       validate the files and caption only (no network)
 #   python3 kit/post_reel.py whoami x           confirm the stored token reaches @2x.poly
@@ -53,6 +54,25 @@ def prepare(slug):
         time.sleep(10)
     sys.exit('still processing after 20 min; run publish later with ' + c['id'])
 
+def slides(slug):
+    import glob
+    d = f'{V}/covers/{slug}_swipe'; fs = sorted(glob.glob(f'{d}/[0-9][0-9].jpg')); caption = open(f'{d}/caption.txt').read().strip()
+    assert 2 <= len(fs) <= 10, f'a swipe post needs 2-10 slides, found {len(fs)}'
+    assert len(caption) <= 2200 and caption.count('#') <= 5, 'caption over 2,200 characters or 5 hashtags'
+    return fs, caption
+
+def swipe(slug):
+    fs, caption = slides(slug); t = token(); API, uid = account(t); urls = [f'{RAW}/{slug}_swipe/{os.path.basename(f)}' for f in fs]
+    for u, f in zip(urls, fs): assert int(urllib.request.urlopen(urllib.request.Request(u, method='HEAD'), timeout=30).headers['Content-Length']) == os.path.getsize(f), f'the public {os.path.basename(f)} is not this one: commit and push it first'
+    kids = [call('POST', f'{API}/{uid}/media', {'image_url': u, 'is_carousel_item': 'true', 'access_token': t})['id'] for u in urls]
+    c = call('POST', f'{API}/{uid}/media', {'media_type': 'CAROUSEL', 'children': ','.join(kids), 'caption': caption, 'access_token': t})
+    for _ in range(30):
+        s = call('GET', f"{API}/{c['id']}?fields=status_code,status&access_token={t}")
+        if s['status_code'] == 'FINISHED': print('READY', c['id'], len(kids), 'slides'); return
+        if s['status_code'] in ('ERROR', 'EXPIRED'): sys.exit(f'processing failed: {s}')
+        time.sleep(5)
+    sys.exit('still processing; run publish later with ' + c['id'])
+
 def publish(cid):
     t = token(); API, uid = account(t)
     m = call('POST', f'{API}/{uid}/media_publish', {'creation_id': cid, 'access_token': t})
@@ -65,5 +85,5 @@ def publish(cid):
         subprocess.run(['security', 'add-generic-password', '-U', '-a', os.environ['USER'], '-s', 'instagram', '-w', r['access_token']], check=True)
 
 if __name__ == '__main__':
-    if len(sys.argv) != 3 or sys.argv[1] not in ('prepare', 'publish', 'check', 'whoami'): sys.exit(__doc__ or 'usage: post_reel.py prepare|publish|check <slug|id>')
-    {'prepare': prepare, 'publish': publish, 'check': lambda s: print('ok', files(s)[2]), 'whoami': lambda _: print('ok', account(token()))}[sys.argv[1]](sys.argv[2])
+    if len(sys.argv) != 3 or sys.argv[1] not in ('prepare', 'swipe', 'publish', 'check', 'whoami'): sys.exit(__doc__ or 'usage: post_reel.py prepare|swipe|publish|check <slug|id>')
+    {'prepare': prepare, 'swipe': swipe, 'publish': publish, 'check': lambda s: print('ok', files(s)[2]), 'whoami': lambda _: print('ok', account(token()))}[sys.argv[1]](sys.argv[2])

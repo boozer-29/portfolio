@@ -49,6 +49,7 @@ Reels stay the main thing; these two extras must never delay one. No single phot
 
 **A swipe post, once a week, on a day without a reel.**
 - "Your <thing>, Day 1 → Day 30": 6-8 slides at 1080×1350 from a reel that is already out. One day per slide with its size and comparison, the joke on the last slide.
+- **How:** `forehead-src/stills.sh` (clean frames) → `forehead-src/swipe.json` → `python3 kit/tools/swipe.py` → `python3 kit/post_reel.py swipe <slug>` → `publish <id>` after the owner's yes.
 - Frames come clean from the engine (no captions or counter), like the covers. Same caption rules, at most 5 tags. The owner's yes before each one.
 - **It is a test of three.** Start with forehead, after its reel is out. Keep it if any of the three beats the median reel since Wi-Fi on shares per 1,000 views, or if they bring 3 or more follows together. Otherwise drop it.
 
@@ -168,7 +169,7 @@ Change one thing at a time, so a result means something.
 | 2 | bass (77 s, straight in) | hook B | as above | not posted |
 | 3 | **forehead** (60 s, teasing premise) | **length** and premise together | 20+ shares per 1,000 views | approved 14 Dec 2026, scheduled for 18 Dec 9:00 am |
 | 4 | the one after: object premise, written for under 58 s | **length** alone | 20+ shares per 1,000 views | |
-| 5 | three weekly swipe posts, forehead first | a second format | more shares per 1,000 views than the median reel since Wi-Fi, or 3+ follows in total | not started |
+| 5 | three weekly swipe posts, forehead first | a second format | more shares per 1,000 views than the median reel since Wi-Fi, or 3+ follows in total | forehead made 14 Dec, waiting for the owner's yes (proposed 19 Dec) |
 
 **Owner, 14 Dec 2026:** bass stays at 77 s; cutting a finished reel would spoil its ending. Length is tested by writing new episodes short, never by trimming finished ones.
 
