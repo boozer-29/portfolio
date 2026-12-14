@@ -13,7 +13,7 @@ def files(slug):
     mp4, cap, cov = f'{V}/polygram-{slug}-1080p.mp4', f'{V}/covers/{slug}_caption.txt', f'{V}/covers/{slug}_cover.jpg'
     for p in (mp4, cap, cov): assert os.path.exists(p), f'missing {p}'
     caption = open(cap).read().strip()
-    assert len(caption) <= 2200 and caption.count('#') <= 30, 'caption over 2,200 characters or 30 hashtags'
+    assert len(caption) <= 2200 and caption.count('#') <= 5, 'caption over 2,200 characters or 5 hashtags (Instagram\'s limit since Dec 2025)'
     return mp4, caption, f'{RAW}/{slug}_cover.jpg'
 
 def token():

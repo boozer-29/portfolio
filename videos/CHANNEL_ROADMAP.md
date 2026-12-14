@@ -2,19 +2,19 @@
 
 ## Where we are (11 Dec 2026, read logged in)
 - **@2x.poly:** 62 followers and 6 reels in 32 days. The bio is good: "Everything doubles. Nobody is ready. 💀 ×2 EVERY DAY in 3D 📈 Your idea could be next 👇".
-- **Views (logged in), not likes:**
+- **Numbers (14 Dec 2026, from Instagram's own insights).** The full log is `stats.csv`; `python3 kit/reel_stats.py table` prints the newest version of this table.
 
-  | Reel | Posted | Views | Likes |
-  |---|---|---|---|
-  | rizz | 9 Nov | 15.8k | 1,017 |
-  | yams | 10 Nov | 2,128 | 104 |
-  | Wi-Fi | 13 Nov | 1,974 | 85 |
-  | drip | 24 Nov | 2,091 | 67 |
-  | luck | 5 Dec | 2,342 | 49 |
-  | hype men | 11 Dec | 2,350 (14 Dec) | 81 |
-  | domino slam | 14 Dec | (check at 24 h) | |
+  | Reel | Posted | Length | Views | Likes /1k | **Shares /1k** | Saves /1k | Follows |
+  |---|---|---|---|---|---|---|---|
+  | rizz | 9 Nov | 58 s | 15,893 | 64 | **92** (1,463) | 5.7 | 48 |
+  | yams | 10 Nov | 58 s | 2,132 | 49 | **86** (184) | 2.3 | 7 |
+  | Wi-Fi | 13 Nov | 111 s | 1,976 | 43 | 5 (10) | 0.5 | 0 |
+  | drip | 24 Nov | 96 s | 2,094 | 32 | 2 (5) | 1.0 | 0 |
+  | luck | 5 Dec | 102 s | 2,346 | 21 | 0.4 (1) | 1.3 | 3 |
+  | hype men | 11 Dec | 78 s | 2,351 | 34 | 4 (9) | 1.3 | 0 |
+  | domino slam | 14 Dec | 75 s | 1,418 after 5 h | 49 | 0 so far | 1.4 | 0 |
 
-  Views are **flat at ~2k**, not falling. Every reel since rizz stalls in Instagram's first test pool, and none gets pushed past it. Likes per view are falling, from 5 % (yams) to 2 % (luck), so the early viewers react less each time.
+  98-99 % of views come from people who don't follow us, so followers are not what holds a reel back.
 - **Old-style reels are retired (owner, 11 Dec 2026):** laziness, mum's cooking and afro will **not** be posted. Only the hype-men style (polystoriesdaily-style, built on `kit/`) goes out from now on.
 - **Benchmark (@polystoriesdaily, same format), 11 Dec:**
   - 114k followers from 20 posts, about one a day. Higgsfield is their creative partner (a link in the bio).
@@ -22,12 +22,15 @@
   - Their median reel gets about 2.4M views, roughly 1,000× ours. A flop for them is still 200k.
   - Their best premises are **physical escalations that end at cosmic scale** (loudness, punches, kicks, weight → black hole). The **sound itself** is part of the premise.
 
-**Diagnosis:**
-1. **Volume.** There's one post every 6 days; the benchmark posts daily. Each post is one ticket out of the ~2k test pool, so we need many more tries.
-2. **Premise type.** Since rizz, the premises are personal traits (luck, drip, laziness). They don't escalate into a spectacle you can see with the sound off.
-3. **No loop.** We aren't measuring hook hold or shares, and we aren't using the comments.
+**Diagnosis (rewritten 14 Dec 2026 from the insights; 7 reels, so strong hints and not proof):**
+1. **Nobody sends our reels to a friend any more.** Rizz and yams got 86-92 shares per 1,000 views. Every reel since got 0-5. Likes only fell by half or so and have recovered (domino 49 per 1,000); shares fell about 20 times. Instagram names watch time, likes and sends as its top signals, and sends count slightly more for reaching non-followers.
+2. **Suspect A: length.** The two shared reels are the only ones under a minute (58 s). All five reels of 75-111 s got 0-5 shares per 1,000. This fits all 7 reels.
+3. **Suspect B: premise.** Rizz and yams are words people tease each other with, so sending the reel says "this is you". Wi-Fi, luck, hype men and dominoes are about nobody the viewer knows. But drip is also that kind of word and got 2 per 1,000 at 96 s, so the premise alone doesn't explain it. The other difference is that rizz and yams were simply our first two posts. The earlier diagnosis (physical spectacle is the fix) has no support so far: hype men and domino slam have the spectacle and still aren't shared.
+4. **Sharing alone isn't enough.** Yams was shared as much as rizz and still stopped at 2.1k. Likely reasons, none confirmed: fewer likes and saves, or Instagram holding back a suggestive joke (its recommendation rules exclude suggestive content, and it tightened this for India in Nov 2026). So: teasing premises, but clean ones.
+5. **Unknown: how many people leave in the first 3 seconds.** The web insights don't show it and the API needs one more permission (see "The stats loop"). Until then, don't claim a hook worked or failed.
+6. **Volume.** One post every 6 days until now; the benchmark posts daily.
 
-The quality is already there. The channel needs more tries, better premises, and a feedback loop.
+The quality is already there. The channel needs premises people send to a friend, shorter reels, and more tries.
 
 ---
 
@@ -37,16 +40,16 @@ The quality is already there. The channel needs more tries, better premises, and
 - [ ] **Caption template:**
   - The premise as the first line ("What if your hype men doubled every day?").
   - "What should he double next? 👇"
-  - 4–5 tags: **#bomboclat** (the niche's own tag), #whatif, #3danimation, #lowpoly, plus one topic tag.
+  - **At most 5 tags** (Instagram's limit since Dec 2025; `post_reel.py check` enforces it): **#bomboclat** (the niche's own tag), #3danimation, #lowpoly, plus one or two topic tags.
 - [ ] **Pin** your best 3 reels on the profile (rizz, hype, then the next winner).
-- [ ] **Start the tracking sheet** (see "The weekly loop"). Paste each reel's Insights numbers at 24 h and 7 days.
+- [x] **Start the tracking sheet:** `stats.csv`, filled automatically (see "The stats loop").
 
 ## The posting pipeline (every reel)
 Claude runs the production steps without stopping: script, voices, `kit/run.sh all`, cover, caption. It then lines the post up in Instagram, and the owner gives one "yes" per post before Share.
 
 1. **Make:** `python3 kit/new_episode.py` → write the episode → `../kit/run.sh voices` → `../kit/run.sh all` (all gates pass) → phone copy to the owner.
 2. **Cover:** a clean frame rendered from the engine with no captions, stat card or diary, showing the biggest visual gag. Add the title in Arial Black in the middle 3:4 (the profile grid crop is y 240–1680 of 1920), with the subject in bright green. Save it as `videos/covers/<slug>_cover.jpg`.
-3. **Caption:** `videos/covers/<slug>_caption.txt`. It holds the premise line, a two-line Day 1 → final-day contrast, "What should he double next? 👇", and 4–5 tags: #bomboclat #whatif #3danimation #lowpoly plus one topic tag.
+3. **Caption:** `videos/covers/<slug>_caption.txt`. It holds the premise line, a two-line Day 1 → final-day contrast, "What should he double next? 👇", and at most 5 tags: #bomboclat #3danimation #lowpoly plus one or two topic tags.
 4. **Post** (instagram.com in the in-app browser, signed in):
    - Create → Post. The owner drops in the MP4, because the browser can't attach files.
    - Crop: **Original**.
@@ -58,7 +61,7 @@ Claude runs the production steps without stopping: script, voices, `kit/run.sh a
    2. Meta now requires a **business portfolio** ("2x poly"; new Facebook accounts must wait ~1 h). Then **App roles → Roles → Add people → Instagram tester → 2x.poly**, and accept it in Instagram → Settings → Apps and websites → Tester invitations.
    3. Use cases → Instagram API → **API setup with Unified login** → **Create new configuration** (system-user token, never expires) → **Generate token** next to 2x.poly. The pop-up only opens from the owner's own click.
    4. Copy the token, then run `security add-generic-password -U -a "$USER" -s instagram -w "$(pbpaste)"`. Don't use the interactive `-w` prompt: it cuts the token off at 128 characters. Confirm with `python3 kit/post_reel.py whoami x`.
-5. **Track:** read views and likes at 24 h and 7 days from the reels tab (logged in), and add them to the table above.
+5. **Track:** automatic, see "The stats loop".
 
 ## Phase 1 — Weeks 1–4: find the hit (target: 3–4 reels a week)
 **1. Make production 3× faster.** Today one episode takes several sessions. Video rendering only takes ~3 min (82 ms a frame), so it isn't the bottleneck; scripting and fixing are.
@@ -71,11 +74,14 @@ Claude runs the production steps without stopping: script, voices, `kit/run.sh a
   A new episode then only needs its own script, scenes and shot list.
 - [ ] **A set library:** yard, street, office, car park, stadium, city, island, library and dentist are already built. Re-dress them (colours, props, time of day) instead of building from zero. The "never repeat" rule still applies, so change the location *role*, not just the paint.
 - [ ] **Two formats:**
-  - **Main episode** (60–75 s, full ladder to cosmic scale): 1–2 a week.
+  - **Main episode** (45–58 s, full ladder to cosmic scale): 1–2 a week.
   - **Short** (20–35 s, 3–4 doublings, one gag, reused sets): 2 a week. Shorts test premises cheaply; the winners become main episodes.
 - [ ] **Generate voices in batches:** write and generate a week of scripts in one session.
 
 **2. Better premises.** Every new idea must pass all of these:
+- **The send test (first, and it can veto the rest):** who would a viewer send this to, and what would they type? "This is you 😭" is a pass. If there's no answer, drop the idea.
+- **Clean:** teasing, never suggestive, or Instagram may not recommend it.
+- **45-58 seconds.** Fewer days, each one a bigger laugh.
 - **Physical and visible.** It escalates into a spectacle that reads with the sound off.
 - **Ends at cosmic scale.** The last days break the island, then the planet, then space.
 - **A signature sound** that doubles too (the HUSS lesson, §8c), so the audio gag grows with the visuals.
@@ -83,6 +89,16 @@ Claude runs the production steps without stopping: script, voices, `kit/run.sh a
 - **One quotable deadpan line** and a payoff that flips the premise.
 
 **Idea bank** (all new, none repeat our past settings or gags):
+
+**Do these first (they pass the send test, added 14 Dec):**
+
+| Premise | Who you'd send it to | Signature sound | Ladder to cosmic | Payoff |
+|---|---|---|---|---|
+| Your **forehead** doubled every day | the friend with the big forehead | a shiny "ting!" | hat pops off → doorway → billboard rented on it → planes land on it → it eclipses the Sun | his baby photo: it was always like that |
+| Your **"soon come"** (lateness) doubled every day | the friend who is always late | "Soon come!" | 5 minutes → misses the party → the wedding → the century → the end of the universe | everyone else is even later |
+| Your **snoring** doubled every day | your brother, dad or partner | the snore itself | curtains → roof → ships follow it as a foghorn → tectonic plates → the Moon covers its ears | he wakes up: "who was making that noise?" |
+
+**Older ideas (put each through the send test before using it):**
 
 | Premise | Signature sound | Ladder to cosmic | Payoff |
 |---|---|---|---|
@@ -121,25 +137,28 @@ Alternate A and B for 4 reels each, then compare the share of viewers still watc
 
 ---
 
-## The weekly loop (every Sunday, 20 minutes)
-**1. The sheet.** One row per reel, with these columns:
-- date and premise;
-- hook type (A or B);
-- length;
-- views at 24 h and 7 days;
-- % still watching at 3 s;
-- average watch time;
-- shares, saves, follows gained;
-- top comment.
+## The stats loop (automatic, every day)
+The scheduled task `polygram-stats` runs each morning. It only reads and learns; it never posts, comments or changes the account.
+1. `python3 kit/reel_stats.py log` adds a row per reel to `stats.csv`. Numbers the API refuses are read from each reel's insights page in the in-app browser and added with `fill`.
+2. **Judge a reel at 24 h and again at 7 days**, always against the other reels, in this order: shares per 1,000 views (premise), likes and saves per 1,000 (how much people enjoyed it), skip rate (hook) and average watch time ÷ length (pacing) once we can read them.
+3. Write what it means in the learning log below, separating what the numbers show from what is a guess, and change this plan only when the numbers support it.
+4. On Sundays, also check whether Instagram has changed how it ranks reels, and review the next three premises.
 
-**2. Read it.**
-- The **3-second hold** grades the hook.
-- **Average watch time ÷ length** grades the pacing.
-- **Shares per 1k views** grades the premise; shares are what make a reel spread.
+**Missing until the owner adds it:** skip rate and watch time. The "2x.poly poster" app needs the permission `instagram_manage_insights`, then a new token saved in the Keychain.
 
-**3. Decide.** Kill the weakest premise type, make a sequel to the best one, and pick next week's 4 premises from the idea bank and the comments.
+**What Instagram says ranks reels (checked 14 Dec 2026):** watch time, likes and sends, the last one slightly more for non-followers. To be recommended at all, a reel must be 3 minutes or less, original, without another app's watermark, and not suggestive or violent. At most 5 hashtags. About half of videos are watched without sound. Benchmark for accounts of 1-5k followers: 65 % skip in the first 3 seconds (Socialinsider's sample), and 30-60 s reels reach the most people.
 
-**4. Paste the numbers here.** Paste the Insights screenshots or numbers into the chat and I'll log them and adjust the plan. I can't see view counts from outside the account.
+## Experiments
+Change one thing at a time, so a result means something.
+| # | Reel | What it tests | Expect if true | Result |
+|---|---|---|---|---|
+| 1 | domino slam (75 s, flash-forward opening) | hook A | fewer people skip than on bass | waiting for skip rate |
+| 2 | bass (77 s, straight in) | hook B | as above | not posted |
+| 3 | bass, if the owner agrees to a cut under 58 s | **length** (an object premise, but short) | 20+ shares per 1,000 views | owner to decide |
+| 4 | next episode: teasing premise, under 58 s | **premise** and length together | more shares than experiment 3 | script next |
+
+## Learning log (newest first)
+- **14 Dec 2026, first read of the insights.** Shares fell from about 90 per 1,000 views (rizz, yams) to 0-5 (everything since). Both winners run 58 s and tease the viewer's friends; drip (slang too, but 96 s) was not shared, so length is at least as likely a cause as premise. Domino slam at 5 h: 1,418 views and 49 likes per 1,000, the best like rate since yams, but no shares yet. Too early to judge; read it at 24 h.
 
 ## Targets
 | By | Followers | Cadence | Milestone |
