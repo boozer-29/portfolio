@@ -27,7 +27,7 @@
 **Viral kit (§8c):**
 - **Signature sound: "SHIIING!"** Light slides up his forehead and flashes at the top. Once per day, easy to type.
 - **Recurring shot: "the long tilt."** Same framing every time: his face, deadpan, then the camera tilts up the forehead to find his hair. It takes longer every day.
-- **Hook (first second):** "Four finger pon yuh forehead. If dem fit, yuh normal."
+- **Hook (first second):** "Four finger pon yuh forehead. If dem fit, yuh safe."
 - **Quotable line:** Shanice's "Yuh can barely notice it."
 - **Body joke only a forehead can do: the wrinkles.** When he raises his eyebrows, everything on his forehead moves. It wrecks the film, then the cricket, then works as a lift.
 - **Callback:** the four fingers from the first second fit again at the end.
@@ -47,7 +47,7 @@ Every beat has a **READ:** line, saying what a viewer understands with the sound
 ---
 
 **TITLE (0–4 s) — A passport photo office.** White backdrop, two studio lights, a stool. He sits very straight and lays four fingers flat on his forehead. They fit perfectly. Shanice, in the next chair, copies him on her own and nods.
-HERO (to camera, expert): "Four finger pon yuh forehead. If dem fit, yuh normal."
+HERO (to camera, expert): "Four finger pon yuh forehead. If dem fit, yuh safe."
 READ: two people measure their foreheads with four fingers; both fit.
 CAMERA: starts close on the hand landing on his forehead, then a slow pull back to both of them; title in the white space above.
 
@@ -66,13 +66,13 @@ CAMERA: a macro of the photo sliding out; then the officer's side of the desk wi
 
 **DAY 6 · 2.4 m · ≈ TALLER THAN A DOOR (15.5–22 s)** — *"Jerk chicken needs two hours over coals."* / *"Or ten seconds of him."*
 A roadside stand, blazing noon, an oil-drum grill with no fire in it. The jerk man takes him by the shoulders and aims him, carefully, like a satellite dish. **SHIIING!** A beam of sunlight bounces off his forehead onto the grill. The chicken goes from raw to golden to smoking. A queue forms. The jerk man turns him two degrees to do the corn.
-HERO (proud, holding very still): "Mi do fish pon Friday."
+HERO (proud, holding very still): "Come back Friday. Mi do fish."
 READ: his shiny forehead works as a solar cooker, and there's a queue.
 CAMERA: the long tilt up to the flash, then follow the beam down to the chicken browning in close-up; a wide with the queue.
 
 **DAY 9 · 19 m · ≈ A GIANT CINEMA SCREEN (22–30.5 s)** — *"Film night. The biggest screen in Jamaica."* / *"Only one person can't see it."*
 *STYLE BREAK: a 1970s kung-fu film*, full screen: scratches, faded colour, crash zooms, two masters about to strike on a mountain. Then the picture crumples in folds. Cut wide: it's being projected on his forehead, in a cane field full of people on crates. He raised his eyebrows. His face is at the bottom of the screen, eyes rolled all the way up, trying to see.
-HERO (hushed but voiced, not a whisper): "Who a win?"
+HERO (hushed but voiced, not a whisper): "Who win di fight? Who win?"
 WHOLE CROWD: "SHHHH!"
 Popcorn bounces off his nose.
 READ: everyone is watching a film on his forehead, and he is the only one who can't see it.

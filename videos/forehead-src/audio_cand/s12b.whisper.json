@@ -1,0 +1,17 @@
+{
+ "file": "audio/s12b.mp3",
+ "text": "Mmm...bumble...clack!",
+ "words": [
+  {
+   "w": "Mmm...bumble...clack!",
+   "s": 0.1,
+   "e": 3.25
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.1,
+  3.25
+ ],
+ "wps": 0.32
+}

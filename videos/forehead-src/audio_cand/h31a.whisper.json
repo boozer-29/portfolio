@@ -1,0 +1,17 @@
+{
+ "file": "audio/h31a.mp3",
+ "text": "Bumba!",
+ "words": [
+  {
+   "w": "Bumba!",
+   "s": 0.14,
+   "e": 1.22
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.14,
+  1.22
+ ],
+ "wps": 0.93
+}

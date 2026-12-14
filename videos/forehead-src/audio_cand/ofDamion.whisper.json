@@ -1,0 +1,27 @@
+{
+ "file": "audio/ofDamion.mp3",
+ "text": "Mmm, good likeness.",
+ "words": [
+  {
+   "w": "Mmm,",
+   "s": 0.07,
+   "e": 1.35
+  },
+  {
+   "w": "good",
+   "s": 1.53,
+   "e": 1.63
+  },
+  {
+   "w": "likeness.",
+   "s": 1.63,
+   "e": 1.99
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.07,
+  1.99
+ ],
+ "wps": 1.56
+}

@@ -1,0 +1,22 @@
+{
+ "file": "audio/h6.mp3",
+ "text": "MeduFishpan Friday",
+ "words": [
+  {
+   "w": "MeduFishpan",
+   "s": 0.05,
+   "e": 1.27
+  },
+  {
+   "w": "Friday",
+   "s": 1.27,
+   "e": 1.39
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.05,
+  1.39
+ ],
+ "wps": 1.49
+}
