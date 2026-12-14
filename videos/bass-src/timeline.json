@@ -1,0 +1,214 @@
+{
+ "TITLE": 4.0,
+ "DUR": 76.9,
+ "PAUSES": {},
+ "CUTS": {},
+ "title_audio": [
+  {
+   "file": "h0",
+   "at": 0.1,
+   "on": 0.17,
+   "end": 3.66
+  }
+ ],
+ "steps": [
+  {
+   "day": 1,
+   "t0": 4.0,
+   "t1": 10.8,
+   "value": "100 W",
+   "cmp": "\u2248 ONE OLD LIGHT BULB",
+   "status": "",
+   "setup": "Day 1. One box. 100 watts.",
+   "setup_on": 4.35,
+   "punch": "A lizard complains.",
+   "punch_on": 6.29,
+   "audio": [
+    {
+     "file": "wait",
+     "at": 4.4,
+     "on": 4.42,
+     "end": 5.39
+    },
+    {
+     "file": "g1",
+     "at": 7.4,
+     "on": 7.52,
+     "end": 10.35
+    }
+   ]
+  },
+  {
+   "day": 3,
+   "t0": 10.8,
+   "t1": 18.5,
+   "value": "400 W",
+   "cmp": "\u2248 A BLENDER",
+   "status": "",
+   "setup": "Granny Ivy has saved her best plates since 1962.",
+   "setup_on": 11.15,
+   "punch": "For a special occasion.",
+   "punch_on": 13.97,
+   "audio": [
+    {
+     "file": "wait",
+     "at": 11.1,
+     "on": 11.12,
+     "end": 12.09
+    }
+   ]
+  },
+  {
+   "day": 6,
+   "t0": 18.5,
+   "t1": 25.0,
+   "value": "3.2 kW",
+   "cmp": "\u2248 A KETTLE",
+   "status": "",
+   "setup": "This wedding cake took three days to make.",
+   "setup_on": 18.85,
+   "punch": "It took two beats to leave.",
+   "punch_on": 21.43,
+   "audio": [
+    {
+     "file": "wait",
+     "at": 18.9,
+     "on": 18.92,
+     "end": 19.89
+    }
+   ]
+  },
+  {
+   "day": 8,
+   "t0": 25.0,
+   "t1": 32.8,
+   "value": "12.8 kW",
+   "cmp": "\u2248 SIX HOB RINGS",
+   "status": "",
+   "setup": "An Olympic pool holds 2.5 million litres.",
+   "setup_on": 25.35,
+   "punch": "Held.",
+   "punch_on": 27.89,
+   "audio": [
+    {
+     "file": "wait",
+     "at": 25.25,
+     "on": 25.27,
+     "end": 26.24
+    },
+    {
+     "file": "sh_s8",
+     "at": 28.0,
+     "on": 28.0,
+     "end": 30.65
+    }
+   ]
+  },
+  {
+   "day": 12,
+   "t0": 32.8,
+   "t1": 42.0,
+   "value": "205 kW",
+   "cmp": "\u2248 A SPORTS CAR",
+   "status": "",
+   "setup": "Prison walls are built to stop escapes.",
+   "setup_on": 33.15,
+   "punch": "Nobody tested them for reggae.",
+   "punch_on": 35.61,
+   "audio": [
+    {
+     "file": "wait12",
+     "at": 34.2,
+     "on": 34.28,
+     "end": 37.22
+    }
+   ]
+  },
+  {
+   "day": 16,
+   "t0": 42.0,
+   "t1": 49.4,
+   "value": "3.3 MW",
+   "cmp": "\u2248 A WIND TURBINE",
+   "status": "",
+   "setup": "Churning butter takes 20 minutes.",
+   "setup_on": 42.35,
+   "punch": "He did it inside the cow.",
+   "punch_on": 44.57,
+   "audio": [
+    {
+     "file": "h16",
+     "at": 47.9,
+     "on": 47.91,
+     "end": 48.66
+    }
+   ]
+  },
+  {
+   "day": 20,
+   "t0": 49.4,
+   "t1": 56.2,
+   "value": "52 MW",
+   "cmp": "\u2248 A CRUISE SHIP'S ENGINES",
+   "status": "",
+   "setup": "Jamaica and Cuba are 150 km apart.",
+   "setup_on": 49.75,
+   "punch": "They've met now.",
+   "punch_on": 52.01,
+   "audio": [
+    {
+     "file": "wait",
+     "at": 50.2,
+     "on": 50.22,
+     "end": 51.19
+    }
+   ]
+  },
+  {
+   "day": 24,
+   "t0": 56.2,
+   "t1": 63.4,
+   "value": "839 MW",
+   "cmp": "\u2248 MORE THAN ALL OF JAMAICA USES",
+   "status": "",
+   "setup": "The Tower of Pisa has leaned for 850 years.",
+   "setup_on": 56.55,
+   "punch": "He fixed it.",
+   "punch_on": 59.17,
+   "audio": [
+    {
+     "file": "s24",
+     "at": 60.6,
+     "on": 60.65,
+     "end": 62.72
+    }
+   ]
+  },
+  {
+   "day": "END",
+   "t0": 63.4,
+   "t1": 76.6,
+   "value": "13.4 GW",
+   "cmp": "\u2248 SIX HOOVER DAMS",
+   "status": "",
+   "setup": "The Earth turns once every 24 hours.",
+   "setup_on": 63.75,
+   "punch": "Now it turns on the beat.",
+   "punch_on": 66.09,
+   "audio": [
+    {
+     "file": "gEnd",
+     "at": 69.8,
+     "on": 70.0,
+     "end": 72.55
+    },
+    {
+     "file": "hEnd",
+     "at": 74.2,
+     "on": 74.33,
+     "end": 75.46
+    }
+   ]
+  }
+ ]
+}

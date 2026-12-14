@@ -12,6 +12,12 @@ print('const STEPS = ' + json.dumps(S, ensure_ascii=False) + ';')
 print('const TL = Object.fromEntries(STEPS.map(s => [s.day, s]));   // TL[12].t etc.')
 print(f"export const DUR = {T['DUR']};")
 PY
+# a // comment in the middle of a line silently swallows the code after it: stop when the text after one still looks like code
+/opt/homebrew/bin/python3 - chars.js sets.js look.js shots_*.js <<'PY'
+import re, sys
+bad = [f'{f}:{n}' for f in sys.argv[1:] for n, l in enumerate(open(f), 1) if not l.lstrip().startswith('//') for m in [re.search(r'[;{})]\s+//(.*)', l)] if m and re.search(r';\s*(const|let|if|for|return|[\w.]+\()|\)\s*;\s*$|\}\s*;?\s*$', m.group(1))]
+if bad: sys.exit('STOPPED: code after a mid-line // comment: ' + ', '.join(bad))
+PY
 # one newline after every file, so a file ending in a // comment can never swallow the next file's first line
 for f in "$K/engine/core.js" _steps.js "$K/engine/props.js" chars.js sets.js "$K/engine/shots.js" $(ls shots_*.js | sort -V) look.js "$K/engine/frame.js"; do cat "$f"; echo; done > ep.js
 cp "$K/index.html" index.html

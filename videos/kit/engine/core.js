@@ -35,6 +35,8 @@ const ENV = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;     // soft st
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W * RS, H * RS, { type: THREE.HalfFloatType, samples: 4 })); composer.setPixelRatio(1); composer.setSize(W * RS, H * RS);
 const rpass = new RenderPass(new THREE.Scene(), new THREE.PerspectiveCamera()), gtao = new GTAOPass(new THREE.Scene(), new THREE.PerspectiveCamera(), W * RS, H * RS);
 gtao.updateGtaoMaterial({ radius: 1.1, distanceExponent: 1.6, thickness: 2.0, scale: 1.6, samples: 16 }); gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 16 }); gtao.blendIntensity = 1.0;
+// glow sprites must not count as solid for the contact shadows (three's GTAOPass only skips points and lines): each one used to leave a dark square
+{ const ov = gtao.overrideVisibility; gtao.overrideVisibility = function () { ov.call(this); this.scene.traverse(o => { if (o.isSprite) o.visible = false; }); }; }
 composer.addPass(rpass); composer.addPass(gtao); composer.addPass(new OutputPass());
 function draw3D(sc, c) { rpass.scene = gtao.scene = sc; rpass.camera = gtao.camera = c; composer.render(); }
 

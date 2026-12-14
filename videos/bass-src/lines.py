@@ -12,7 +12,7 @@ LINES = {   # cue -> (voice id, text). Tags stay short: long stage directions ge
  'hEnd': (KEVIN, JA + 'tiny, scared] ...Granny, no.'),
  's8': (KEVIN, JA + 'shaking, shivering, shouting] Bo-o-om-bo-o-o-cla-a-aat!'),   # his voice wobbles in the bass
  's24': (KEVIN, JA + 'modest, pleased] Bomboclaat... Yuh welcome.'),
- 'g1': (IVY, '[very old Jamaican grandmother, frail, shaky, hard of hearing] It on yet?'),
- 'gEnd': (IVY, '[very old Jamaican grandmother, frail, loud, hard of hearing] Eh? It on yet?'),
+ 'g1': (IVY, '[elderly, croaky, slow, confused] Eh? ...Is it on yet?'),     # owner picked this take (C) on 2026-12-14
+ 'gEnd': (IVY, '[elderly, croaky, slow, confused] Eh? ...Is it on yet?'),   # the same words on purpose: the callback
 }
 SFX = {}
