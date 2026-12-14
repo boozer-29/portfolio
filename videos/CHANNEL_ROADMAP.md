@@ -109,7 +109,7 @@ Claude runs the production steps without stopping: script, voices, `kit/run.sh a
 |---|---|---|---|---|
 | Your **forehead** doubled every day (script: `episodes/ep-forehead-script.md`) | the friend with the big forehead | "SHIIING!" | passport photo → solar jerk grill → cinema screen → cricket ground → Everest → once round the Earth | his hairline comes back round and he looks normal, until Day 31 |
 | Your **"soon come"** (lateness) doubled every day | the friend who is always late | "Soon come!" | 5 minutes → misses the party → the wedding → the century → the end of the universe | everyone else is even later |
-| Your **snoring** doubled every day | your brother, dad or partner | the snore itself | curtains → roof → ships follow it as a foghorn → tectonic plates → the Moon covers its ears | he wakes up: "who was making that noise?" |
+| Your **snoring** doubled every day (script: `episodes/ep-snoring-script.md`) | your brother, dad or partner | the snore itself | camper van → sailing boat → train tunnel → studio → old sea map → volcano → the far side of the Earth | he wakes up and nobody can sleep without it |
 
 **Older ideas (put each through the send test before using it):**
 
@@ -168,7 +168,8 @@ Change one thing at a time, so a result means something.
 | 1 | domino slam (75 s, flash-forward opening) | hook A | fewer people skip than on bass | waiting for skip rate |
 | 2 | bass (77 s, straight in) | hook B | as above | not posted |
 | 3 | **forehead** (60 s, teasing premise) | **length** and premise together | 20+ shares per 1,000 views | approved 14 Dec 2026, scheduled for 18 Dec 9:00 am |
-| 4 | the one after: object premise, written for under 58 s | **length** alone | 20+ shares per 1,000 views | |
+| 4 | **snoring** (57.5 s, teasing premise; script: `episodes/ep-snoring-script.md`) | does short + teasing work twice? | 20+ shares per 1,000 views | script waiting for the owner |
+| 4b | the one after: object premise, written for under 58 s | **length** alone | 20+ shares per 1,000 views | moved back one: it fails the send test that snoring passes |
 | 5 | three weekly swipe posts, forehead first | a second format | more shares per 1,000 views than the median reel since Wi-Fi, or 3+ follows in total | forehead approved 14 Dec, scheduled for 19 Dec 9:00 am |
 
 **Owner, 14 Dec 2026:** bass stays at 77 s; cutting a finished reel would spoil its ending. Length is tested by writing new episodes short, never by trimming finished ones.
