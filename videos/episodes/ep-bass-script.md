@@ -26,7 +26,7 @@ A neighbour has appeared before (Wi-Fi, Laziness, Luck), but only as a TV watche
 
 **Opening hook (test B from the roadmap):** no flash-forward. Day 1's action starts on the first frame, under the title. (Domino was test A, so we can compare the two.)
 
-**Music (new, made for this episode):** an original dub riddim built in code. The bass is the joke, so every cone, plate and swimmer has to move exactly on the beat, and that needs a track we control. It costs no credits and can't be claimed for copyright. I'll send you a clip of it before animating. It starts as a tinny little tune on Day 1 and gets deeper and wider every day.
+**Music: TIKI TIKI (owner's choice, 14 Dec 2026, over an original riddim).** It's also in hype men and domino slam. Every cone, plate, cow and swimmer moves on its beat: 168 BPM, one heavy thump every 0.71 s (`bass-src/beat.py`, checked against the song). Its drop lands on the Day 1 BWOOOM. It sounds tinny, as if from one cheap box, on Day 1 and gets deeper and wider every day; the BWOOOM itself is made in code.
 
 **Shouts (both new deliveries, Kevin's own voice):**
 - **Day 8, shaken by the bass:** his voice wobbles like a man talking into a fan. "Bo-o-om-bo-o-o-cla-a-aat!"
@@ -103,5 +103,5 @@ CAMERA: wide, the sky flashing day and night over the wall of boxes; a slow push
 ---
 ~72 s. Kevin: 5 spoken lines ("Wait fi it..." is one take, reused on purpose as the signature, plus the slow Day 12 version) and 2 shouts. Granny Ivy: one line, "It on yet?", in 2 takes. Nobody else speaks; they react with their faces and bodies.
 
-**Voice budget:** the 9 takes are 637 characters, so roughly 640 credits with no retakes, plus the caption check. 628 are left until 10 January, so it needs a top-up. Bass, thumps, plates, bricks and the riddim are all made in code, and the background sounds reuse ones we already own.
+**Voice budget:** the 9 takes are 637 characters, so roughly 640 credits with no retakes, plus the caption check. 628 are left until 10 January, so it needs a top-up. Bass, thumps, plates and bricks are all made in code, and the background sounds reuse ones we already own.
 **New voice needed:** one, for Granny Ivy. There's no old Jamaican lady in the Voice Library, so the closest fit is a middle-aged Jamaican voice (Nicole) directed to play very old; we'd test it on one line first.
