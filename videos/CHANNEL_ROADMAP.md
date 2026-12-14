@@ -168,7 +168,7 @@ Change one thing at a time, so a result means something.
 | 1 | domino slam (75 s, flash-forward opening) | hook A | fewer people skip than on bass | waiting for skip rate |
 | 2 | bass (77 s, straight in) | hook B | as above | not posted |
 | 3 | **forehead** (60 s, teasing premise) | **length** and premise together | 20+ shares per 1,000 views | approved 14 Dec 2026, scheduled for 18 Dec 9:00 am |
-| 4 | **snoring** (58.3 s, teasing premise; script: `episodes/ep-snoring-script.md`) | does short + teasing work twice? | 20+ shares per 1,000 views | built 15 Dec 2026, waiting for the owner to watch it |
+| 4 | **snoring** (58.3 s, teasing premise; script: `episodes/ep-snoring-script.md`) | does short + teasing work twice? | 20+ shares per 1,000 views | episode approved 15 Dec 2026; cover and caption made, waiting for a posting yes |
 | 4b | the one after: object premise, written for under 58 s | **length** alone | 20+ shares per 1,000 views | moved back one: it fails the send test that snoring passes |
 | 5 | three weekly swipe posts, forehead first | a second format | more shares per 1,000 views than the median reel since Wi-Fi, or 3+ follows in total | forehead approved 14 Dec, scheduled for 19 Dec 9:00 am |
 
