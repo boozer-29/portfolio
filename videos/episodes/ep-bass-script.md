@@ -101,7 +101,7 @@ READ: all of that was volume 1, and she has just turned it up.
 CAMERA: wide, the sky flashing day and night over the wall of boxes; a slow push on the knob with both their faces behind it; black on the click.
 
 ---
-~72 s. Kevin: 6 spoken lines ("Wait fi it..." is one take, reused on purpose as the signature, plus the slow Day 12 version) and 2 shouts. Granny Ivy: one line, "It on yet?", in 2 takes. Nobody else speaks; they react with their faces and bodies.
+~72 s. Kevin: 5 spoken lines ("Wait fi it..." is one take, reused on purpose as the signature, plus the slow Day 12 version) and 2 shouts. Granny Ivy: one line, "It on yet?", in 2 takes. Nobody else speaks; they react with their faces and bodies.
 
-**Voice budget:** about 900 credits for the voices plus the caption check. 628 are left until 10 January. Bass, thumps, plates, bricks and the riddim are all made in code, and the background sounds reuse ones we already own.
+**Voice budget:** the 9 takes are 637 characters, so roughly 640 credits with no retakes, plus the caption check. 628 are left until 10 January, so it needs a top-up. Bass, thumps, plates, bricks and the riddim are all made in code, and the background sounds reuse ones we already own.
 **New voice needed:** one, for Granny Ivy. There's no old Jamaican lady in the Voice Library, so the closest fit is a middle-aged Jamaican voice (Nicole) directed to play very old; we'd test it on one line first.
