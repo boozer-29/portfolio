@@ -21,9 +21,9 @@ def page(code):
 def log():
     t = token(); api, uid = account(t); old = rows(); names = {r['code']: r['reel'] for r in old}; now = dt.datetime.now(dt.timezone.utc)
     fol = call('GET', f'{api}/{uid}?fields=followers_count&access_token={t}')['followers_count']
-    for m in call('GET', f'{api}/{uid}/media?limit=100&fields=id,timestamp,permalink,like_count,comments_count,caption&access_token={t}')['data']:
+    for m in call('GET', f'{api}/{uid}/media?limit=100&fields=id,media_type,timestamp,permalink,like_count,comments_count,caption&access_token={t}')['data']:
         code = m['permalink'].rstrip('/').split('/')[-1]; posted = dt.datetime.strptime(m['timestamp'], '%Y-%m-%dT%H:%M:%S%z'); hit = re.match(r'What if your (.+?) doubled', m.get('caption') or '')
-        r = {'read_at': now.strftime('%Y-%m-%dT%H:%MZ'), 'code': code, 'reel': names.get(code) or (hit[1] if hit else code), 'posted': posted.strftime('%Y-%m-%dT%H:%MZ'), 'hours': round((now - posted).total_seconds() / 3600, 1), 'followers': fol, 'likes': m.get('like_count'), 'comments': m.get('comments_count')}
+        r = {'read_at': now.strftime('%Y-%m-%dT%H:%MZ'), 'code': code, 'reel': names.get(code) or (hit[1] if hit else code) + (' (swipe)' if m['media_type'] == 'CAROUSEL_ALBUM' else ''), 'posted': posted.strftime('%Y-%m-%dT%H:%MZ'), 'hours': round((now - posted).total_seconds() / 3600, 1), 'followers': fol, 'likes': m.get('like_count'), 'comments': m.get('comments_count')}
         for col, metric in API.items():
             try: d = call('GET', f"{api}/{m['id']}/insights?metric={metric}&access_token={t}")['data']; r[col] = d[0]['values'][0]['value'] if d else ''
             except SystemExit: r[col] = ''
