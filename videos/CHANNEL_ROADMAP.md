@@ -154,7 +154,7 @@ Change one thing at a time, so a result means something.
 |---|---|---|---|---|
 | 1 | domino slam (75 s, flash-forward opening) | hook A | fewer people skip than on bass | waiting for skip rate |
 | 2 | bass (77 s, straight in) | hook B | as above | not posted |
-| 3 | **forehead** (60 s, teasing premise) | **length** and premise together | 20+ shares per 1,000 views | built 14 Dec 2026, waiting for the owner's verdict |
+| 3 | **forehead** (60 s, teasing premise) | **length** and premise together | 20+ shares per 1,000 views | approved 14 Dec 2026 with cover and caption, waiting for a posting time |
 | 4 | the one after: object premise, written for under 58 s | **length** alone | 20+ shares per 1,000 views | |
 
 **Owner, 14 Dec 2026:** bass stays at 77 s; cutting a finished reel would spoil its ending. Length is tested by writing new episodes short, never by trimming finished ones.
