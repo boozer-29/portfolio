@@ -11,7 +11,8 @@
   | Wi-Fi | 13 Nov | 1,974 | 85 |
   | drip | 24 Nov | 2,091 | 67 |
   | luck | 5 Dec | 2,342 | 49 |
-  | hype men | 11 Dec | (check at 24 h) | |
+  | hype men | 11 Dec | 2,350 (14 Dec) | 81 |
+  | domino slam | 14 Dec | (check at 24 h) | |
 
   Views are **flat at ~2k**, not falling. Every reel since rizz stalls in Instagram's first test pool, and none gets pushed past it. Likes per view are falling, from 5 % (yams) to 2 % (luck), so the early viewers react less each time.
 - **Old-style reels are retired (owner, 11 Dec 2026):** laziness, mum's cooking and afro will **not** be posted. Only the hype-men style (polystoriesdaily-style, built on `kit/`) goes out from now on.

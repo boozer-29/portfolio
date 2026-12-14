@@ -3,7 +3,7 @@
 #   python3 kit/post_reel.py publish <id>       make it live (only after the owner says yes)
 #   python3 kit/post_reel.py check <slug>       validate the files and caption only (no network)
 #   python3 kit/post_reel.py whoami x           confirm the stored token reaches @2x.poly
-# Needs: the token in the Keychain (service "instagram"), and covers/<slug>_cover.jpg pushed to GitHub (Instagram fetches the cover from its public raw URL).
+# Needs: the token in the Keychain (service "instagram"), and polygram-<slug>-1080p.mp4 + covers/<slug>_cover.jpg pushed to GitHub (Instagram fetches both from their public raw URLs).
 import json, os, subprocess, sys, time, urllib.parse, urllib.request
 V = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IG_ID = '17841447039221120'  # @2x.poly's Instagram account id (from the Meta app dashboard)
@@ -41,10 +41,11 @@ def prepare(slug):
     mp4, caption, cover = files(slug); t = token()
     assert urllib.request.urlopen(urllib.request.Request(cover, method='HEAD'), timeout=30).status == 200, 'cover is not public yet: push it first'
     API, uid = account(t)
-    c = call('POST', f'{API}/{uid}/media', {'media_type': 'REELS', 'upload_type': 'resumable', 'caption': caption, 'cover_url': cover, 'share_to_feed': 'true', 'access_token': t})
-    size = os.path.getsize(mp4)
-    up = call('POST', c['uri'], headers={'Authorization': f'OAuth {t}', 'offset': '0', 'file_size': str(size)}, body=open(mp4, 'rb').read())
-    assert up.get('success'), up
+    # Instagram fetches the video from its public GitHub link: the resumable upload (rupload) fails for this app with ProcessingFailedError, 0 bytes received (14 Dec 2026)
+    # shortcut: raw.githubusercontent.com only serves files up to 100 MB; use a GitHub release or other host for a bigger reel
+    video = f"{RAW.rsplit('/', 1)[0]}/{os.path.basename(mp4)}"; h = urllib.request.urlopen(urllib.request.Request(video, method='HEAD'), timeout=60)
+    assert int(h.headers['Content-Length']) == os.path.getsize(mp4), 'the public video is not this one: commit and push it first'
+    c = call('POST', f'{API}/{uid}/media', {'media_type': 'REELS', 'video_url': video, 'caption': caption, 'cover_url': cover, 'share_to_feed': 'true', 'access_token': t})
     for _ in range(120):
         s = call('GET', f"{API}/{c['id']}?fields=status_code,status&access_token={t}")
         if s['status_code'] == 'FINISHED': print('READY', c['id']); return
