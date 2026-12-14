@@ -1,6 +1,6 @@
 {
  "TITLE": 4.0,
- "DUR": 57.1,
+ "DUR": 59.7,
  "PAUSES": {},
  "CUTS": {},
  "title_audio": [
@@ -141,7 +141,7 @@
   {
    "day": "END",
    "t0": 45.5,
-   "t1": 56.8,
+   "t1": 59.4,
    "value": "40,265 km",
    "cmp": "\u2248 ONCE ROUND THE EARTH",
    "status": "",
@@ -160,7 +160,13 @@
      "file": "sh_s31",
      "at": 55.15,
      "on": 55.21,
-     "end": 55.87
+     "end": 56.5
+    },
+    {
+     "file": "hE",
+     "at": 57.85,
+     "on": 57.89,
+     "end": 58.99
     }
    ]
   }

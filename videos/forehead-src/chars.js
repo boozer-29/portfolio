@@ -3,7 +3,7 @@ const S = {};
 const ctex = (w, h, draw) => canvasTex(w, h, draw);
 // ---------------------------------------------------------------- the beat: TIKI TIKI at 84 heavy thumps a minute. The same grid as story.py
 const TH = 60 / 84, B0 = 4.6, G = (k) => B0 + k * TH;
-const D31 = G(70), OFF = G(72), BLACK = OFF + 0.3;   // the counter flips to Day 31; the hair leaves; black
+const D31 = G(70), OFF = G(72), LAND = G(74);   // the counter flips to Day 31; the hair leaves, goes round twice, lands again
 const since = (O) => (((O - B0) % TH) + TH) % TH;
 const beat = (O, sharp = 7) => Math.exp(-since(O) * sharp);
 const after = (O, t0, sharp = 4) => (O < t0 ? 0 : Math.exp(-(O - t0) * sharp));

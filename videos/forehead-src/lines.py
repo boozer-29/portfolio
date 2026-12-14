@@ -12,7 +12,8 @@ LINES = {   # cue -> (voice id, text). Tags stay short: long stage directions ge
  'h9': (KEVIN, JA + 'low voice, curious] Who win di fight? Who win?'),
  's12': (KEVIN, '[strong Jamaican accent, struggling to hold still, strained groan] Mmmmm... bomboclaaat...'),   # Day 12, trying not to move his face
  'h18': (KEVIN, JA + "polite, cheerful] Goin' up."),
- 's31': (KEVIN, JA + 'quiet, worried] Bomboclaat.'),   # Day 31: cut at 0.70 s, in the silence before "claat", so the black lands mid-word
+ 's31': (KEVIN, JA + 'quiet, worried] Bomboclaat.'),   # Day 31: the hair leaves on "claat"
+ 'hE': (KEVIN, JA + 'calm, polite, cheerful] Same time tomorrow.'),   # the closing line, after the hair has landed again (owner: the first ending cut off too abruptly)
  'sh2': (SHANICE, '[strong Jamaican accent, awkward, sweet, lying] Yuh can barely notice it!'),
  'shEnd': (SHANICE, '[strong Jamaican accent, proud, warm] See? Barely notice it.'),
  'of4': (OFFICER, '[strong Jamaican accent, deadpan, satisfied] Mmm. Good likeness.'),

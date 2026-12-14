@@ -107,3 +107,6 @@ CAMERA: wide from in front, both small on the hill, the hair arriving from behin
 **New voices needed:** two, Jamaican: Shanice (warm, a terrible liar) and the passport officer (dry, older man). We'd test each on one line first.
 **Cost:** about 250 characters of speech. With two or three takes each, the crowd, new sounds and the caption check, I estimate 1,500 credits of the roughly 9,000 left.
 **Hardest parts to build:** the stretching forehead with wrinkles that move things standing on it, and the hairline arriving from behind without passing through him or Shanice.
+
+## Changed after the first render (owner, 14 Dec 2026: "the episode abruptly cuts")
+The cut to black on "Bombo—" is gone. He finishes the word, the hair leaves, comes past on the left and on the right (Day 31 is twice round the Earth), lands back on his head, and he turns to Shanice: "Same time tomorrow?" The music ends on its last thump and rings out. Length 59.7 s.

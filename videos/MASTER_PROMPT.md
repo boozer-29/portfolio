@@ -597,3 +597,4 @@ New episodes start with `python3 kit/new_episode.py <slug> "<premise>"` and run 
 - **Anyone standing on a moving surface must take their height from it each frame**, or their feet sink in.
 - **Check captions against faces with the real captions on.** Two lines covered his mouth although the shots looked fine without text.
 - **Reusable: `forehead-src/chars.js`** has `reach(P, i, worldPoint, pole)`, a two-bone arm that puts a hand on any point.
+- **No smash cut to black as a punchline** (owner: "the episode abruptly cuts"). Finish the word, let the action settle, land the music on its last thump and hold the picture about 0.8 s while it rings out.
