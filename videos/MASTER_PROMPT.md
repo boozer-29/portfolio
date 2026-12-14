@@ -598,3 +598,15 @@ New episodes start with `python3 kit/new_episode.py <slug> "<premise>"` and run 
 - **Check captions against faces with the real captions on.** Two lines covered his mouth although the shots looked fine without text.
 - **Reusable: `forehead-src/chars.js`** has `reach(P, i, worldPoint, pole)`, a two-bone arm that puts a hand on any point.
 - **No smash cut to black as a punchline** (owner: "the episode abruptly cuts"). Finish the word, let the action settle, land the music on its last thump and hold the picture about 0.8 s while it rings out.
+
+### 9.31 Snoring episode: build mistakes (Dec 2026)
+- **Check the song's loud and quiet parts against the script.** TIKI TIKI goes quiet for about 20 s from its 10th bar, right under the map, volcano and lighthouse. `splice()` in `snoring-src/audio.py` jumps to a louder section on the beat.
+- **Big sound-effect letters and spoken captions share one spot.** Fade the letters out when someone starts to speak (`hush` in `look.js`).
+- **End a caption before the cut**, or the last word hangs over the next scene.
+- **Closed eyes need their own lash lines.** Pupils poke through scaled-down lids (`addShut` in `chars.js`).
+- **See-through meshes leave dark smudges in the shading pass.** Set `userData.noAO = true` on glass, wind and light beams.
+- **Shiny low-poly water near a lamp turns into a white checkerboard.** Use roughness 1, metalness 0 and a low envMap.
+- **Glass with a light behind it blows out.** Use MeshBasicMaterial with faint streaks.
+- **Cut-off drawings show.** Anything that rises out of the bottom of a 2D page must run past the page edge.
+- **Don't jump between "awake" and "asleep" poses.** Blend the arms and blanket, or both pop in one frame.
+- **Reusable:** one `BREATHS` line drives the picture, the letters and the sound; `scan.py` makes contact sheets of a finished render and lists sudden jumps.

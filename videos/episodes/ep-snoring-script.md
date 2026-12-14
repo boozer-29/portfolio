@@ -117,3 +117,5 @@ CAMERA: a slow drift over the breathing sea to the bed; from behind him as the r
 **Test first:** the snore. It has to sound funny and sound like Kevin, because it carries the whole episode.
 **Hardest parts to build:** walls that bend with the breath, the train going in and out of the tunnel without touching the bed, and two hundred sleepers sitting up.
 **Cost:** I estimate 2,000-2,500 ElevenLabs credits (voices, snore tests, sounds, caption checks) of the 5,934 left until 13 January.
+
+**As built (15 Dec 2026):** 58.3 s: the last 0.8 s lets the music ring out. Voices picked by the owner: snore A, Kadian B, producer A. The ending caption is shorter than the draft: "Earth's far side is 20,000 km away."

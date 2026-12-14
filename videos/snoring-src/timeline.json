@@ -1,0 +1,166 @@
+{
+ "TITLE": 4.0,
+ "DUR": 58.3,
+ "PAUSES": {},
+ "CUTS": {},
+ "title_audio": [
+  {
+   "file": "h0",
+   "at": 0.1,
+   "on": 0.2,
+   "end": 2.47
+  }
+ ],
+ "steps": [
+  {
+   "day": 2,
+   "t0": 4.0,
+   "t1": 9.0,
+   "value": "10 m",
+   "cmp": "\u2248 THE NEXT CAMPER VAN",
+   "status": "",
+   "setup": "This camper van sleeps two.",
+   "setup_on": 4.35,
+   "punch": "Tonight it sleeps one.",
+   "punch_on": 6.33,
+   "audio": []
+  },
+  {
+   "day": 5,
+   "t0": 9.0,
+   "t1": 16.0,
+   "value": "80 m",
+   "cmp": "\u2248 A JUMBO JET LONG",
+   "status": "",
+   "setup": "A sailing boat needs wind.",
+   "setup_on": 9.35,
+   "punch": "This one gets it both ways.",
+   "punch_on": 11.29,
+   "audio": [
+    {
+     "file": "h5",
+     "at": 13.45,
+     "on": 13.53,
+     "end": 15.22
+    }
+   ]
+  },
+  {
+   "day": 9,
+   "t0": 16.0,
+   "t1": 23.0,
+   "value": "1.28 km",
+   "cmp": "\u2248 THE WHOLE VILLAGE",
+   "status": "",
+   "setup": "This tunnel takes a train 40 seconds.",
+   "setup_on": 16.35,
+   "punch": "Tonight it takes all night.",
+   "punch_on": 18.73,
+   "audio": [
+    {
+     "file": "h9",
+     "at": 21.05,
+     "on": 21.16,
+     "end": 22.98
+    }
+   ]
+  },
+  {
+   "day": 12,
+   "t0": 23.0,
+   "t1": 33.0,
+   "value": "10 km",
+   "cmp": "\u2248 ACROSS ALL OF KINGSTON",
+   "status": "",
+   "setup": "Nothing gets out of a soundproof studio.",
+   "setup_on": 23.35,
+   "punch": "Then it stops.",
+   "punch_on": 25.85,
+   "audio": [
+    {
+     "file": "ka12",
+     "at": 26.35,
+     "on": 26.47,
+     "end": 28.24
+    },
+    {
+     "file": "sh_s12",
+     "at": 28.52,
+     "on": 28.54,
+     "end": 31.52
+    },
+    {
+     "file": "pr12",
+     "at": 31.64,
+     "on": 31.69,
+     "end": 33.03
+    }
+   ]
+  },
+  {
+   "day": 17,
+   "t0": 33.0,
+   "t1": 38.3,
+   "value": "328 km",
+   "cmp": "\u2248 ALL OF JAMAICA",
+   "status": "",
+   "setup": "Old maps drew the wind as a face.",
+   "setup_on": 33.35,
+   "punch": "They were early.",
+   "punch_on": 35.57,
+   "audio": []
+  },
+  {
+   "day": 21,
+   "t0": 38.3,
+   "t1": 43.8,
+   "value": "5,243 km",
+   "cmp": "\u2248 FURTHER THAN KRAKATOA",
+   "status": "",
+   "setup": "Krakatoa was heard 4,800 km away.",
+   "setup_on": 38.65,
+   "punch": "He found the cold side of the pillow.",
+   "punch_on": 40.87,
+   "audio": [
+    {
+     "file": "sh_s21",
+     "at": 39.45,
+     "on": 39.52,
+     "end": 41.52
+    }
+   ]
+  },
+  {
+   "day": "END",
+   "t0": 43.8,
+   "t1": 58.0,
+   "value": "20,972 km",
+   "cmp": "\u2248 THE FAR SIDE OF THE EARTH",
+   "status": "",
+   "setup": "Earth's far side is 20,000 km away.",
+   "setup_on": 44.15,
+   "punch": "They've got used to it.",
+   "punch_on": 46.45,
+   "audio": [
+    {
+     "file": "hE",
+     "at": 49.4,
+     "on": 49.6,
+     "end": 51.1
+    },
+    {
+     "file": "kaE",
+     "at": 51.85,
+     "on": 51.99,
+     "end": 53.66
+    },
+    {
+     "file": "hZ",
+     "at": 55.35,
+     "on": 55.41,
+     "end": 57.87
+    }
+   ]
+  }
+ ]
+}
