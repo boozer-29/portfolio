@@ -154,8 +154,10 @@ Change one thing at a time, so a result means something.
 |---|---|---|---|---|
 | 1 | domino slam (75 s, flash-forward opening) | hook A | fewer people skip than on bass | waiting for skip rate |
 | 2 | bass (77 s, straight in) | hook B | as above | not posted |
-| 3 | bass, if the owner agrees to a cut under 58 s | **length** (an object premise, but short) | 20+ shares per 1,000 views | owner to decide |
-| 4 | next episode: teasing premise, under 58 s | **premise** and length together | more shares than experiment 3 | script next |
+| 3 | next episode: teasing premise, written for under 58 s | **length** and premise together | 20+ shares per 1,000 views | script next |
+| 4 | the one after: object premise, written for under 58 s | **length** alone | 20+ shares per 1,000 views | |
+
+**Owner, 14 Dec 2026:** bass stays at 77 s; cutting a finished reel would spoil its ending. Length is tested by writing new episodes short, never by trimming finished ones.
 
 ## Learning log (newest first)
 - **14 Dec 2026, first read of the insights.** Shares fell from about 90 per 1,000 views (rizz, yams) to 0-5 (everything since). Both winners run 58 s and tease the viewer's friends; drip (slang too, but 96 s) was not shared, so length is at least as likely a cause as premise. Domino slam at 5 h: 1,418 views and 49 likes per 1,000, the best like rate since yams, but no shares yet. Too early to judge; read it at 24 h.
