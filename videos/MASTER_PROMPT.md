@@ -586,3 +586,14 @@ New episodes start with `python3 kit/new_episode.py <slug> "<premise>"` and run 
 - **Transcribe every key take two or three times before building on it.** Takes that came back differently each time ("Boom, book class", "Ganny") were re-recorded until Scribe heard the same words every time.
 - **Scribe can swallow a lone short word** ("Wait...", "Eh?") into a sound event before it, and it differs from pass to pass. Pin those cues in `story.PIN` to where `stem_voice.wav` really sounds; `verify_captions.py` accepts a pinned cue only while its voice is clearly audible. After pinning, re-run `fix_spans.py` on the same transcript instead of a new Scribe pass, and re-render only the frames whose caption changed.
 - **Don't name a set's own list `crowd`**: the solidity check expects the kit's instanced crowd there.
+
+### 9.30 Forehead episode: build mistakes (Dec 2026)
+- **Show a travelling gag from the side.** The hair coming home behind him was invisible from the front: his own body hid it. Before animating, ask what stands between the camera and the joke.
+- **White props need a coloured backdrop.** The passport photo vanished on a white wall. Pale blue-grey still reads as a photo studio.
+- **Light upward-facing skin gently**: sky, environment and key light add up, and a lying-down face turns white (cut env and hemi to about 0.34).
+- **Additive beams and big flash sprites white out the frame.** Keep beam opacity near 0.1 and flash size under about 2.
+- **A half cylinder turned by +90° is the top half.** The grill drum hid its own chicken; use -90° for a trough.
+- **Props parented to a character stay visible in the next shot** (a hand was left on Shanice's nose). Switch them off in every shot that doesn't use them.
+- **Anyone standing on a moving surface must take their height from it each frame**, or their feet sink in.
+- **Check captions against faces with the real captions on.** Two lines covered his mouth although the shots looked fine without text.
+- **Reusable: `forehead-src/chars.js`** has `reach(P, i, worldPoint, pole)`, a two-bone arm that puts a hand on any point.

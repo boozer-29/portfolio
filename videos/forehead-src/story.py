@@ -1,14 +1,17 @@
 # "What if your forehead doubled every day?" — the episode data the kit reads (timeline, caption pins, QA expectations)
-# Before writing it: list what earlier episodes used (settings, characters, gags, shouts, style breaks, stat displays, endings) and repeat none of it (MASTER_PROMPT 9).
-CUTS = {}   # cue -> [t0, t1]: a silent gap to cut out of a take (seconds into the file)
-TITLE = 3.6; TITLE_CUES = [('h0', 0.4)]   # the title segment length and the hook line (said in the first second)
-STEPS = [  # day, stat value, comparison, setup caption, punch caption, [(cue, seconds after the day starts)], day length[, status pill]
- (1, '1', '≈ TODO COMPARISON', 'Day 1. TODO setup.', 'TODO punch.', [('h1', 0.6)], 5.0),
- (2, '2', '≈ TODO COMPARISON', 'Day 2. TODO setup.', 'TODO punch.', [('h2', 0.6)], 5.0),
- ('END', '4', '≈ TODO COMPARISON', 'Day 3. TODO setup.', 'TODO punch.', [('hEnd', 0.6)], 5.5),
+# Script: episodes/ep-forehead-script.md (approved 2026-12-14). Everything sits on TIKI TIKI's beat: thump(k) = B0 + k * 60/84 s of reel time (the same grid is in chars.js and audio.py).
+B0 = 4.6; TH = 60 / 84; G = lambda k: B0 + k * TH
+CUTS = {}
+TITLE = 4.0; TITLE_CUES = [('h0', 0.15)]   # hook test B: the action starts on frame 1
+STEPS = [  # day, forehead height, comparison, setup, punch, [(cue, seconds after the day starts)], day length
+ (2, '15 cm', '≈ TWO HANDS', 'Day 2. It doubled.', 'Nobody says it.', [('sh2', 2.45)], 4.5),
+ (4, '60 cm', '≈ A CAR TYRE', 'A passport photo must show the whole face.', 'It shows the whole forehead.', [('of4', 3.3), ('h4', 5.4)], 7.0),
+ (6, '2.4 m', '≈ TALLER THAN A DOOR', 'Jerk chicken needs two hours over coals.', 'Or ten seconds of him.', [('h6', 4.4)], 6.5),
+ (9, '19 m', '≈ A GIANT CINEMA SCREEN', 'Film night. The biggest screen in Jamaica.', "Only one person can't see it.", [('h9', 4.2)], 8.5),   # STYLE BREAK: a 1970s kung-fu film
+ (12, '154 m', '≈ A CRICKET GROUND', 'Last ball. They need six to win.', 'Nobody move.', [('sh_s12', 4.15)], 9.0),   # PAUSE BEAT: the mosquito
+ (18, '9.8 km', '≈ TALLER THAN EVEREST', 'Everest is 8.8 kilometres tall.', 'His base camp is an eyebrow.', [('h18', 2.3)], 6.0),
+ ('END', '40,265 km', '≈ ONCE ROUND THE EARTH', 'The Earth is 40,075 kilometres around.', 'So is he.', [('shEnd', 6.6), ('sh_s31', 9.65)], 11.3),   # Day 30, then Day 31
 ]
-# fix_spans: where Scribe merges words (layered chants), pin a cue's words to times measured on stem_voice.wav:
-# PIN = {'cue': {'words': [('Word', t0, t1), ...], 'spans': [[a, b], ...] (optional)}}
 PIN = {}
-# qa_final: what the finished MP4 must contain (lines are lower-case words Scribe must hear)
-QA = {'min_bomboclats': 0, 'bomboclat_note': 'TODO', 'lines': []}
+QA = {'min_bomboclats': 1, 'bomboclat_note': 'Kevin through clenched teeth (Day 12); the Day 31 one is cut off at "Bombo"',
+      'lines': ['barely notice it', 'good likeness', 'come back friday', 'going up']}
