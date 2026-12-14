@@ -94,7 +94,7 @@ Claude runs the production steps without stopping: script, voices, `kit/run.sh a
 
 | Premise | Who you'd send it to | Signature sound | Ladder to cosmic | Payoff |
 |---|---|---|---|---|
-| Your **forehead** doubled every day | the friend with the big forehead | a shiny "ting!" | hat pops off → doorway → billboard rented on it → planes land on it → it eclipses the Sun | his baby photo: it was always like that |
+| Your **forehead** doubled every day (script: `episodes/ep-forehead-script.md`) | the friend with the big forehead | "SHIIING!" | passport photo → solar jerk grill → cinema screen → cricket ground → Everest → once round the Earth | his hairline comes back round and he looks normal, until Day 31 |
 | Your **"soon come"** (lateness) doubled every day | the friend who is always late | "Soon come!" | 5 minutes → misses the party → the wedding → the century → the end of the universe | everyone else is even later |
 | Your **snoring** doubled every day | your brother, dad or partner | the snore itself | curtains → roof → ships follow it as a foghorn → tectonic plates → the Moon covers its ears | he wakes up: "who was making that noise?" |
 
@@ -154,7 +154,7 @@ Change one thing at a time, so a result means something.
 |---|---|---|---|---|
 | 1 | domino slam (75 s, flash-forward opening) | hook A | fewer people skip than on bass | waiting for skip rate |
 | 2 | bass (77 s, straight in) | hook B | as above | not posted |
-| 3 | next episode: teasing premise, written for under 58 s | **length** and premise together | 20+ shares per 1,000 views | script next |
+| 3 | **forehead** (57 s, teasing premise) | **length** and premise together | 20+ shares per 1,000 views | script waiting for the owner |
 | 4 | the one after: object premise, written for under 58 s | **length** alone | 20+ shares per 1,000 views | |
 
 **Owner, 14 Dec 2026:** bass stays at 77 s; cutting a finished reel would spoil its ending. Length is tested by writing new episodes short, never by trimming finished ones.
