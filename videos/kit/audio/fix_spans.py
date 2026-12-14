@@ -51,5 +51,5 @@ for c in D:
 # the episode can pin a cue's words (and spans) where Scribe merges words: story.PIN, keyed by cue file
 for c in D:
     p = getattr(story, 'PIN', {}).get(c['file'])
-    if p: c['words'] = [{'w': w, 't': t, 'e': e} for w, t, e in p['words']]; c['spans'] = p.get('spans') or [[p['words'][0][1] - 0.06, p['words'][-1][2] + 0.1]]; print('pinned', c['file'], c['spans'])
+    if p: c['pinned'] = True; c['words'] = [{'w': w, 't': t, 'e': e} for w, t, e in p['words']]; c['spans'] = p.get('spans') or [[p['words'][0][1] - 0.06, p['words'][-1][2] + 0.1]]; print('pinned', c['file'], c['spans'])
 json.dump(D,open('dialogue.json','w'),indent=1)

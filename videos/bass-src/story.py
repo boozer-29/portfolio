@@ -12,9 +12,12 @@ STEPS = [  # day, bass power, comparison, setup, punch, [(cue, seconds after the
  (12, '205 kW', '≈ A SPORTS CAR', 'Prison walls are built to stop escapes.', 'Nobody tested them for reggae.', [('wait12', 1.4)], 9.2),   # PAUSE BEAT: the long hold
  (16, '3.3 MW', '≈ A WIND TURBINE', 'Churning butter takes 20 minutes.', 'He did it inside the cow.', [('h16', 5.9)], 7.4),
  (20, '52 MW', "≈ A CRUISE SHIP'S ENGINES", 'Jamaica and Cuba are 150 km apart.', "They've met now.", [('wait', 0.8)], 6.8),   # STYLE BREAK: a pop-up book
- (24, '839 MW', '≈ MORE THAN ALL OF JAMAICA USES', 'The Tower of Pisa has leaned for 850 years.', 'He fixed it.', [('s24', 4.4)], 7.2),
- ('END', '13.4 GW', '≈ SIX HOOVER DAMS', 'The Earth turns once every 24 hours.', 'Now it turns on the beat.', [('gEnd', 6.4), ('hEnd', 10.8)], 13.2),   # Day 28
+ (24, '839 MW', '≈ MORE THAN ALL OF JAMAICA USES', 'The Tower of Pisa has leaned for 850 years.', 'He fixed it.', [('s24', 4.46)], 7.2),
+ ('END', '13.4 GW', '≈ SIX HOOVER DAMS', 'The Earth turns once every 24 hours.', 'Now it turns on the beat.', [('gEnd', 6.4), ('hEnd', 10.6)], 13.2),   # Day 28
 ]
-PIN = {}
+PIN = {'sh_s8': {'words': [('BOMBOCLAA-A-A-A-AAT!', 28.18, 30.36)], 'spans': [[28.16, 29.66], [29.87, 30.09], [30.2, 30.36]]},
+       'wait12': {'words': [('Wait...', 34.24, 34.72), ('fi...', 35.7, 36.08), ('it...', 36.95, 37.36)], 'spans': [[34.22, 34.72], [35.68, 36.08], [36.94, 37.4]]},
+       'g1': {'words': [('Eh?', 7.53, 8.07), ('...Is', 9.24, 9.44), ('it', 9.46, 9.66), ('on', 9.68, 9.88), ('yet?', 9.96, 10.16)], 'spans': [[7.51, 8.07], [9.15, 10.33]]},
+       'gEnd': {'words': [('Eh?', 70.0, 70.4), ('...Is', 71.48, 71.68), ('it', 71.66, 71.86), ('on', 71.98, 72.18), ('yet?', 72.22, 72.42)], 'spans': [[69.98, 70.4], [71.38, 72.57]]}}   # his voice trembles in and out of the bass: hold the caption through it
 QA = {'min_bomboclats': 2, 'bomboclat_note': 'Kevin shaken by the bass (Day 8), Kevin modest (Day 24)',
       'lines': ['music too loud', 'one box', 'is it on yet', 'salted', 'welcome', 'granny']}

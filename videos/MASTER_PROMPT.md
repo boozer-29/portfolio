@@ -576,3 +576,13 @@ New episodes start with `python3 kit/new_episode.py <slug> "<premise>"` and run 
 - **Shout word times: measure the onsets from the audio**, not the TTS alignment (it drifts on stretched words like a slow-motion "Bommm... booooo...").
 - **qa_final's click check can fire on a music drum hit** that happens to land on a cue start. Check the stems: if only the music jumps, nudge the cue 50 ms.
 - **QA `lines` must be spelled the way Scribe writes the patois** ("play the thing", "never even slam"), not the script spelling.
+
+### 9.29 Sound system bass episode: build mistakes (Dec 2026)
+- **Put the beat in the timeline.** `story.py`, `chars.js` and `audio.py` share one grid (TIKI TIKI: 168 BPM, a heavy thump every 60/84 s from 0.100 s, the drop on thump 11; `bass-src/beat.py` checks it against the song). Every BWOOOM, plate hop and sunrise is `G(k)`.
+- **Glow sprites left dark squares** (three's GTAOPass only skips points and lines). Fixed in `kit/engine/core.js`. Domino slam went out with a faint one round the Moon.
+- **Code after a mid-line `//` comment vanishes silently.** `kit/tools/build.sh` now stops on it. Put comments at the end of a line or on their own line.
+- **Big buildings must be crisp** (`wallBox`): `rbox` rounds by size, so a barn turns into a pillow.
+- **Cut to the place just before the drop**, not on it: the viewer has to see the cake on its table before it jumps.
+- **Transcribe every key take two or three times before building on it.** Takes that came back differently each time ("Boom, book class", "Ganny") were re-recorded until Scribe heard the same words every time.
+- **Scribe can swallow a lone short word** ("Wait...", "Eh?") into a sound event before it, and it differs from pass to pass. Pin those cues in `story.PIN` to where `stem_voice.wav` really sounds; `verify_captions.py` accepts a pinned cue only while its voice is clearly audible. After pinning, re-run `fix_spans.py` on the same transcript instead of a new Scribe pass, and re-render only the frames whose caption changed.
+- **Don't name a set's own list `crowd`**: the solidity check expects the kit's instanced crowd there.
