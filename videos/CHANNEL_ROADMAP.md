@@ -13,6 +13,7 @@
   | luck | 5 Dec | 102 s | 2,346 | 21 | 0.4 (1) | 1.3 | 3 |
   | hype men | 11 Dec | 78 s | 2,351 | 34 | 4 (9) | 1.3 | 0 |
   | domino slam | 14 Dec | 75 s | 1,418 after 5 h | 49 | 0 so far | 1.4 | 0 |
+  | bass | 16 Dec | 77 s | (check at 24 h) | | | | |
 
   98-99 % of views come from people who don't follow us, so followers are not what holds a reel back.
 - **Old-style reels are retired (owner, 11 Dec 2026):** laziness, mum's cooking and afro will **not** be posted. Only the hype-men style (polystoriesdaily-style, built on `kit/`) goes out from now on.
@@ -166,7 +167,7 @@ Change one thing at a time, so a result means something.
 | # | Reel | What it tests | Expect if true | Result |
 |---|---|---|---|---|
 | 1 | domino slam (75 s, flash-forward opening) | hook A | fewer people skip than on bass | waiting for skip rate |
-| 2 | bass (77 s, straight in) | hook B | as above | not posted |
+| 2 | bass (77 s, straight in) | hook B | as above | posted 16 Dec, waiting for 24 h |
 | 3 | **forehead** (60 s, teasing premise) | **length** and premise together | 20+ shares per 1,000 views | approved 14 Dec 2026, scheduled for 18 Dec 9:00 am |
 | 4 | **snoring** (58.3 s, teasing premise; script: `episodes/ep-snoring-script.md`) | does short + teasing work twice? | 20+ shares per 1,000 views | approved 15 Dec 2026, scheduled for 20 Dec 9:00 am |
 | 4b | the one after: object premise, written for under 58 s | **length** alone | 20+ shares per 1,000 views | moved back one: it fails the send test that snoring passes |
