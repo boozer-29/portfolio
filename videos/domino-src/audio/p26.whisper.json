@@ -1,0 +1,22 @@
+{
+ "file": "audio/p26.mp3",
+ "text": "plated thing!",
+ "words": [
+  {
+   "w": "plated",
+   "s": 0.19,
+   "e": 0.73
+  },
+  {
+   "w": "thing!",
+   "s": 0.92,
+   "e": 1.55
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.19,
+  1.55
+ ],
+ "wps": 1.47
+}

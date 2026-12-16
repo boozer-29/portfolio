@@ -1,0 +1,22 @@
+{
+ "file": "audio/dEnd.mp3",
+ "text": "Six love.",
+ "words": [
+  {
+   "w": "Six",
+   "s": 0.19,
+   "e": 0.6
+  },
+  {
+   "w": "love.",
+   "s": 0.6,
+   "e": 0.84
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.19,
+  0.84
+ ],
+ "wps": 3.08
+}

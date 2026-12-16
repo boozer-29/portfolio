@@ -1,0 +1,37 @@
+{
+ "file": "audio/h4.mp3",
+ "text": "My photograph well you know.",
+ "words": [
+  {
+   "w": "My",
+   "s": 0.13,
+   "e": 0.15
+  },
+  {
+   "w": "photograph",
+   "s": 0.15,
+   "e": 0.91
+  },
+  {
+   "w": "well",
+   "s": 0.91,
+   "e": 1.21
+  },
+  {
+   "w": "you",
+   "s": 1.21,
+   "e": 1.43
+  },
+  {
+   "w": "know.",
+   "s": 1.43,
+   "e": 1.5
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.13,
+  1.5
+ ],
+ "wps": 3.65
+}

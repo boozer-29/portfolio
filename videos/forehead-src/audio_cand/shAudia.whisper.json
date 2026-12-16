@@ -1,0 +1,37 @@
+{
+ "file": "audio/shAudia.mp3",
+ "text": "You can barely notice it.",
+ "words": [
+  {
+   "w": "You",
+   "s": 0.07,
+   "e": 0.17
+  },
+  {
+   "w": "can",
+   "s": 0.25,
+   "e": 0.44
+  },
+  {
+   "w": "barely",
+   "s": 0.44,
+   "e": 0.88
+  },
+  {
+   "w": "notice",
+   "s": 0.88,
+   "e": 1.32
+  },
+  {
+   "w": "it.",
+   "s": 1.32,
+   "e": 1.46
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.07,
+  1.46
+ ],
+ "wps": 3.6
+}
