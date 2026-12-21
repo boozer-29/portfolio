@@ -13,7 +13,7 @@
   | luck | 5 Dec | 102 s | 2,346 | 21 | 0.4 (1) | 1.3 | 3 |
   | hype men | 11 Dec | 78 s | 2,351 | 34 | 4 (9) | 1.3 | 0 |
   | domino slam | 14 Dec | 75 s | 1,418 after 5 h | 49 | 0 so far | 1.4 | 0 |
-  | bass | 16 Dec | 77 s | (check at 24 h) | | | | |
+  | bass | 16 Dec | 77 s | 1,984 after 9 h | 36 | 0.5 (1) | 2.5 | 1 |
   | forehead | 21 Dec | 60 s | (check at 24 h) | | | | |
 
   98-99 % of views come from people who don't follow us, so followers are not what holds a reel back.
@@ -168,7 +168,7 @@ Change one thing at a time, so a result means something.
 | # | Reel | What it tests | Expect if true | Result |
 |---|---|---|---|---|
 | 1 | domino slam (75 s, flash-forward opening) | hook A | fewer people skip than on bass | waiting for skip rate |
-| 2 | bass (77 s, straight in) | hook B | as above | posted 16 Dec, waiting for 24 h |
+| 2 | bass (77 s, straight in) | hook B | as above | posted 16 Dec; 0.5 shares /1k at 9 h; skip rate still unreadable |
 | 3 | **forehead** (60 s, teasing premise) | **length** and premise together | 20+ shares per 1,000 views | posted 21 Dec (missed 18 Dec slot), waiting for 24 h |
 | 4 | **snoring** (58.3 s, teasing premise; script: `episodes/ep-snoring-script.md`) | does short + teasing work twice? | 20+ shares per 1,000 views | approved 15 Dec 2026, scheduled for 20 Dec 9:00 am |
 | 4b | the one after: object premise, written for under 58 s | **length** alone | 20+ shares per 1,000 views | moved back one: it fails the send test that snoring passes |
@@ -177,6 +177,10 @@ Change one thing at a time, so a result means something.
 **Owner, 14 Dec 2026:** bass stays at 77 s; cutting a finished reel would spoil its ending. Length is tested by writing new episodes short, never by trimming finished ones.
 
 ## Learning log (newest first)
+- **21 Dec 2026, bass and domino.** Instagram was logged out in the in-app browser, so views and shares could not be read today; the figures below are from 16 Dec.
+  - Measured: bass (77 s) at 9 h had 1,984 views, 36 likes, 0.5 shares and 2.5 saves per 1,000. Domino slam (75 s) at 57 h had 3,117 views, the most of any reel since rizz, with 24 likes and 3.8 shares per 1,000. Five days later bass still shows 71 likes and domino 74, so both have all but stopped (likes only).
+  - Still true for all 8 reels: the two under a minute got 86-92 shares per 1,000, the six from 75 to 111 s got 0-5.
+  - Guess: length or premise, still not separated. Forehead (60 s, teasing, posted today) is the first test.
 - **14 Dec 2026, first read of the insights.** Shares fell from about 90 per 1,000 views (rizz, yams) to 0-5 (everything since). Both winners run 58 s and tease the viewer's friends; drip (slang too, but 96 s) was not shared, so length is at least as likely a cause as premise. Domino slam at 5 h: 1,418 views and 49 likes per 1,000, the best like rate since yams, but no shares yet. Too early to judge; read it at 24 h.
 
 ## Targets
