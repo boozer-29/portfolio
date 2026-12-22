@@ -172,7 +172,7 @@ Change one thing at a time, so a result means something.
 | 3 | **forehead** (60 s, teasing premise) | **length** and premise together | 20+ shares per 1,000 views | posted 21 Dec (missed 18 Dec slot), waiting for 24 h |
 | 4 | **snoring** (58.3 s, teasing premise; script: `episodes/ep-snoring-script.md`) | does short + teasing work twice? | 20+ shares per 1,000 views | approved 15 Dec 2026, scheduled for 20 Dec 9:00 am |
 | 4b | the one after: object premise, written for under 58 s | **length** alone | 20+ shares per 1,000 views | moved back one: it fails the send test that snoring passes |
-| 5 | three weekly swipe posts, forehead first | a second format | more shares per 1,000 views than the median reel since Wi-Fi, or 3+ follows in total | forehead approved 14 Dec, scheduled for 19 Dec 9:00 am |
+| 5 | three weekly swipe posts, forehead first | a second format | more shares per 1,000 views than the median reel since Wi-Fi, or 3+ follows in total | forehead posted 22 Dec, waiting for 24 h; 2 more to go |
 
 **Owner, 14 Dec 2026:** bass stays at 77 s; cutting a finished reel would spoil its ending. Length is tested by writing new episodes short, never by trimming finished ones.
 
