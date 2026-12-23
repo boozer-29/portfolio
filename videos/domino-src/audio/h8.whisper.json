@@ -1,0 +1,28 @@
+{
+ "file": "audio/h8.mp3",
+ "text": "Sorry, Jiva.",
+ "words": [
+  {
+   "w": "Sorry,",
+   "s": 0.23,
+   "e": 0.9
+  },
+  {
+   "w": "Jiva.",
+   "s": 1.24,
+   "e": 1.27
+  }
+ ],
+ "pauses": [
+  {
+   "after": "Sorry,",
+   "at": 0.9,
+   "len": 0.34
+  }
+ ],
+ "speech": [
+  0.23,
+  1.27
+ ],
+ "wps": 1.92
+}

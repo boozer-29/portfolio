@@ -1,0 +1,22 @@
+{
+ "file": "audio/p22.mp3",
+ "text": "Play editing!",
+ "words": [
+  {
+   "w": "Play",
+   "s": 0.25,
+   "e": 0.64
+  },
+  {
+   "w": "editing!",
+   "s": 0.77,
+   "e": 1.12
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.25,
+  1.12
+ ],
+ "wps": 2.3
+}

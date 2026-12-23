@@ -1,0 +1,174 @@
+{
+ "TITLE": 4.0,
+ "DUR": 59.7,
+ "PAUSES": {},
+ "CUTS": {},
+ "title_audio": [
+  {
+   "file": "h0",
+   "at": 0.15,
+   "on": 0.21,
+   "end": 3.63
+  }
+ ],
+ "steps": [
+  {
+   "day": 2,
+   "t0": 4.0,
+   "t1": 8.5,
+   "value": "15 cm",
+   "cmp": "\u2248 TWO HANDS",
+   "status": "",
+   "setup": "Day 2. It doubled.",
+   "setup_on": 4.35,
+   "punch": "Nobody says it.",
+   "punch_on": 5.97,
+   "audio": [
+    {
+     "file": "sh2",
+     "at": 6.45,
+     "on": 6.45,
+     "end": 8.33
+    }
+   ]
+  },
+  {
+   "day": 4,
+   "t0": 8.5,
+   "t1": 15.5,
+   "value": "60 cm",
+   "cmp": "\u2248 A CAR TYRE",
+   "status": "",
+   "setup": "A passport photo must show the whole face.",
+   "setup_on": 8.85,
+   "punch": "It shows the whole forehead.",
+   "punch_on": 11.43,
+   "audio": [
+    {
+     "file": "of4",
+     "at": 11.8,
+     "on": 11.92,
+     "end": 13.84
+    },
+    {
+     "file": "h4",
+     "at": 13.9,
+     "on": 14.03,
+     "end": 15.46
+    }
+   ]
+  },
+  {
+   "day": 6,
+   "t0": 15.5,
+   "t1": 22.0,
+   "value": "2.4 m",
+   "cmp": "\u2248 TALLER THAN A DOOR",
+   "status": "",
+   "setup": "Jerk chicken needs two hours over coals.",
+   "setup_on": 15.85,
+   "punch": "Or ten seconds of him.",
+   "punch_on": 18.35,
+   "audio": [
+    {
+     "file": "h6",
+     "at": 19.9,
+     "on": 19.96,
+     "end": 21.94
+    }
+   ]
+  },
+  {
+   "day": 9,
+   "t0": 22.0,
+   "t1": 30.5,
+   "value": "19 m",
+   "cmp": "\u2248 A GIANT CINEMA SCREEN",
+   "status": "",
+   "setup": "Film night. The biggest screen in Jamaica.",
+   "setup_on": 22.35,
+   "punch": "Only one person can't see it.",
+   "punch_on": 24.93,
+   "audio": [
+    {
+     "file": "h9",
+     "at": 26.2,
+     "on": 26.32,
+     "end": 27.73
+    }
+   ]
+  },
+  {
+   "day": 12,
+   "t0": 30.5,
+   "t1": 39.5,
+   "value": "154 m",
+   "cmp": "\u2248 A CRICKET GROUND",
+   "status": "",
+   "setup": "Last ball. They need six to win.",
+   "setup_on": 30.85,
+   "punch": "Nobody move.",
+   "punch_on": 33.03,
+   "audio": [
+    {
+     "file": "sh_s12",
+     "at": 34.65,
+     "on": 34.71,
+     "end": 37.27
+    }
+   ]
+  },
+  {
+   "day": 18,
+   "t0": 39.5,
+   "t1": 45.5,
+   "value": "9.8 km",
+   "cmp": "\u2248 TALLER THAN EVEREST",
+   "status": "",
+   "setup": "Everest is 8.8 kilometres tall.",
+   "setup_on": 39.85,
+   "punch": "His base camp is an eyebrow.",
+   "punch_on": 41.99,
+   "audio": [
+    {
+     "file": "h18",
+     "at": 41.8,
+     "on": 41.89,
+     "end": 42.6
+    }
+   ]
+  },
+  {
+   "day": "END",
+   "t0": 45.5,
+   "t1": 59.4,
+   "value": "40,265 km",
+   "cmp": "\u2248 ONCE ROUND THE EARTH",
+   "status": "",
+   "setup": "The Earth is 40,075 kilometres around.",
+   "setup_on": 45.85,
+   "punch": "So is he.",
+   "punch_on": 48.27,
+   "audio": [
+    {
+     "file": "shEnd",
+     "at": 52.1,
+     "on": 52.19,
+     "end": 53.9
+    },
+    {
+     "file": "sh_s31",
+     "at": 55.15,
+     "on": 55.21,
+     "end": 56.5
+    },
+    {
+     "file": "hE",
+     "at": 57.85,
+     "on": 57.89,
+     "end": 58.99
+    }
+   ]
+  }
+ ]
+}

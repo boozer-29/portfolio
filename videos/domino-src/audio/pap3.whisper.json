@@ -1,0 +1,17 @@
+{
+ "file": "audio/pap3.mp3",
+ "text": "Pop!",
+ "words": [
+  {
+   "w": "Pop!",
+   "s": 0.09,
+   "e": 0.36
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.09,
+  0.36
+ ],
+ "wps": 3.7
+}

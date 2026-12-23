@@ -1,0 +1,27 @@
+{
+ "file": "audio/pst.mp3",
+ "text": "Have some respect!",
+ "words": [
+  {
+   "w": "Have",
+   "s": 0.3,
+   "e": 0.53
+  },
+  {
+   "w": "some",
+   "s": 0.53,
+   "e": 1.06
+  },
+  {
+   "w": "respect!",
+   "s": 1.06,
+   "e": 1.84
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.3,
+  1.84
+ ],
+ "wps": 1.95
+}

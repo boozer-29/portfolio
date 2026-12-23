@@ -1,0 +1,17 @@
+{
+ "file": "audio/pap2.mp3",
+ "text": "PUP!",
+ "words": [
+  {
+   "w": "PUP!",
+   "s": 0.08,
+   "e": 0.24
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.08,
+  0.24
+ ],
+ "wps": 6.25
+}

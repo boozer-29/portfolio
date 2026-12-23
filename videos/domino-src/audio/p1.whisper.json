@@ -1,0 +1,33 @@
+{
+ "file": "audio/p1.mp3",
+ "text": "Cheaps! Play editing!",
+ "words": [
+  {
+   "w": "Cheaps!",
+   "s": 0.25,
+   "e": 0.5
+  },
+  {
+   "w": "Play",
+   "s": 1.14,
+   "e": 1.36
+  },
+  {
+   "w": "editing!",
+   "s": 1.36,
+   "e": 1.87
+  }
+ ],
+ "pauses": [
+  {
+   "after": "Cheaps!",
+   "at": 0.5,
+   "len": 0.64
+  }
+ ],
+ "speech": [
+  0.25,
+  1.87
+ ],
+ "wps": 1.85
+}

@@ -1,0 +1,37 @@
+{
+ "file": "audio/shTameika.mp3",
+ "text": "You can barely notice it.",
+ "words": [
+  {
+   "w": "You",
+   "s": 0.04,
+   "e": 0.24
+  },
+  {
+   "w": "can",
+   "s": 0.31,
+   "e": 0.6
+  },
+  {
+   "w": "barely",
+   "s": 0.63,
+   "e": 1.19
+  },
+  {
+   "w": "notice",
+   "s": 1.19,
+   "e": 1.73
+  },
+  {
+   "w": "it.",
+   "s": 1.78,
+   "e": 1.99
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.04,
+  1.99
+ ],
+ "wps": 2.56
+}

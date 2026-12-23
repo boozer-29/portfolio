@@ -1,0 +1,32 @@
+{
+ "file": "audio/hum.mp3",
+ "text": "rising buildings or stairs.",
+ "words": [
+  {
+   "w": "rising",
+   "s": 0.01,
+   "e": 0.52
+  },
+  {
+   "w": "buildings",
+   "s": 0.52,
+   "e": 1.3
+  },
+  {
+   "w": "or",
+   "s": 1.3,
+   "e": 1.46
+  },
+  {
+   "w": "stairs.",
+   "s": 1.46,
+   "e": 1.86
+  }
+ ],
+ "pauses": [],
+ "speech": [
+  0.01,
+  1.86
+ ],
+ "wps": 2.16
+}
