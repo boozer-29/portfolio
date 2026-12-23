@@ -14,7 +14,7 @@
   | hype men | 11 Dec | 78 s | 2,351 | 34 | 4 (9) | 1.3 | 0 |
   | domino slam | 14 Dec | 75 s | 1,418 after 5 h | 49 | 0 so far | 1.4 | 0 |
   | bass | 16 Dec | 77 s | 1,984 after 9 h | 36 | 0.5 (1) | 2.5 | 1 |
-  | forehead | 21 Dec | 60 s | (check at 24 h) | | | | |
+  | forehead | 21 Dec | 60 s | unread (logged out); 43 likes at 51 h | | | | |
   | snoring | 23 Dec | 58 s | (check at 24 h) | | | | |
 
   98-99 % of views come from people who don't follow us, so followers are not what holds a reel back.
@@ -170,7 +170,7 @@ Change one thing at a time, so a result means something.
 |---|---|---|---|---|
 | 1 | domino slam (75 s, flash-forward opening) | hook A | fewer people skip than on bass | waiting for skip rate |
 | 2 | bass (77 s, straight in) | hook B | as above | posted 16 Dec; 0.5 shares /1k at 9 h; skip rate still unreadable |
-| 3 | **forehead** (60 s, teasing premise) | **length** and premise together | 20+ shares per 1,000 views | posted 21 Dec (missed 18 Dec slot), waiting for 24 h |
+| 3 | **forehead** (60 s, teasing premise) | **length** and premise together | 20+ shares per 1,000 views | posted 21 Dec (missed 18 Dec slot); 43 likes at 51 h, views and shares unread (logged out) |
 | 4 | **snoring** (58.3 s, teasing premise; script: `episodes/ep-snoring-script.md`) | does short + teasing work twice? | 20+ shares per 1,000 views | posted 23 Dec, waiting for 24 h |
 | 4b | the one after: object premise, written for under 58 s | **length** alone | 20+ shares per 1,000 views | moved back one: it fails the send test that snoring passes |
 | 5 | three weekly swipe posts, forehead first | a second format | more shares per 1,000 views than the median reel since Wi-Fi, or 3+ follows in total | forehead posted 22 Dec, waiting for 24 h; 2 more to go |
@@ -178,6 +178,10 @@ Change one thing at a time, so a result means something.
 **Owner, 14 Dec 2026:** bass stays at 77 s; cutting a finished reel would spoil its ending. Length is tested by writing new episodes short, never by trimming finished ones.
 
 ## Learning log (newest first)
+- **23 Dec 2026, forehead past 24 h (likes and comments only; the in-app browser is logged out, so no views or shares).**
+  - Measured: forehead (60 s) had 43 likes and 1 comment at both 38 h and 51 h. That is the lowest like count of any reel: the others sit at 49 (luck) to 1,022 (rizz), though they are older. Domino slam already had 74 at 48 h.
+  - Snoring (58 s) had 46 likes at 2.7 h, already above forehead at 51 h. Too early to judge.
+  - Not known: whether forehead was shown to fewer people or liked less per view. So experiment 3 (20+ shares per 1,000) is open, and the diagnosis and plan stay as they are.
 - **21 Dec 2026, bass and domino.** Instagram was logged out in the in-app browser, so views and shares could not be read today; the figures below are from 16 Dec.
   - Measured: bass (77 s) at 9 h had 1,984 views, 36 likes, 0.5 shares and 2.5 saves per 1,000. Domino slam (75 s) at 57 h had 3,117 views, the most of any reel since rizz, with 24 likes and 3.8 shares per 1,000. Five days later bass still shows 71 likes and domino 74, so both have all but stopped (likes only).
   - Still true for all 8 reels: the two under a minute got 86-92 shares per 1,000, the six from 75 to 111 s got 0-5.
